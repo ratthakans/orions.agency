@@ -24,8 +24,8 @@ const [organization, professionalService, website] = [
     },
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "41/175 Soi Nawamin 111 Yaek 3",
-      "addressLocality": "Nawamin, Bueng Kum",
+      "streetAddress": "246/8 Soi Yothin Phatthana",
+      "addressLocality": "Khlong Chan, Bang Kapi",
       "addressRegion": "Bangkok",
       "postalCode": "10240",
       "addressCountry": "TH"
@@ -61,8 +61,8 @@ const [organization, professionalService, website] = [
     "email": "hello@orions.agency",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "41/175 Soi Nawamin 111 Yaek 3",
-      "addressLocality": "Nawamin, Bueng Kum",
+      "streetAddress": "246/8 Soi Yothin Phatthana",
+      "addressLocality": "Khlong Chan, Bang Kapi",
       "addressRegion": "Bangkok",
       "postalCode": "10240",
       "addressCountry": "TH"

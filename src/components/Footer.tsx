@@ -53,8 +53,8 @@ const Footer = () => {
             <div className="font-mono text-[11px] tracking-[0.22em] uppercase text-foreground mb-5">— Studio</div>
             <p className="font-thai text-[13px] leading-[1.8] text-foreground/85">
               ORIONS Creative Co., Ltd.<br />
-              41/175 Soi Nawamin 111 Yaek 3<br />
-              Nawamin, Bueng Kum<br />
+              246/8 Soi Yothin Phatthana<br />
+              Khlong Chan, Bang Kapi<br />
               Bangkok 10240, TH
             </p>
             <p className="mt-3 font-mono text-[11px] tracking-[0.18em] uppercase text-foreground/60">

@@ -322,8 +322,8 @@ const Contact = () => {
                 <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">— Studio</div>
                 <p lang="th" className="mt-6 font-thai thai-wrap text-[14px] leading-[1.8] text-foreground/80">
                   ORIONS Creative Co., Ltd.<br />
-                  41/175 Soi Nawamin 111 Yaek 3<br />
-                  Nawamin, Bueng Kum<br />
+                  246/8 Soi Yothin Phatthana<br />
+                  Khlong Chan, Bang Kapi<br />
                   Bangkok 10240, Thailand
                 </p>
                 <p className="mt-8 font-mono text-[11px] tracking-[0.12em] uppercase text-muted-foreground">

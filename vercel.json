@@ -107,6 +107,16 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "https://invoiceorionsagency-ratthakans.vercel.app/admin"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://invoiceorionsagency-ratthakans.vercel.app/admin/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -118,7 +128,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(jpg|jpeg|png|webp|avif|gif|svg|ico|woff2|mp4)",
+      "source": "/((?!admin/).*)\\.(jpg|jpeg|png|webp|avif|gif|svg|ico|woff2|mp4)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -148,6 +158,32 @@
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin/((?!_next/static/).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

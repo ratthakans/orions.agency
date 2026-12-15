@@ -33,6 +33,7 @@ const Archive = () => (
                 data={piece.image}
                 alt=""
                 loading="lazy"
+                {...(typeof piece.image === "string" && { width: 1200, height: 900, decoding: "async" as const })}
                 style={{ objectPosition: piece.focus }}
                 className="w-full h-full object-cover grayscale-[0.3] saturate-[0.85] transition-[transform,filter] duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
               />

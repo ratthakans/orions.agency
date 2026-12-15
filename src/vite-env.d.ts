@@ -8,3 +8,10 @@ declare module "*?as=picture" {
   };
   export default value;
 }
+
+// Archive posts fetched from the back office at build time (vite.config.ts);
+// null when BLOG_API_URL is unset or unreadable.
+declare module "virtual:archive-remote" {
+  const posts: import("@/lib/archive-remote").RemotePost[] | null;
+  export default posts;
+}

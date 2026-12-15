@@ -18,6 +18,9 @@ const ArchivePost = () => {
   const { prev, next } = getAdjacentPieces(slug);
   const url = `${SITE_URL}/archive/${piece.slug}`;
   const total = String(archive.length).padStart(2, "0");
+  // Static pieces carry an optimised <picture>; back-office posts a remote URL.
+  const remote = typeof piece.image === "string";
+  const imageSrc = typeof piece.image === "string" ? piece.image : piece.image.img.src;
 
   const schema = [
     {
@@ -25,7 +28,7 @@ const ArchivePost = () => {
       "@type": "Article",
       headline: piece.title,
       description: piece.dek,
-      image: `${SITE_URL}${piece.image.img.src}`,
+      image: remote ? imageSrc : `${SITE_URL}${imageSrc}`,
       articleSection: piece.theme,
       inLanguage: "th",
       author: { "@type": "Organization", name: "ORIONS", url: SITE_URL },
@@ -44,7 +47,7 @@ const ArchivePost = () => {
 
   return (
     <div>
-      <SEO title={`${piece.title} — Archive · ORIONS`} description={piece.dek} path={`/archive/${piece.slug}`} image={piece.image.img.src} ogType="article" schema={schema} />
+      <SEO title={`${piece.title} — Archive · ORIONS`} description={piece.dek} path={`/archive/${piece.slug}`} image={imageSrc} ogType="article" schema={schema} />
 
       <article className="px-6 md:px-10">
         <div className="max-w-[760px] mx-auto pt-28 md:pt-36 pb-14 md:pb-20">
@@ -66,15 +69,22 @@ const ArchivePost = () => {
                 alt=""
                 loading="eager"
                 fetchPriority="high"
+                {...(remote && { width: 1200, height: 800, decoding: "async" as const })}
                 style={{ objectPosition: piece.focus }}
                 className="w-full h-full object-cover grayscale-[0.3] saturate-[0.85]"
               />
             </div>
-            <figcaption className="mt-3 font-body text-[13px] leading-[1.6] text-muted-foreground">
-              <a href={piece.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-foreground/25 hover:text-foreground transition-colors">
-                {piece.credit}
-              </a>
-            </figcaption>
+            {piece.credit && (
+              <figcaption className="mt-3 font-body text-[13px] leading-[1.6] text-muted-foreground">
+                {piece.source ? (
+                  <a href={piece.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-foreground/25 hover:text-foreground transition-colors">
+                    {piece.credit}
+                  </a>
+                ) : (
+                  piece.credit
+                )}
+              </figcaption>
+            )}
           </figure>
 
           <div className="mt-14 pt-10 border-t border-foreground/15 flex flex-col gap-7">

@@ -3,7 +3,15 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // Tests build the static archive; src/test/archive-remote.test.ts covers the fetch.
+    {
+      name: "orions:archive-remote",
+      resolveId: (id) => (id === "virtual:archive-remote" ? "\0virtual:archive-remote" : undefined),
+      load: (id) => (id === "\0virtual:archive-remote" ? "export default null;" : undefined),
+    },
+  ],
   test: {
     environment: "jsdom",
     globals: true,

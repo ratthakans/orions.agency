@@ -12,6 +12,7 @@
  *  renders as a pull line. */
 
 import type { PictureData } from "@/components/Picture";
+import remotePosts from "virtual:archive-remote";
 import photo01 from "@/assets/archive/01.jpg?as=picture";
 import photo02 from "@/assets/archive/02.jpg?as=picture";
 import photo03 from "@/assets/archive/03.jpg?as=picture";
@@ -33,17 +34,21 @@ type ArchivePiece = {
   theme: ArchiveTheme;
   title: string;
   dek: string;
-  /** A Pexels photograph (free to use under the Pexels licence), saved in
-   *  src/assets/archive and credited to its photographer with a link back. */
-  image: PictureData;
+  /** Static pieces: a Pexels photograph (free to use under the Pexels
+   *  licence), saved in src/assets/archive and credited to its photographer
+   *  with a link back. Back-office posts: the public URL of their cover. */
+  image: PictureData | string;
   credit: string;
+  /** Empty for a back-office post with no link: the credit renders as text. */
   source: string;
   /** object-position for the 3:2 and 4:3 crops */
   focus: string;
   body: string[];
 };
 
-export const archive: ArchivePiece[] = [
+/** The twelve pieces the site shipped with — the archive whenever the back
+ *  office is not configured or cannot be read at build time. */
+const staticArchive: ArchivePiece[] = [
   {
     slug: "more-isnt-the-answer",
     n: "01",
@@ -280,6 +285,12 @@ export const archive: ArchivePiece[] = [
     ],
   },
 ];
+
+/** Posts from the back office (see src/lib/archive-remote.ts) when the build
+ *  could fetch them; otherwise the static pieces above. */
+export const archive: ArchivePiece[] = remotePosts
+  ? remotePosts.map(({ imageUrl, ...post }) => ({ ...post, image: imageUrl }))
+  : staticArchive;
 
 export const archiveThemes: ArchiveTheme[] = ["Point of View", "Brand Idea", "Method", "Signature Approaches"];
 

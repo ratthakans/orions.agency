@@ -377,7 +377,7 @@ h1:lang(th) em, h2:lang(th) em, h3:lang(th) em, h4:lang(th) em, h5:lang(th) em, 
   font-family: inherit;
 }
 
-/* The master idea is set in Newsreader, as written — "Stories, Refined." —
+/* The master idea is set in Newsreader, as written — "Stories, Grounded." —
    not in the uppercase display face every other heading uses. It is the one
    line on the site that should read like a signature rather than a label.
    h1.hero-title outranks both h1:not([lang]) and h1:lang(th) above. */

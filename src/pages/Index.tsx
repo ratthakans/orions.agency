@@ -6,55 +6,35 @@ import SEO from "@/components/SEO";
 import CTABand from "@/components/CTABand";
 import SectionLabel from "@/components/SectionLabel";
 import Picture from "@/components/Picture";
-import HeroReel from "@/components/HeroReel";
-import heroPoster from "@/assets/hero-reel-poster.jpg?as=picture";
+import FieldPlate from "@/components/FieldPlate";
+import FieldImage from "@/components/FieldImage";
+import FieldCases from "@/components/FieldCases";
+import FieldUnits from "@/components/FieldUnits";
 import founderPortrait from "@/assets/team/founder-portrait.jpg?as=picture";
-import audiQ8 from "@/assets/credits/audi-q8.jpg?as=picture";
-import zolza from "@/assets/credits/zolza.jpg?as=picture";
-import keyArtA from "@/assets/work/artdir/artdir-06.jpg?as=picture";
-import keyArtB from "@/assets/work/artdir/artdir-17.jpg?as=picture";
-import keyArtC from "@/assets/work/artdir/artdir-10.jpg?as=picture";
-import campaignPhoto from "@/assets/work/photography/04.jpg?as=picture";
-import type { PictureData } from "@/components/Picture";
-import { approaches, brand, getApproach, services } from "@/data/practice";
-import { caseStudies } from "@/data/caseStudies";
+import { approaches, brand, discipline, services } from "@/data/practice";
+import { frameRows } from "@/data/field";
 
-const featuredSlugs = ["heavy-organizer", "hongmove", "khaoyai-country-club"];
-const featuredCases = featuredSlugs.flatMap((slug) => {
-  const item = caseStudies.find((work) => work.slug === slug);
-  return item ? [item] : [];
-});
+const frames = frameRows.flat();
 
-type Plate = { title: string; kind: string; image: PictureData };
-const plateRows: Plate[][] = [
-  [
-    { title: "Key art", kind: "Art direction", image: keyArtA },
-    { title: "Campaign", kind: "Photography", image: campaignPhoto },
-    { title: "Audi Q8 TFSI e", kind: "Brand film", image: audiQ8 },
-  ],
-  [
-    { title: "ZOLZA", kind: "Brand world", image: zolza },
-    { title: "Key art", kind: "Art direction", image: keyArtB },
-    { title: "Key art", kind: "Art direction", image: keyArtC },
-  ],
-];
-const plates = plateRows.flat();
-
-/** Home runs in the founder's order — concept, work, services, about — and
- *  closes on the promise. Each blueprint layer appears on exactly one page;
- *  what shows here is the one-line form, with the detail a click away. */
+/** Home in the blueprint's order: hero, frames, about, work, services with the
+ *  field units, approaches and the trust anchor, then the promise. */
 const Index = () => (
   <div>
     <SEO
-      title="ORIONS — Stories, Refined. · Boutique Creative Studio"
-      description="ORIONS คือ boutique creative studio — ค้นหาว่าอะไรคือสิ่งที่สำคัญจริงของแบรนด์ ทำให้มันคมขึ้น และทำให้เรื่องนั้นมีชีวิตอยู่ในทุกสิ่งที่แบรนด์ทำ"
+      title="ORIONS — Stories, Grounded. · Creative Studio & Field Production"
+      description="ORIONS — Creative Studio & Field Production ในกรุงเทพฯ คิดเรื่องที่ลึกจริง เปิดทางเข้าพื้นที่ยาก และถ่ายทำในโลกความจริง ทั้งมุมสูง ใต้น้ำ ภูเขา และชายแดน"
       path="/"
-      schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: "Stories, Refined.", description: "ORIONS is a boutique creative studio. We don't reinvent brands. We refine what makes them worth caring about." }}
+      schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: brand.master, description: `ORIONS is a creative studio and field production company. ${brand.belief.en}` }}
     />
 
     {/* Concept, part one: the master idea and the belief under it. */}
     <section className="section-ink min-h-[90svh] px-6 md:px-10 flex items-center relative isolate overflow-hidden">
-      <HeroReel still={heroPoster} />
+      {/* Holds the hero until field footage arrives; HeroReel goes back here. */}
+      <div aria-hidden className="absolute inset-0">
+        <FieldPlate terrain="aerial" className="absolute inset-0 w-full h-full opacity-60 [&_.survey-legs]:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-background/20" />
+        <span className="absolute right-6 md:right-10 bottom-5 font-mono text-[10px] tracking-[0.16em] uppercase text-foreground/70">Field footage pending</span>
+      </div>
       <div className="max-w-[1400px] mx-auto w-full pt-36 pb-16 md:pb-20 relative z-10">
         <div className="flex items-start justify-between gap-8">
           <Reveal><SectionLabel label={`ORIONS · ${brand.descriptor}`} /></Reveal>
@@ -63,7 +43,7 @@ const Index = () => (
         <Reveal delay={0.08} emphasis="lead">
           <h1 className="mt-12 md:mt-16 hero-title">
             <span className="block whitespace-nowrap">Stories,</span>
-            <span className="block whitespace-nowrap">Refined.</span>
+            <span className="block whitespace-nowrap">Grounded.</span>
           </h1>
         </Reveal>
         <div className="mt-12 md:mt-16 pt-7 border-t border-foreground/30 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-20">
@@ -90,8 +70,7 @@ const Index = () => (
       </div>
     </section>
 
-    {/* The work leads: six frames picked for craft, before a word of method.
-        One row height per row, each frame at its own ratio — a contact sheet. */}
+    {/* Six frames from the field, one row height per row — a contact sheet. */}
     <section className="px-6 md:px-10 border-t border-foreground/15">
       <div className="max-w-[1400px] mx-auto py-14 md:py-20">
         <div className="flex items-end justify-between gap-8">
@@ -102,39 +81,23 @@ const Index = () => (
           </Link>
         </div>
         <div aria-hidden className="sprocket-edge mt-10" />
-        {plateRows.map((row, r) => (
+        {frameRows.map((row, r) => (
           <div key={r} className="mt-2.5 md:mt-3 grid grid-cols-2 gap-2.5 md:flex md:gap-3">
-            {row.map((plate) => {
-              const ar = plate.image.img.w / plate.image.img.h;
-              const n = plates.indexOf(plate) + 1;
-              return (
-                <Link
-                  key={plate.title + n}
-                  to="/work"
-                  style={{ "--ar": ar } as React.CSSProperties}
-                  className={`group block md:[flex:var(--ar)_1_0%] ${ar > 1.3 ? "col-span-2" : ""}`}
-                >
-                  <span
-                    className={`relative block overflow-hidden border border-foreground/12 group-hover:border-foreground/40 transition-colors md:aspect-[var(--ar)] ${
-                      ar > 1.3 ? "aspect-video" : "aspect-[4/5]"
-                    }`}
-                  >
-                    <Picture
-                      data={plate.image}
-                      alt={`${plate.title} — ${plate.kind}`}
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </span>
-                  {/* Caption sits under the frame, the way a contact sheet is
-                      marked — never over the picture. */}
-                  <span className="mt-2 mb-2 flex items-baseline justify-between gap-3 font-mono text-[10px] tracking-[0.16em] uppercase">
-                    <span aria-hidden className="text-foreground/45 tabular-nums">{String(n).padStart(3, "0")}</span>
-                    <span className="text-right text-muted-foreground group-hover:text-foreground transition-colors">{plate.title} · {plate.kind}</span>
-                  </span>
-                </Link>
-              );
-            })}
+            {row.map((frame) => (
+              <figure
+                key={frame.title}
+                style={{ "--ar": frame.ar } as React.CSSProperties}
+                className={`md:[flex:var(--ar)_1_0%] ${frame.ar > 1.5 ? "col-span-2" : ""}`}
+              >
+                <div className={`relative overflow-hidden border border-foreground/12 md:aspect-[var(--ar)] ${frame.ar > 1.5 ? "aspect-video" : "aspect-[4/5]"}`}>
+                  <FieldImage image={frame.image} terrain={frame.terrain} alt={`${frame.title} — ${frame.place}`} />
+                </div>
+                <figcaption className="mt-2 mb-2 flex items-baseline justify-between gap-3 font-mono text-[10px] tracking-[0.16em] uppercase">
+                  <span aria-hidden className="text-foreground/45 tabular-nums">{String(frames.indexOf(frame) + 1).padStart(3, "0")}</span>
+                  <span className="text-right text-muted-foreground">{frame.title} · {frame.place}</span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         ))}
         <div aria-hidden className="sprocket-edge mt-2.5 md:mt-3" />
@@ -148,7 +111,7 @@ const Index = () => (
         <div>
           <SectionLabel label="About" />
           <Reveal emphasis="lead">
-            <h2 className="mt-8 h-display-md max-w-[16ch]">Small by choice. One eye on every frame.</h2>
+            <h2 className="mt-8 h-display-md max-w-[16ch]">Small by choice. Built for the field.</h2>
           </Reveal>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-8 md:gap-12 items-start">
@@ -160,7 +123,7 @@ const Index = () => (
           />
           <div>
             <p lang="th" className="max-w-[520px] font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.8] text-foreground/80">
-              งานสร้างสรรค์ที่ดีไม่ได้เกิดจากจำนวนคน แต่เกิดจากคนที่เห็นภาพทั้งหมดพร้อมกัน
+              งานสารคดีและภาพยนตร์ที่ดีเกิดจากทีมที่คิดลึก เข้าถึงจริง และคุมทุกเฟรมได้ในทุกสถานการณ์
             </p>
             <p lang="th" className="mt-6 font-thai text-[15px]">รัฐกันต์ สุวรรณภักดี</p>
             <p className="mt-1 font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">Founder &amp; Creative Director</p>
@@ -179,7 +142,7 @@ const Index = () => (
           <div>
             <SectionLabel label="Selected work" />
             <Reveal emphasis="lead">
-              <h2 className="mt-8 h-display-lg">Stories made visible.</h2>
+              <h2 className="mt-8 h-display-lg">Frames from the field.</h2>
             </Reveal>
           </div>
           <Link to="/work" className="cta-link">
@@ -187,36 +150,13 @@ const Index = () => (
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-5 lg:gap-x-8 gap-y-12">
-          {featuredCases.map((item, i) => (
-            <Reveal
-              key={item.slug}
-              emphasis="quiet"
-              className={i === 0 ? "md:col-span-2 lg:col-span-8" : i === 1 ? "lg:col-span-4" : "md:col-span-2 lg:col-span-12"}
-            >
-              <Link to="/work/$slug" params={{ slug: item.slug }} className="group block">
-                <div className={`film-frame bg-surface-2 ${i === 0 ? "aspect-[16/10]" : i === 1 ? "aspect-[4/5]" : "aspect-[21/9]"}`}>
-                  <Picture
-                    data={item.cover}
-                    alt={item.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute left-4 top-4 z-[3] font-mono text-[11px] tracking-[0.18em] uppercase text-white bg-black/50 px-2 py-1">
-                    {getApproach(item.approach)?.name ?? item.approach}
-                  </span>
-                </div>
-                <div className="mt-5 font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground">{item.niche} · {item.year}</div>
-                <h3 className="mt-2 font-display text-[23px] md:text-[27px]">{item.title}</h3>
-                <p lang="th" className="mt-3 font-thai thai-wrap text-[14px] leading-[1.75] text-foreground/80">{item.verdictShort}</p>
-              </Link>
-            </Reveal>
-          ))}
+        <div className="mt-14">
+          <FieldCases />
         </div>
       </div>
     </section>
 
-    {/* Services in one line each; the detail lives on /services. */}
+    {/* Services in the order the work happens: shape, clear, shoot. */}
     <section className="px-6 md:px-10 border-t border-foreground/15">
       <div className="max-w-[1400px] mx-auto py-16 md:py-24">
         <div className="flex items-end justify-between gap-8">
@@ -235,29 +175,53 @@ const Index = () => (
             >
               <span className="font-mono text-[11px] text-muted-foreground">{s.n}</span>
               <h3 className="h-display-md">{s.name}</h3>
-              <p className="font-body text-[17px] md:text-[20px] text-foreground/80">{s.line}</p>
+              <div>
+                <p className="font-body text-[17px] md:text-[20px]">{s.line}</p>
+                <p lang="th" className="mt-3 font-thai thai-wrap text-[14px] md:text-[15px] leading-[1.75] text-foreground/75">{s.th}</p>
+              </div>
               <ArrowUpRight className="hidden md:block w-5 h-5 text-foreground/40 group-hover:text-foreground transition-colors" />
-            </Link>
-          ))}
-        </div>
-        {/* The approaches are what sets ORIONS apart, so they get one quiet line
-            here — set apart from the services, never listed as a fourth. */}
-        <div className="mt-8 flex flex-wrap items-baseline gap-x-8 gap-y-3">
-          <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Signature approaches</span>
-          {approaches.map((a) => (
-            <Link key={a.slug} to="/services" hash={a.slug} className="cta-link">
-              <span>{a.name} — {a.equals}</span>
-              <ArrowUpRight className="w-4 h-4" />
             </Link>
           ))}
         </div>
       </div>
     </section>
 
+    <section className="px-6 md:px-10 border-t border-foreground/15">
+      <div className="max-w-[1400px] mx-auto py-16 md:py-24">
+        <SectionLabel label="Field units" />
+        <Reveal emphasis="lead">
+          <h2 className="mt-8 h-display-lg max-w-[18ch]">Above, below, and on the ground.</h2>
+        </Reveal>
+        <div className="mt-12 md:mt-14">
+          <FieldUnits />
+        </div>
+      </div>
+    </section>
+
+    {/* How the three services are worked, and the discipline under them. */}
+    <section className="section-paper px-6 md:px-10">
+      <div className="max-w-[1400px] mx-auto py-16 md:py-24">
+        <SectionLabel label="Signature approaches" />
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
+          {approaches.map((a) => (
+            <Link key={a.slug} to="/services" hash={a.slug} className="group block pt-7 border-t border-foreground/30">
+              <h3 className="h-display-md">{a.name}</h3>
+              <p className="mt-4 font-serif text-[24px] md:text-[30px] leading-[1.15]">{a.line}</p>
+              <p lang="th" className="mt-5 max-w-[520px] font-thai thai-wrap text-[15px] md:text-[16px] leading-[1.8] text-foreground/80">{a.th}</p>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-16 md:mt-20 pt-7 border-t border-foreground/30 grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-20">
+          <p className="font-display text-[18px] md:text-[22px] leading-[1.3]">{discipline.line}</p>
+          <p lang="th" className="max-w-[520px] font-thai thai-wrap text-[15px] leading-[1.8] text-foreground/80">{discipline.th}</p>
+        </div>
+      </div>
+    </section>
+
     <CTABand
       eyebrow="The promise"
-      title={<>{brand.promise.first} {brand.promise.then}</>}
-      subtitle="เล่าเรื่องของแบรนด์ให้เราฟัง เราจะช่วยมองว่าสิ่งไหนควรถูกทำให้ชัด"
+      title={brand.promise}
+      subtitle="เล่าโจทย์ พื้นที่ หรือภารกิจของคุณให้เราฟัง เราจะช่วยวางโครงเรื่องและพามันลงสู่ภาคสนามจริง"
       primary={{ label: "Talk to ORIONS", to: "/contact" }}
       secondary={{ label: "Explore our work", to: "/work" }}
       tone="ink"

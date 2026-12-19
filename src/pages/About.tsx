@@ -15,8 +15,8 @@ const fields = Array.from(new Set(caseStudies.map((item) => item.niche)));
 const About = () => (
   <div>
     <SEO
-      title="About ORIONS — One creative director. Every story."
-      description="ORIONS คือ boutique creative studio ในกรุงเทพฯ นำโดยรัฐกันต์ สุวรรณภักดี — งานทุกชิ้นผ่านสายตาเดียวกันตั้งแต่โจทย์จนถึงงานที่ส่งมอบ"
+      title="About ORIONS — A small crew for real places"
+      description="ORIONS คือ creative studio และทีม field production ในกรุงเทพฯ นำโดยรัฐกันต์ สุวรรณภักดี ดูแลตั้งแต่โครงเรื่อง การเข้าพื้นที่ จนถึงภาพที่ถ่ายกลับมา"
       path="/about"
     />
 
@@ -24,11 +24,11 @@ const About = () => (
       <div className="max-w-[1280px] mx-auto pt-28 md:pt-36 pb-16 md:pb-24">
         <SectionLabel label={`About · ${brand.descriptor}`} />
         <Reveal emphasis="lead">
-          <h1 className="mt-9 h-display-lg max-w-[15ch]">One creative director. Every story.</h1>
+          <h1 className="mt-9 h-display-lg max-w-[15ch]">A small crew that goes where the story is.</h1>
         </Reveal>
         <Reveal delay={0.1}>
           <p lang="th" className="mt-9 max-w-[720px] font-thai thai-wrap text-[17px] md:text-[20px] leading-[1.8] text-foreground/85">
-            งานสร้างสรรค์ที่ดีไม่ได้เกิดจากจำนวนคน แต่เกิดจากคนที่เห็นภาพทั้งหมดพร้อมกัน ตั้งแต่โจทย์ทางธุรกิจ เรื่องของแบรนด์ ไปจนถึงรายละเอียดของงานที่ส่งมอบ
+            ทีมเล็กเข้าถึงพื้นที่ได้ลึกกว่า และอยู่กับเรื่องได้นานกว่า เราดูแลตั้งแต่โครงเรื่อง การขออนุญาต ไปจนถึงเฟรมสุดท้ายด้วยสายตาเดียวกันของงานที่ส่งมอบ
           </p>
         </Reveal>
       </div>
@@ -87,7 +87,7 @@ const About = () => (
       <div className="max-w-[1280px] mx-auto py-16 md:py-24">
         <SectionLabel label="Across the record" />
         <Reveal emphasis="lead">
-          <h2 className="mt-8 h-display-md max-w-[22ch]">Different fields. The same way of looking.</h2>
+          <h2 className="mt-8 h-display-md max-w-[22ch]">Brand work, on the same record.</h2>
         </Reveal>
         <ul className="mt-12 pt-7 border-t border-foreground/15 flex flex-wrap gap-x-8 gap-y-3">
           {fields.map((field) => (

@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { caseStudies } from "@/data/caseStudies";
 import { portfolio } from "@/data/portfolio";
-import { approaches, method, principles, services } from "@/data/practice";
+import { approaches, discipline, fieldUnits, principles, services } from "@/data/practice";
 import { archive, archiveThemes } from "@/data/archive";
 import { siteSchema } from "@/lib/site-schema";
 
@@ -58,38 +58,32 @@ describe("site shape", () => {
 
 describe("blueprint", () => {
   it("has three services of six items each, in the blueprint's order", () => {
-    expect(services.map((s) => s.name)).toEqual(["Brand & Strategy", "Creative & Communication", "Brand Experience"]);
+    expect(services.map((s) => s.name)).toEqual(["Creative Direction", "Access & Operations", "Field Production"]);
     services.forEach((s) => expect(s.items).toHaveLength(6));
   });
 
   /** "สองตัวนี้ไม่ใช่ service เพิ่ม" — they must never be listed as services. */
   it("has two signature approaches, kept apart from the services", () => {
-    expect(approaches.map((a) => a.name)).toEqual(["Creative Unlock", "Stories Embed"]);
-    expect(approaches.map((a) => a.equals)).toEqual(["Possibility", "Coherence"]);
+    expect(approaches.map((a) => a.name)).toEqual(["Deep Narrative", "Calculated Access"]);
     const serviceNames = new Set(services.map((s) => s.name));
     approaches.forEach((a) => expect(serviceNames.has(a.name)).toBe(false));
   });
 
-  it("works Observe → Reframe → Shape → Embed, on four principles", () => {
-    expect(method.steps.map((s) => s.name)).toEqual(["Observe", "Reframe", "Shape", "Embed"]);
+  it("leads the field units with Aerial and rests on a four-step discipline", () => {
+    expect(fieldUnits.map((u) => u.name)).toEqual(["Aerial", "Underwater & Sea", "Forest & Mountain", "Border & Restricted"]);
+    expect(services[2].items).toContain("Aerial");
+    expect(discipline.steps.map((s) => s.name)).toEqual(["Assess", "Clear", "Prepare", "Execute"]);
     expect(principles).toHaveLength(4);
   });
 
-  /** The site has changed models three times; none of the old ones may leak back. */
+  /** The site has changed models four times; none of the old ones may leak back. */
   it("does not grow a previous model back", () => {
     const surfaces = ["Index", "Services", "About", "Work", "CaseStudy", "Contact", "Archive", "ArchivePost"]
       .map((name) => fromRoot(`src/pages/${name}.tsx`))
       .concat([fromRoot("src/data/practice.ts"), documentSource(), fromRoot("public/llms.txt")])
       .join("\n");
-    expect(surfaces).not.toMatch(/Three movements|getMovement|Story · Direction · Expression|The ORIONS method|Boutique by design|Where aesthetic meets algorithm/);
+    expect(surfaces).not.toMatch(/Three movements|getMovement|Story · Direction · Expression|The ORIONS method|Boutique by design|Where aesthetic meets algorithm|Creative Unlock|Stories Embed|Stories, Refined|[Bb]outique/);
     expect(surfaces).not.toMatch(/Discover.{0,40}Connect.{0,40}Shape/s);
-  });
-
-  it("tags every case with an approach, and backs every approach with a case", () => {
-    const slugs = new Set(approaches.map((a) => a.slug));
-    caseStudies.forEach((cs) => expect(slugs).toContain(cs.approach));
-    approaches.forEach((a) => expect(caseStudies.some((cs) => cs.approach === a.slug)).toBe(true));
-    expect(fromRoot("src/data/caseStudies.ts")).not.toMatch(/^\s+(act|actTitle|movement):/m);
   });
 
   /** Each public heading belongs to exactly one page. Reads h1/h2 with inline
@@ -129,12 +123,12 @@ describe("blueprint", () => {
     expect(fromRoot("src/pages/Index.tsx")).toContain("Stories,");
     // The schema computes these from practice.ts, so check the values it renders.
     const [org, service, site] = siteSchema;
-    expect(org.slogan).toBe("Stories, Refined.");
-    expect(site.alternateName).toBe("Stories, Refined.");
+    expect(org.slogan).toBe("Stories, Grounded.");
+    expect(site.alternateName).toBe("Stories, Grounded.");
     const offers = (service.hasOfferCatalog as { itemListElement: { itemOffered: { name: string } }[] }).itemListElement;
     expect(offers.map((o) => o.itemOffered.name)).toEqual([...services, ...approaches].map((x) => x.name));
-    expect(fromRoot("public/llms.txt")).toContain("Stories, Refined.");
-    expect(fromRoot("src/data/practice.ts")).toContain("Boutique Creative Studio");
+    expect(fromRoot("public/llms.txt")).toContain("Stories, Grounded.");
+    expect(fromRoot("src/data/practice.ts")).toContain("Creative Studio & Field Production");
   });
 
   /** The master line is Newsreader, and heading spans never fall to the Thai
@@ -193,8 +187,10 @@ describe("work page", () => {
     expect(work).toContain("cs.verdictShort");
   });
 
-  it("lets a visitor filter the record by approach", () => {
-    expect(fromRoot("src/pages/Work.tsx")).toContain("cs.approach === approach");
+  it("puts the field record ahead of brand work", () => {
+    const work = fromRoot("src/pages/Work.tsx");
+    expect(work.indexOf("<FieldCases />")).toBeGreaterThan(0);
+    expect(work.indexOf("<FieldCases />")).toBeLessThan(work.indexOf("{/* 02 · CATEGORY BOARDS */}"));
   });
 
   /** A randomised-order gallery once caused a hydration mismatch, and the

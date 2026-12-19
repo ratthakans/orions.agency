@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { X, Play, ChevronLeft, ChevronRight, Layers, ArrowUpRight } from "lucide-react";
-import { approaches, getApproach, type ApproachSlug } from "@/data/practice";
 import Reveal from "@/components/Reveal";
 import SEO from "@/components/SEO";
 import SectionLabel from "@/components/SectionLabel";
+import FieldCases from "@/components/FieldCases";
 import { portfolio, type GalleryImage, type VideoItem } from "@/data/portfolio";
 import type { SiteItem } from "@/data/portfolio";
 import Picture, { type PictureData } from "@/components/Picture";
@@ -42,9 +42,6 @@ const Work = () => {
   // Curated case studies are the default sales surface; "ทั้งหมด" still lets
   // visitors browse every craft board. Order is deterministic (SSG-safe).
   const [active, setActive] = useState<string>("cases");
-  /** Filters the Selected work board by signature approach — the one place
-   *  the approaches are tested against the record rather than asserted. */
-  const [approach, setApproach] = useState<ApproachSlug | "all">("all");
   const [hoverVid, setHoverVid] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<
     | { kind: "img" | "video"; val: string; ar?: number; file?: boolean }
@@ -90,8 +87,8 @@ const Work = () => {
   return (
     <div>
       <SEO
-        title="Work — Selected Work · ORIONS"
-        description="Selected work by ORIONS — เรื่องของแบรนด์ที่ถูกค้นหา ขัดเกลา และถ่ายทอดผ่านแคมเปญ ภาพยนตร์ งานออกแบบ และประสบการณ์ดิจิทัล"
+        title="Work — Field Record & Brand Work · ORIONS"
+        description="งานภาคสนามของ ORIONS เล่าผ่านสภาพพื้นที่ วิธีเข้าถึง และแก่นเรื่องที่ได้กลับมา พร้อมงานแบรนด์ แคมเปญ และภาพยนตร์"
         path="/work"
         schema={{
           "@context": "https://schema.org",
@@ -103,18 +100,31 @@ const Work = () => {
         }}
       />
 
-      {/* 01 · HERO + filter */}
+      {/* 01 · HERO */}
       <section className="section-ink px-6 md:px-10">
         <div className="max-w-[1280px] mx-auto pt-28 md:pt-32 pb-12 md:pb-16">
           <SectionLabel label="Work" />
           <Reveal delay={0.05} emphasis="lead">
-            <h1 className="mt-8 h-display-lg">Selected work.</h1>
+            <h1 className="mt-8 h-display-lg">The field record.</h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p lang="th" className="mt-8 font-thai thai-wrap text-[15px] md:text-[17px] text-muted-foreground max-w-[640px] leading-[1.8]">
-              เริ่มจากเรื่องและสิ่งที่เราเห็นในแต่ละโจทย์ แล้วดูว่ามันมีชีวิตผ่านงานรูปแบบใด
+              แต่ละงานเล่าด้วยสามบรรทัด สภาพพื้นที่ วิธีเข้าถึง และแก่นเรื่องที่ได้กลับมา
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="px-6 md:px-10 border-t border-foreground/15">
+        <div className="max-w-[1280px] mx-auto py-16 md:py-20">
+          <FieldCases />
+        </div>
+      </section>
+
+      {/* Brand and commercial work, kept whole under its own heading. */}
+      <section className="section-ink px-6 md:px-10 border-t border-foreground/15">
+        <div className="max-w-[1280px] mx-auto py-14 md:py-16">
+          <h2 className="h-display-md">Brand work</h2>
           <div className="mt-9 flex flex-wrap gap-2" aria-label="เลือกประเภทผลงาน">
             {[...portfolio, { key: "all", chip: "ทั้งหมด" }].map((c) => (
               <button
@@ -366,22 +376,8 @@ const Work = () => {
               </div>
             ) : cat.cases ? (
               <>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 pb-5 border-b border-foreground/15">
-                <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">Approach</span>
-                {([{ slug: "all", name: "All" }, ...approaches] as { slug: string; name: string }[]).map((m) => (
-                  <button
-                    key={m.slug}
-                    type="button"
-                    onClick={() => setApproach(m.slug as ApproachSlug | "all")}
-                    aria-pressed={approach === m.slug}
-                    className={`min-h-11 lg:min-h-0 font-mono text-[11px] tracking-[0.16em] uppercase transition-colors ${approach === m.slug ? "text-foreground" : "text-muted-foreground hover:text-foreground/80"}`}
-                  >
-                    {m.name}
-                  </button>
-                ))}
-              </div>
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-                {cat.cases.filter((cs) => !MORE_CASES.has(cs.slug) && (approach === "all" || cs.approach === approach)).map((cs) => (
+                {cat.cases.filter((cs) => !MORE_CASES.has(cs.slug)).map((cs) => (
                   <Link
                     key={cs.slug}
                     to="/work/$slug" params={{ slug: cs.slug }}
@@ -396,7 +392,7 @@ const Work = () => {
                     <span aria-hidden className="halftone absolute inset-0" />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-90" />
                     <div className="absolute left-0 right-0 bottom-0 z-[3] p-4 flex flex-col gap-1">
-                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-foreground">{getApproach(cs.approach)?.name ?? cs.approach} · {cs.niche} · {cs.year}</span>
+                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-foreground">{cs.niche} · {cs.year}</span>
                       <span className="font-display text-[17px] md:text-[19px] font-medium tracking-[-0.01em] leading-tight">{cs.title}</span>
                       <span lang="th" className="font-thai text-[12px] leading-[1.55] text-foreground/80">{cs.verdictShort}</span>
                     </div>
@@ -404,7 +400,7 @@ const Work = () => {
                 ))}
               </div>
               {(() => {
-                const more = cat.cases.filter((cs) => MORE_CASES.has(cs.slug) && (approach === "all" || cs.approach === approach));
+                const more = cat.cases.filter((cs) => MORE_CASES.has(cs.slug));
                 if (!more.length) return null;
                 return (
                   <div className="mt-12">

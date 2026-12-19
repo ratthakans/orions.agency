@@ -300,7 +300,7 @@ const spread = (base: VideoItem[], extra: VideoItem[], every: number) =>
 const filmAndMotion: VideoItem[] = [...spread(videoFilm, zolzaFilms, 3), ...longformVids];
 
 export const portfolio: PortCategory[] = [
-  { key: "cases", chip: "Selected work", n: "01", title: "Selected work", sub: "Client brand cases", cases: caseStudies },
+  { key: "cases", chip: "Cases", n: "01", title: "Cases", sub: "Client brand cases", cases: caseStudies },
   { key: "digital", chip: "Digital experience", n: "02", title: "Digital experience", sub: "Live sites & applications", sites: digitalSites },
   { key: "event", chip: "Event", n: "03", title: "Event", sub: "Summits · launches · concerts · galas", events },
   { key: "film", chip: "Film & motion", n: "04", title: "Film & Motion", sub: "Brand film · long-form", videos: filmAndMotion, base: 240 },

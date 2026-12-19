@@ -1,113 +1,130 @@
 /** The ORIONS blueprint, as the site renders it. Every page reads from here.
  *
- *  Three layers and no more: the master idea (Stories, Refined.), three
- *  services, and two signature approaches that combine those services for a
- *  bigger problem. The method sits under them as how the work is done. The
- *  founder's words are used as written; nothing here is paraphrased. */
+ *  The master idea (Stories, Grounded.), three services in the order the work
+ *  happens — shape, clear, shoot — the field units that do the shooting, and
+ *  two signature approaches. Operational discipline sits under all of it. */
 
 export const brand = {
-  descriptor: "Boutique Creative Studio",
-  master: "Stories, Refined.",
+  descriptor: "Creative Studio & Field Production",
+  master: "Stories, Grounded.",
+  oneLiner: "Original stories. Cleared access. Real places.",
   belief: {
-    th: "ทุกแบรนด์มีเรื่องราวของตัวเองอยู่แล้ว ORIONS ไม่ได้เข้ามาเพื่อสร้างเรื่องใหม่ทุกครั้ง แต่เพื่อค้นหาว่าอะไรคือสิ่งที่สำคัญจริง ทำให้มันคมขึ้น และทำให้เรื่องนั้นมีชีวิตอยู่ในทุกสิ่งที่แบรนด์ทำ",
-    en: "We don't reinvent brands. We refine what makes them worth caring about.",
+    th: "เราคิดเรื่องที่ลึกจริง เปิดทางเข้าพื้นที่ยาก และลงมือถ่ายทำในโลกความจริง",
+    en: "We shape the story, clear the access, and shoot where real things happen.",
   },
-  promise: { first: "First, we find what matters.", then: "Then, we make it matter everywhere." },
+  promise: "Real places. Deeper stories.",
 };
 
-/** Brand Idea — where a story actually lives. */
-export const brandIdea = {
-  line: "A story is not what a brand says. It is what people come to understand.",
-  th: "เรื่องราวของแบรนด์ไม่ได้อยู่แค่ใน tagline หรือ campaign",
-  parts: [
-    { name: "Story", line: "what it means" },
-    { name: "Behavior", line: "how it acts" },
-    { name: "Aesthetic", line: "what form it takes" },
-    { name: "Experience", line: "how it is remembered" },
-  ],
-  close: "It should be experienced.",
-};
-
-export const pointOfView = "Better = More Intentional.";
+export const pointOfView = "Natural light. Real weather. The place as it stands.";
 
 export const principles = [
-  "More isn't the answer. Better is.",
-  "Nothing exists without intention.",
-  "Identity should be embedded, not applied.",
-  "One story. Many expressions.",
+  "The place leads. The camera follows.",
+  "Permission is part of the craft.",
+  "Small crews reach further.",
+  "Every frame carries its conditions.",
 ];
 
-type ServiceSlug = "brand-strategy" | "creative-communication" | "brand-experience";
+type ServiceSlug = "creative-direction" | "access-operations" | "field-production";
 
-type Service = { slug: ServiceSlug; n: string; name: string; line: string; items: string[] };
+type Service = { slug: ServiceSlug; n: string; name: string; line: string; th: string; items: string[] };
 
 export const services: Service[] = [
   {
-    slug: "brand-strategy",
+    slug: "creative-direction",
     n: "01",
-    name: "Brand & Strategy",
-    line: "Find what matters.",
-    items: ["Brand Strategy", "Positioning", "Brand Narrative", "Audience & Demand", "Messaging", "Opportunity Mapping"],
+    name: "Creative Direction",
+    line: "Find the deeper layer.",
+    th: "คอนเซปต์ โครงเรื่อง บทสารคดี และทิศทางงานภาพแบบ non-fiction สำหรับแบรนด์ พื้นที่ หรือภารกิจที่ต้องการความลึกมากกว่างานโฆษณา",
+    items: ["Concept", "Field Research", "Story Structure", "Documentary Script", "Treatment", "Visual Direction"],
   },
   {
-    slug: "creative-communication",
+    slug: "access-operations",
     n: "02",
-    name: "Creative & Communication",
-    line: "Give it a point of view.",
-    items: ["Creative Direction", "Campaign Concept", "Art Direction", "Content System", "Copywriting", "Film & Production"],
+    name: "Access & Operations",
+    line: "Turn friction into locations.",
+    th: "สำรวจโลเคชัน ประสานหน่วยงานภาครัฐ ทหาร และชุมชนท้องถิ่น จัดการใบอนุญาต โลจิสติกส์ภาคสนาม และมาตรการความปลอดภัย",
+    items: ["Location Scouting", "Permits & Clearances", "Government & Military Liaison", "Community Liaison", "Field Logistics", "Safety Planning"],
   },
   {
-    slug: "brand-experience",
+    slug: "field-production",
     n: "03",
-    name: "Brand Experience",
-    line: "Make it live in the real world.",
-    items: ["Brand Identity", "Digital Experience", "UX/UI", "Customer Journey", "Service Experience", "Spatial & Physical Experience"],
+    name: "Field Production",
+    line: "Shoot in real conditions.",
+    th: "ทีมถ่ายทำเฉพาะกิจสำหรับพื้นที่เข้าถึงยาก ทั้งมุมสูง ใต้น้ำ ทะเลเปิด ป่าลึก ภูเขา สัตว์ป่า สภาพอากาศสุดขั้ว และพื้นที่ความมั่นคงหรือชายแดน",
+    items: ["Aerial", "Underwater & Open Sea", "Forest & Mountain", "Wildlife", "Extreme Weather", "Border & Restricted Areas"],
   },
 ];
 
-export type ApproachSlug = "creative-unlock" | "stories-embed";
+export type Terrain = "aerial" | "underwater" | "sea" | "mountain" | "border" | "rain";
 
-type Approach = {
-  slug: ApproachSlug;
-  name: string;
-  line: string;
-  /** Who it is for, in the founder's words */
-  for: string;
-  /** The line the approach turns on */
-  pivot: string;
-  /** Creative Unlock = Possibility · Stories Embed = Coherence */
-  equals: string;
-};
+type FieldUnit = { slug: string; name: string; line: string; th: string; items: string[]; terrain: Terrain };
 
-/** Not two more services — the way ORIONS combines the three for a bigger
- *  problem. The site must never list them alongside the services as peers. */
+/** Field Production, opened up by environment. Aerial leads: it scouts the
+ *  ground for the other three before it films anything. */
+export const fieldUnits: FieldUnit[] = [
+  {
+    slug: "aerial",
+    name: "Aerial",
+    line: "Read the land from above.",
+    th: "ภาพมุมสูงที่เล่าขนาด ระยะ และรูปทรงของพื้นที่ เริ่มจากบินสำรวจเพื่อวางแผน แล้วจึงบินถ่ายเพื่อเล่าเรื่อง ทุกเที่ยวบินวางแผนเส้นทาง ขออนุญาต และประเมินสภาพอากาศก่อนขึ้น",
+    items: ["Drone Cinematography", "Aerial Survey & Scouting", "Flight Planning & Clearance", "Coastline, Forest & Mountain"],
+    terrain: "aerial",
+  },
+  {
+    slug: "marine",
+    name: "Underwater & Sea",
+    line: "Work with the tide.",
+    th: "ถ่ายทำใต้น้ำ บนเรือ และในทะเลเปิด โดยวางแผนตามคลื่น กระแสน้ำ และทัศนวิสัย",
+    items: ["Underwater", "On Board", "Open Sea"],
+    terrain: "underwater",
+  },
+  {
+    slug: "terrain",
+    name: "Forest & Mountain",
+    line: "Carry the camera in.",
+    th: "ทีมเล็กที่เดินเข้าไปพร้อมอุปกรณ์ และอยู่กับพื้นที่นานพอจะเห็นจังหวะของมัน",
+    items: ["Deep Forest", "High Ground", "Wildlife"],
+    terrain: "mountain",
+  },
+  {
+    slug: "restricted",
+    name: "Border & Restricted",
+    line: "Enter with clearance.",
+    th: "พื้นที่ชายแดนและความมั่นคง ทำงานร่วมกับหน่วยงานเจ้าของพื้นที่ภายในขอบเขตที่ได้รับอนุญาต",
+    items: ["Border Areas", "Government Sites", "Escorted Access"],
+    terrain: "border",
+  },
+];
+
+type ApproachSlug = "deep-narrative" | "calculated-access";
+
+type Approach = { slug: ApproachSlug; name: string; line: string; th: string };
+
+/** Not two more services — the way ORIONS works through all three. The site
+ *  must never list them alongside the services as peers. */
 export const approaches: Approach[] = [
   {
-    slug: "creative-unlock",
-    name: "Creative Unlock",
-    line: "Find another way forward.",
-    for: "สำหรับแบรนด์ที่กำลังหา growth ใหม่ audience ใหม่ demand ใหม่ product ใหม่ activation ใหม่ หรือ new S-curve",
-    pivot: "What haven't we seen yet?",
-    equals: "Possibility",
+    slug: "deep-narrative",
+    name: "Deep Narrative",
+    line: "Meaning before noise.",
+    th: "ขุดลงไปหาแก่นความจริงของคน พื้นที่ และภารกิจ ก่อนตัดสินใจลั่นชัตเตอร์",
   },
   {
-    slug: "stories-embed",
-    name: "Stories Embed",
-    line: "Make the story live everywhere.",
-    for: "สำหรับแบรนด์ที่มี direction แล้ว แต่ product, channel, communication และ experience ยังไม่รู้สึกเป็นเรื่องเดียวกัน",
-    pivot: "One story. Many expressions.",
-    equals: "Coherence",
+    slug: "calculated-access",
+    name: "Calculated Access",
+    line: "Preparation before entry.",
+    th: "ประเมินความเสี่ยง เคลียร์ใบอนุญาตตามกฎหมาย และวางแผนสำรองหน้างานก่อนพากองถ่ายเข้าพื้นที่",
   },
 ];
 
-export const getApproach = (slug: string) => approaches.find((a) => a.slug === slug);
-
-export const method = {
+/** The trust anchor: what happens before any crew enters a location. */
+export const discipline = {
+  line: "Calculated access. Controlled execution.",
+  th: "ทุกโปรเจกต์ของ ORIONS เริ่มต้นด้วยการประเมินความเสี่ยง การขออนุญาตที่ถูกต้อง และการวางแผนสำรองหน้างาน",
   steps: [
-    { name: "Observe", line: "See what others overlook." },
-    { name: "Reframe", line: "Find another way forward." },
-    { name: "Shape", line: "Turn meaning into form." },
-    { name: "Embed", line: "Make it live everywhere." },
+    { name: "Assess", line: "Risk, weather and terrain." },
+    { name: "Clear", line: "Permits, agencies and communities." },
+    { name: "Prepare", line: "Crew, safety and a second plan." },
+    { name: "Execute", line: "Shoot inside the plan." },
   ],
-  close: { line: "Refinement is not polish.", then: "It is precision." },
 };

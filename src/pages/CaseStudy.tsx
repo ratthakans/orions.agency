@@ -1,7 +1,6 @@
 import { SITE_URL } from "@/lib/site";
 import { Link, useParams, Navigate } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
-import { getApproach } from "@/data/practice";
 import Reveal from "@/components/Reveal";
 import SEO from "@/components/SEO";
 import SectionLabel from "@/components/SectionLabel";
@@ -44,7 +43,7 @@ const CaseStudy = () => {
   return (
     <div>
       <SEO
-        title={`${cs.title} — Selected Work · ORIONS`}
+        title={`${cs.title} — Brand Work · ORIONS`}
         description={cs.summary}
         path={`/work/${cs.slug}`}
         image={cs.cover.img.src}
@@ -65,7 +64,7 @@ const CaseStudy = () => {
           </Reveal>
 
           <div className="mt-10">
-            <SectionLabel index={getApproach(cs.approach)?.name ?? ""} label={`Case ${cs.n} / ${total}`} />
+            <SectionLabel index="Brand work" label={`Case ${cs.n} / ${total}`} />
           </div>
 
           <Reveal delay={0.1} emphasis="lead">
@@ -146,12 +145,6 @@ const CaseStudy = () => {
             <div key={row.n} className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-10 md:py-12 border-t border-foreground/15 first:border-t-0 first:pt-0">
               <div className="md:col-span-4">
                 <SectionLabel index={row.n} label={row.label} />
-                {row.quote && (
-                  <Link to="/services" hash={cs.approach} className="cta-link mt-5">
-                    <span>{getApproach(cs.approach)?.name}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                )}
               </div>
               <div className="md:col-span-8">
                 <p

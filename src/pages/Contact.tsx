@@ -10,16 +10,20 @@ import { track } from "@/lib/analytics";
 import Picture from "@/components/Picture";
 import founder from "@/assets/team/founder-portrait.jpg?as=picture";
 import { inquirySchema, type Inquiry } from "@/lib/contact";
-import { approaches, services } from "@/data/practice";
+import { brand, originals, services } from "@/data/practice";
 
 type FieldErrors = Partial<Record<keyof Inquiry, string>>;
 type SubmitStatus = { kind: "success" | "error"; message: string } | null;
 
-/** Grouped the way the site is: the three services, then the two signature
- *  approaches for a problem that needs more than one of them. */
 const packageGroups: { label: string; options: string[] }[] = [
   { label: "Services", options: services.map((item) => item.name) },
-  { label: "Signature approaches", options: approaches.map((item) => item.name) },
+  {
+    label: "ORIONS Originals",
+    options: [
+      "ORIONS Originals",
+      ...originals.map((item) => `ORIONS Originals — ${item.title}`),
+    ],
+  },
 ];
 
 const packageOptions = packageGroups.flatMap((group) => group.options);
@@ -40,7 +44,6 @@ const Contact = () => {
     brief: presetPkg ? "" : presetRaw ? `สนใจเรื่อง ${presetRaw}` : "",
   });
 
-  // Came from a package card → jump straight to the form (just type name + email + send)
   useEffect(() => {
     if (presetRaw) document.getElementById("brief")?.scrollIntoView({ behavior: "smooth", block: "start" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -48,7 +51,7 @@ const Contact = () => {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>(null);
-  const [hp, setHp] = useState(""); // honeypot — humans never fill this
+  const [hp, setHp] = useState("");
 
   const updateField = (key: keyof typeof form, value: string) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -58,7 +61,7 @@ const Contact = () => {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (hp) { // bot filled the hidden field — pretend success, drop silently
+    if (hp) {
       const message = "ได้รับข้อมูลแล้ว — ทีม ORIONS จะติดต่อกลับ";
       toast.success(message);
       setSubmitStatus({ kind: "success", message });
@@ -82,8 +85,6 @@ const Contact = () => {
     }
     setErrors({});
     setSubmitStatus(null);
-    // Delivered by Web3Forms to the studio inbox (VITE_WEB3FORMS_KEY, set in
-    // Vercel and inlined at build time).
     const w3key = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
     if (!w3key) {
       const message = "ระบบฟอร์มขัดข้องชั่วคราว — อีเมลหาเราที่ hello@orions.agency ได้เลย";
@@ -135,29 +136,23 @@ const Contact = () => {
   return (
     <div>
       <SEO
-        title="Contact — เริ่มต้นบทสนทนา · ORIONS"
-        description="มีเรื่องของแบรนด์ที่อยากทำให้ชัดขึ้น? เล่าโจทย์ให้ ORIONS ฟัง เริ่มต้นบทสนทนาที่ hello@orions.agency"
+        title="Contact — Production, Creative & Original Inquiries · ORIONS"
+        description="เล่าโจทย์ พื้นที่ หรือแคมเปญของคุณให้ ORIONS ฟัง เราจะช่วยวางภาษาภาพและพามันลงสู่การผลิตจริง — hello@orions.agency"
         path="/contact"
       />
 
-      {/* 01 — HERO + inline timeline */}
+      {/* 01 — HERO */}
       <section className="section-ink px-6 md:px-10">
         <div className="max-w-[1280px] mx-auto pt-28 md:pt-32 pb-20 md:pb-24">
-          <SectionLabel label="Start a conversation" />
+          <SectionLabel label="Contact" />
           <Reveal delay={0.05}>
-            <h1 lang="th" className="mt-8 h-display-lg max-w-[16ch] thai-wrap">
-              Have a story<br />worth refining?
+            <h1 className="mt-8 h-display-lg max-w-[16ch]">
+              Have a story<br />grounded in the field?
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p lang="th" className="mt-8 max-w-[640px] font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.8] text-foreground/85">
-              บอกเราว่าแบรนด์กำลังอยู่ตรงไหน และอยากให้ผู้คนเข้าใจหรือจดจำอะไร เราจะช่วยมองว่าควรเริ่มจากเรื่องไหน
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <p className="mt-8 font-mono text-[11px] tracking-[0.05em] text-muted-foreground">
-              <span className="text-foreground">—</span> เริ่มจากการสนทนา
+              {brand.promise.subcopy}
             </p>
           </Reveal>
 
@@ -166,18 +161,24 @@ const Contact = () => {
               <a href="#brief" className="cta-link cta-link-lg">
                 <span>ส่งโจทย์มา</span><ArrowUpRight className="w-[18px] h-[18px]" />
               </a>
-              <a href="mailto:hello@orions.agency?subject=Start a conversation — ORIONS" className="cta-link cta-link-lg cta-link-muted">
+              <a href="mailto:hello@orions.agency?subject=Production, Creative & Original Inquiry — ORIONS" className="cta-link cta-link-lg cta-link-muted">
                 <span>อีเมลนัดคุย</span><ArrowUpRight className="w-[18px] h-[18px]" />
               </a>
             </div>
           </Reveal>
 
-          {/* Direct lines — minimal (timeline removed; the meta line above already says what happens next) */}
+          {/* Direct lines with 2027 inquiry label */}
           <Reveal delay={0.25}>
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
-              <a href="mailto:hello@orions.agency" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">hello@orions.agency</a>
-              <a href="tel:+66893542628" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">+66 89 354 2628 · คุณพลอย</a>
-              <a href="https://line.me/ti/p/~orions" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">LINE @orions</a>
+            <div className="mt-12 pt-8 border-t border-foreground/15">
+              <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-foreground/65">
+                {brand.inquiryLabel}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
+                <a href="mailto:hello@orions.agency" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">hello@orions.agency</a>
+                <a href="tel:+66893542628" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">+66 89 354 2628 · คุณพลอย</a>
+                <a href="https://line.me/ti/p/~orions" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">LINE @orions</a>
+                <span className="inline-flex min-h-11 items-center lg:min-h-0 text-foreground/55">Bangkok</span>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -189,13 +190,13 @@ const Contact = () => {
           <SectionHeading
             lang="th"
             eyebrow="02 — Send a brief"
-            title={<>เล่าเรื่อง<em className="text-foreground">แบรนด์</em>ให้เราฟัง.</>}
+            title={<>เล่าโจทย์ พื้นที่ หรือ<em className="text-foreground">แคมเปญ</em>ให้เราฟัง.</>}
           />
 
           <div className="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
             <div className="md:col-span-7 card-soft p-7 md:p-9">
               <p lang="th" className="font-thai thai-wrap text-[14px] leading-[1.8] text-foreground/75 max-w-[44ch]">
-                แค่ <span className="text-foreground">ชื่อ · เบอร์ · อีเมล</span> ก็ทักได้เลย — เดี๋ยวเราติดต่อกลับไปคุย. รายละเอียดอื่นไว้คุยตอนนัดก็ได้.
+                แค่ <span className="text-foreground">ชื่อ · เบอร์ · อีเมล</span> ก็ทักได้เลย — เดี๋ยวเราติดต่อกลับไปคุย. รายละเอียดพื้นที่หรือโปรดักชันไว้คุยตอนนัดก็ได้.
               </p>
               <form onSubmit={submit} noValidate aria-busy={submitting} className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                 {[
@@ -231,7 +232,7 @@ const Contact = () => {
                   </div>
                 ))}
                 <div className="md:col-span-2">
-                  <label htmlFor="field-pkg" className={labelCls}>— 05 / สนใจเริ่มตรงไหน <span className="text-foreground/60">(ไม่บังคับ)</span></label>
+                  <label htmlFor="field-pkg" className={labelCls}>— 05 / ขอบเขตที่สนใจ <span className="text-foreground/60">(ไม่บังคับ)</span></label>
                   <select
                     id="field-pkg"
                     value={form.pkg}
@@ -256,14 +257,13 @@ const Contact = () => {
                     maxLength={2000}
                     value={form.brief}
                     onChange={(e) => updateField("brief", e.target.value)}
-                    placeholder="แบรนด์ของคุณกำลังเปลี่ยนอะไร และอยากให้ผู้คนเข้าใจหรือจดจำอะไร"
+                    placeholder="เล่าโจทย์ พื้นที่ถ่ายทำ แคมเปญ หรือโปรเจกต์ที่อยากร่วมงานกับ ORIONS"
                     aria-invalid={!!errors.brief}
                     aria-describedby={errors.brief ? "field-brief-error" : undefined}
                     className={`${inputCls} resize-none`}
                   />
                   {errors.brief && <p id="field-brief-error" role="alert" className="mt-2 font-mono text-[11px] tracking-[0.18em] uppercase text-destructive">{errors.brief}</p>}
                 </div>
-                {/* honeypot — hidden from humans */}
                 <div aria-hidden className="hidden" style={{ position: "absolute", left: "-9999px" }}>
                   <label>Website<input type="text" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} /></label>
                 </div>
@@ -289,14 +289,13 @@ const Contact = () => {
             </div>
 
             <div className="md:col-span-5 flex flex-col gap-6">
-              {/* Contact people — creative lead + sales line */}
               <div className="card-soft p-7 md:p-8">
                 <div className="flex items-center gap-5">
                   <Picture data={founder} alt="Ratthakans — Founder & Creative Director, ORIONS" className="w-20 h-20 md:w-24 md:h-24 rounded-none object-cover object-top shrink-0 grayscale-[0.3] saturate-[0.85]" />
                   <div>
                     <div className="font-mono text-[11px] tracking-[0.04em] text-foreground">— คนที่ดูแลงานคุณ</div>
                     <h3 lang="th" className="mt-1.5 font-display text-[22px] tracking-[-0.01em]">รัฐกันต์ สุวรรณภักดี</h3>
-                    <div lang="th" className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">Founder & Creative Director</div>
+                    <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">Founder &amp; Creative Director</div>
                   </div>
                 </div>
                 <div className="mt-6 pt-5 border-t border-foreground/12">
@@ -305,19 +304,17 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Book a call — primary highlight */}
               <div className="card-accent p-7 md:p-8">
-                <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-foreground">— Start a conversation</div>
+                <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-foreground">— {brand.inquiryLabel}</div>
                 <p lang="th" className="mt-4 font-thai thai-wrap text-[14px] leading-[1.8] text-foreground/80">
-                  ยังไม่แน่ใจว่าต้องเริ่มจากงานแบบไหน? ส่งเรื่องของแบรนด์มาได้ เราจะทำความเข้าใจโจทย์ก่อน แล้วเสนอแนวทางและขอบเขตที่เหมาะสม
+                  ไม่ว่าจะเป็นงานแคมเปญ แบรนด์ฟิล์ม ถ่ายทำภาคสนาม หรือร่วมเป็นพาร์ทเนอร์ใน ORIONS Originals — ส่งรายละเอียดมาคุยกันก่อนได้ครับ
                 </p>
-                <a href="mailto:hello@orions.agency?subject=Start a conversation — ORIONS"
+                <a href="mailto:hello@orions.agency?subject=Production, Creative & Original Inquiry — ORIONS"
                   className="cta-link mt-6">
                   <span>อีเมลนัดคุย</span><ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
 
-              {/* Studio */}
               <div className="card-soft p-7 md:p-8">
                 <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">— Studio</div>
                 <p lang="th" className="mt-6 font-thai thai-wrap text-[14px] leading-[1.8] text-foreground/80">
@@ -335,7 +332,6 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Sticky mobile LINE pill */}
       <a href="https://line.me/ti/p/~orions" target="_blank" rel="noreferrer"
         className="md:hidden fixed bottom-5 right-5 z-40 inline-flex min-h-11 items-center gap-2 bg-foreground text-background px-4 py-3 font-mono text-[11px] tracking-[0.22em] uppercase shadow-lg"
         aria-label="Chat on LINE">

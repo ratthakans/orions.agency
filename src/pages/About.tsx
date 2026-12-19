@@ -15,8 +15,8 @@ const fields = Array.from(new Set(caseStudies.map((item) => item.niche)));
 const About = () => (
   <div>
     <SEO
-      title="About ORIONS — One creative director. Every story."
-      description="ORIONS คือ boutique creative studio ในกรุงเทพฯ นำโดยรัฐกันต์ สุวรรณภักดี — งานทุกชิ้นผ่านสายตาเดียวกันตั้งแต่โจทย์จนถึงงานที่ส่งมอบ"
+      title="About ORIONS — Creative Studio & Field Production · Bangkok"
+      description="ORIONS — Creative Studio & Field Production ในกรุงเทพฯ นำโดยรัฐกันต์ สุวรรณภักดี ทีมขนาดกะทัดรัดที่คิดลึก เข้าถึงพื้นที่จริง และคุมทุกเฟรมได้ในทุกสถานการณ์"
       path="/about"
     />
 
@@ -24,28 +24,28 @@ const About = () => (
       <div className="max-w-[1280px] mx-auto pt-28 md:pt-36 pb-16 md:pb-24">
         <SectionLabel label={`About · ${brand.descriptor}`} />
         <Reveal emphasis="lead">
-          <h1 className="mt-9 h-display-lg max-w-[15ch]">One creative director. Every story.</h1>
+          <h1 className="mt-9 h-display-lg max-w-[16ch]">Founder-led. Built for real locations.</h1>
         </Reveal>
         <Reveal delay={0.1}>
           <p lang="th" className="mt-9 max-w-[720px] font-thai thai-wrap text-[17px] md:text-[20px] leading-[1.8] text-foreground/85">
-            งานสร้างสรรค์ที่ดีไม่ได้เกิดจากจำนวนคน แต่เกิดจากคนที่เห็นภาพทั้งหมดพร้อมกัน ตั้งแต่โจทย์ทางธุรกิจ เรื่องของแบรนด์ ไปจนถึงรายละเอียดของงานที่ส่งมอบ
+            {brand.about.subcopy}
           </p>
         </Reveal>
       </div>
     </section>
 
-    {/* The founder led the old page's fourth section. On a founder-led practice
-        that is the argument, so it runs second — right under the claim. */}
     <section className="px-6 md:px-10 border-t border-foreground/15">
       <div className="max-w-[1280px] mx-auto py-16 md:py-24">
         <SectionLabel label="From the founder" />
         <div className="mt-10">
-          <PersonProfile person={founder} lead="งานของเราเริ่มจากการสังเกตอย่างจริงจัง แล้วค่อยขัดเกลาจนเรื่องที่สำคัญชัดขึ้น" />
+          <PersonProfile
+            person={founder}
+            lead="งานของเราเริ่มจากการเข้าใจคนและพื้นที่จริง ก่อนวางภาษาภาพและพาทีมลงสู่หน้างานอย่างมีวินัย"
+          />
         </div>
       </div>
     </section>
 
-    {/* The director the founder brings in when the story is carried by film. */}
     <section className="px-6 md:px-10 border-t border-foreground/15">
       <div className="max-w-[1280px] mx-auto py-16 md:py-24">
         <SectionLabel label="Director" />
@@ -64,7 +64,6 @@ const About = () => (
       </div>
     </section>
 
-    {/* Point of view, as one line, with the principles that follow from it. */}
     <section className="bg-surface px-6 md:px-10 border-t border-foreground/15">
       <div className="max-w-[1280px] mx-auto py-16 md:py-24 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-24">
         <SectionLabel label="Point of view" />
@@ -74,20 +73,20 @@ const About = () => (
           </Reveal>
           <ul className="mt-12 border-t border-foreground/15">
             {principles.map((line) => (
-              <li key={line} className="py-5 border-b border-foreground/15 font-body text-[18px] md:text-[21px]">{line}</li>
+              <li key={line} className="py-5 border-b border-foreground/15 font-body text-[18px] md:text-[21px]">
+                {line}
+              </li>
             ))}
           </ul>
         </div>
       </div>
     </section>
 
-    {/* Substance from the record, not from adjectives: the fields actually
-        worked in, read out of the case studies. */}
     <section className="px-6 md:px-10 border-t border-foreground/15">
       <div className="max-w-[1280px] mx-auto py-16 md:py-24">
         <SectionLabel label="Across the record" />
         <Reveal emphasis="lead">
-          <h2 className="mt-8 h-display-md max-w-[22ch]">Different fields. The same way of looking.</h2>
+          <h2 className="mt-8 h-display-md max-w-[22ch]">Different terrain. The same discipline.</h2>
         </Reveal>
         <ul className="mt-12 pt-7 border-t border-foreground/15 flex flex-wrap gap-x-8 gap-y-3">
           {fields.map((field) => (

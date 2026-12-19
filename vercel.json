@@ -105,6 +105,21 @@
       "source": "/blog/:slug*",
       "destination": "/archive",
       "permanent": true
+    },
+    {
+      "source": "/work/democrat-party",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/royal-thai-air-force",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/palawat-party",
+      "destination": "/work",
+      "permanent": true
     }
   ],
   "rewrites": [

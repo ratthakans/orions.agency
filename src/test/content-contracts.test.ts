@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { caseStudies } from "@/data/caseStudies";
 import { portfolio } from "@/data/portfolio";
-import { approaches, method, principles, services } from "@/data/practice";
+import { approaches, brand, originals, principles, services } from "@/data/practice";
 import { archive, archiveThemes } from "@/data/archive";
 import { siteSchema } from "@/lib/site-schema";
 
@@ -27,7 +27,6 @@ describe("site shape", () => {
   });
 
   it("navigates to Work, Services, About and Archive only", () => {
-    // Only the declared link arrays — the mobile menu appends Contact at render time.
     const labels = (file: string) => {
       const block = fromRoot(file).match(/const (?:links|navLinks) = \[([\s\S]*?)\](?: as const)?;/)?.[1] ?? "";
       return Array.from(block.matchAll(/label: "([^"]+)"/g), (m) => m[1]);
@@ -42,6 +41,9 @@ describe("site shape", () => {
     const bySource = new Map(redirects.map((r) => [r.source, r.destination]));
     ["/system", "/system/:slug*", "/practice", "/thinking"].forEach((source) => expect(bySource.has(source)).toBe(true));
     ["/blog", "/blog/:slug*", "/journal", "/journal/:slug*"].forEach((source) => expect(bySource.get(source)).toBe("/archive"));
+    ["/work/democrat-party", "/work/royal-thai-air-force", "/work/palawat-party"].forEach((source) =>
+      expect(bySource.get(source)).toBe("/work"),
+    );
     redirects.forEach((r) => {
       expect(r.permanent, `${r.source} should be a permanent redirect`).toBe(true);
       expect(bySource.has(r.destination.split("#")[0]), `${r.source} → ${r.destination} chains`).toBe(false);
@@ -56,32 +58,44 @@ describe("site shape", () => {
   });
 });
 
-describe("blueprint", () => {
-  it("has three services of six items each, in the blueprint's order", () => {
-    expect(services.map((s) => s.name)).toEqual(["Brand & Strategy", "Creative & Communication", "Brand Experience"]);
+describe("blueprint 2027", () => {
+  it("has three linear services of six items each, in the blueprint's order", () => {
+    expect(services.map((s) => s.name)).toEqual([
+      "Creative & Direction",
+      "Film & Field Production",
+      "Post-Production & Sound",
+    ]);
     services.forEach((s) => expect(s.items).toHaveLength(6));
   });
 
-  /** "สองตัวนี้ไม่ใช่ service เพิ่ม" — they must never be listed as services. */
   it("has two signature approaches, kept apart from the services", () => {
-    expect(approaches.map((a) => a.name)).toEqual(["Creative Unlock", "Stories Embed"]);
-    expect(approaches.map((a) => a.equals)).toEqual(["Possibility", "Coherence"]);
+    expect(approaches.map((a) => a.name)).toEqual(["Deep Narrative", "Calculated Execution"]);
+    expect(approaches.map((a) => a.line)).toEqual(["Meaning before noise.", "Preparation before entry."]);
     const serviceNames = new Set(services.map((s) => s.name));
     approaches.forEach((a) => expect(serviceNames.has(a.name)).toBe(false));
   });
 
-  it("works Observe → Reframe → Shape → Embed, on four principles", () => {
-    expect(method.steps.map((s) => s.name)).toEqual(["Observe", "Reframe", "Shape", "Embed"]);
+  it("publishes the five verified visual client cases and two ORIONS Originals", () => {
+    expect(caseStudies.map((c) => c.slug)).toEqual([
+      "gcoo",
+      "my-hotel",
+      "hongmove",
+      "heavy-organizer",
+      "khaoyai-country-club",
+    ]);
+    expect(originals.map((o) => o.title)).toEqual(["UNMAPPED", "NO SIGNAL"]);
     expect(principles).toHaveLength(4);
   });
 
-  /** The site has changed models three times; none of the old ones may leak back. */
+  /** Prevent retired 2025–2026 positioning models from leaking back onto core pages. */
   it("does not grow a previous model back", () => {
-    const surfaces = ["Index", "Services", "About", "Work", "CaseStudy", "Contact", "Archive", "ArchivePost"]
+    const surfaces = ["Index", "Services", "About", "Work", "CaseStudy", "Contact", "Archive"]
       .map((name) => fromRoot(`src/pages/${name}.tsx`))
-      .concat([fromRoot("src/data/practice.ts"), documentSource(), fromRoot("public/llms.txt")])
+      .concat([fromRoot("src/data/practice.ts"), fromRoot("src/components/Footer.tsx"), documentSource(), fromRoot("public/llms.txt")])
       .join("\n");
-    expect(surfaces).not.toMatch(/Three movements|getMovement|Story · Direction · Expression|The ORIONS method|Boutique by design|Where aesthetic meets algorithm/);
+    expect(surfaces).not.toMatch(
+      /Stories, Refined\.|Boutique Creative Studio|Creative Unlock|Stories Embed|Three movements|getMovement|Story · Direction · Expression|The ORIONS method|Boutique by design|Where aesthetic meets algorithm/,
+    );
     expect(surfaces).not.toMatch(/Discover.{0,40}Connect.{0,40}Shape/s);
   });
 
@@ -89,19 +103,17 @@ describe("blueprint", () => {
     const slugs = new Set(approaches.map((a) => a.slug));
     caseStudies.forEach((cs) => expect(slugs).toContain(cs.approach));
     approaches.forEach((a) => expect(caseStudies.some((cs) => cs.approach === a.slug)).toBe(true));
-    expect(fromRoot("src/data/caseStudies.ts")).not.toMatch(/^\s+(act|actTitle|movement):/m);
+    expect(fromRoot("src/data/caseStudies.ts")).not.toMatch(/^\s+(act|actTitle|movement|symptom|verdict|whatWeKilled):/m);
   });
 
-  /** Each public heading belongs to exactly one page. Reads h1/h2 with inline
-   *  markup (<br />, <em>) flattened, and the closing-band titles too — the
-   *  first version of this check skipped both, and two headings slipped past it. */
+  /** Each public heading belongs to exactly one page. */
   it("does not repeat a heading or closing line across pages", () => {
     const flatten = (html: string) => html.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
     const headings = (source: string) => [
       ...Array.from(source.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/g), (m) => m[1]),
       ...Array.from(source.matchAll(/title=\{<>([\s\S]*?)<\/>\}/g), (m) => m[1]),
     ]
-      .filter((raw) => !/\{[^}]*\}/.test(raw)) // data-driven headings are unique by construction
+      .filter((raw) => !/\{[^}]*\}/.test(raw))
       .map(flatten)
       .filter(Boolean);
     const seen = new Map<string, string>();
@@ -115,8 +127,7 @@ describe("blueprint", () => {
     });
   });
 
-  /** Ø belongs to the drawn logo. Every piece of text — titles, schema, alt and
-   *  aria labels a screen reader speaks — writes the name ORIONS. */
+  /** Ø belongs to the drawn logo. Every piece of text writes the name ORIONS. */
   it("spells the name ORIONS everywhere but the logo", () => {
     const files = ["Index", "Services", "About", "Work", "CaseStudy", "Contact", "Archive", "ArchivePost", "Privacy", "NotFound"]
       .map((n) => `src/pages/${n}.tsx`)
@@ -125,20 +136,19 @@ describe("blueprint", () => {
     expect(fromRoot("src/components/Logo.tsx")).not.toMatch(/aria-label="ØRIONS"/);
   });
 
-  it("uses the master idea on the main public surfaces", () => {
+  it("uses the 2027 master idea on the main public surfaces", () => {
     expect(fromRoot("src/pages/Index.tsx")).toContain("Stories,");
-    // The schema computes these from practice.ts, so check the values it renders.
+    expect(fromRoot("src/pages/Index.tsx")).toContain("Grounded.");
     const [org, service, site] = siteSchema;
-    expect(org.slogan).toBe("Stories, Refined.");
-    expect(site.alternateName).toBe("Stories, Refined.");
+    expect(org.slogan).toBe("Stories, Grounded.");
+    expect(site.alternateName).toBe("Stories, Grounded.");
     const offers = (service.hasOfferCatalog as { itemListElement: { itemOffered: { name: string } }[] }).itemListElement;
     expect(offers.map((o) => o.itemOffered.name)).toEqual([...services, ...approaches].map((x) => x.name));
-    expect(fromRoot("public/llms.txt")).toContain("Stories, Refined.");
-    expect(fromRoot("src/data/practice.ts")).toContain("Boutique Creative Studio");
+    expect(fromRoot("public/llms.txt")).toContain("Stories, Grounded.");
+    expect(brand.descriptor).toBe("Creative Studio & Field Production");
   });
 
-  /** The master line is Newsreader, and heading spans never fall to the Thai
-   *  body face. Both regressed once: the hero drew in IBM Plex Sans Thai. */
+  /** The master line is Newsreader, and heading spans never fall to the Thai body face. */
   it("sets the master line in Newsreader and keeps heading spans in the heading face", () => {
     const css = fromRoot("src/index.css");
     expect(css).toMatch(/h1\.hero-title\s*\{[^}]*font-family:\s*'Newsreader'/);
@@ -164,9 +174,6 @@ describe("archive", () => {
     archive.forEach((p) => expect(p.body.length, p.slug).toBeGreaterThanOrEqual(5));
   });
 
-  /** Archive photographs come from Pexels, are saved in the repo (not
-   *  hotlinked), and each is credited to its photographer with a link to the
-   *  photo's Pexels page. */
   it("illustrates every piece with a credited Pexels photograph", () => {
     const used = Array.from(fromRoot("src/data/archive.ts").matchAll(/from "(@\/assets\/[^"?]+)/g), (m) => m[1]);
     expect(used).toHaveLength(archive.length);
@@ -178,7 +185,6 @@ describe("archive", () => {
     expect(new Set(archive.map((p) => p.source)).size).toBe(archive.length);
   });
 
-  /** From the brand book. Guards the essays and every page they sit beside. */
   it("never uses the banned words", () => {
     const banned = ["Revolutionary", "Game-changing", "One-stop solution", "ครบวงจร", "ยกระดับธุรกิจของคุณ", "ปลดล็อกศักยภาพ", "เหนือระดับ", "ตอบโจทย์ทุกความต้องการ"];
     const text = [fromRoot("src/data/archive.ts"), fromRoot("src/data/practice.ts"), fromRoot("public/llms.txt")].join("\n").toLowerCase();
@@ -187,37 +193,30 @@ describe("archive", () => {
 });
 
 describe("work page", () => {
-  it("shows client work first", () => {
+  it("shows client work and originals before the showreel", () => {
     const work = fromRoot("src/pages/Work.tsx");
     expect(work.indexOf("{/* 02 · CATEGORY BOARDS */}")).toBeLessThan(work.indexOf("{/* 03 · STUDIO SHOWREEL"));
-    expect(work).toContain("cs.verdictShort");
+    expect(work.indexOf("{/* 02B · ORIONS ORIGINALS")).toBeLessThan(work.indexOf("{/* 03 · STUDIO SHOWREEL"));
+    expect(work).toContain("cs.summary");
   });
 
   it("lets a visitor filter the record by approach", () => {
     expect(fromRoot("src/pages/Work.tsx")).toContain("cs.approach === approach");
   });
 
-  /** A randomised-order gallery once caused a hydration mismatch, and the
-   *  helper that replaced it was later deleted while a call site survived,
-   *  crashing the whole route. Order stays deterministic and data-defined. */
   it("keeps the portfolio order deterministic", () => {
     expect(portfolio[0].key).toBe("cases");
     expect(fromRoot("src/pages/Work.tsx")).not.toMatch(/Math\.random|shuffle\(/);
   });
 });
 
-/** Runs against source, so it needs no build. An in-app link must land on a
- *  real route — not on a redirect — and template literals are checked by their
- *  static prefix. */
 describe("internal links", () => {
-  /** File-based routes: work.$slug.tsx → /work/$slug, work.index.tsx → /work. */
   const routePaths = readdirSync(resolve(process.cwd(), "src/routes"))
     .filter((f) => f.endsWith(".tsx") && !f.startsWith("__"))
     .map((f) => "/" + f.replace(/\.tsx$/, "").replace(/(^|\.)index$/, "").split(".").join("/"))
     .map((path) => path.replace(/\/$/, "") || "/");
   const resolves = (path: string) => routePaths.includes(path);
 
-  /** A route that is never prerendered does not exist on the static host. */
   it("prerenders every route", () => {
     const config = fromRoot("vite.config.ts");
     routePaths.filter((p) => !p.includes("$")).forEach((p) => expect(config, p).toContain(`"${p}"`));

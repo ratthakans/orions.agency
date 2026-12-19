@@ -76,23 +76,23 @@ const CaseStudy = () => {
           </Reveal>
 
           <Reveal delay={0.16}>
-            <p lang="th" className="mt-6 font-body text-[18px] md:text-[24px] text-muted-foreground max-w-[640px] leading-[1.45]">
-              {cs.verdictShort}
+            <p lang="th" className="mt-6 font-thai thai-wrap text-[18px] md:text-[22px] text-muted-foreground max-w-[680px] leading-[1.65]">
+              {cs.summary}
             </p>
           </Reveal>
 
           {/* Meta strip */}
           <Reveal delay={0.2}>
-            <dl className="card-soft mt-12 grid grid-cols-2 gap-y-8 gap-x-6 p-8 max-w-[640px]">
+            <dl className="card-soft mt-12 grid grid-cols-1 sm:grid-cols-2 gap-y-8 gap-x-6 p-8 max-w-[680px]">
               {[
-                { k: "Category", v: cs.niche },
+                { k: "Scope", v: cs.niche },
                 { k: "Year", v: cs.year },
               ].map((m) => (
                 <div key={m.k}>
                   <dt className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
                     {m.k}
                   </dt>
-                  <dd className="mt-3 h-display-sm">
+                  <dd className="mt-3 font-display text-[18px] md:text-[21px] leading-[1.2]">
                     {m.v}
                   </dd>
                 </div>
@@ -125,28 +125,32 @@ const CaseStudy = () => {
                 alt={`${cs.title} — cover`}
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
               />
-              <span className="absolute left-4 bottom-4 md:left-6 md:bottom-6 z-[3] font-mono text-[11px] tracking-[0.18em] uppercase text-white bg-black/60 px-2 py-1">Frame {cs.n} / {total}</span>
+              <span className="absolute left-4 bottom-4 md:left-6 md:bottom-6 z-[3] font-mono text-[11px] tracking-[0.18em] uppercase text-white bg-black/60 px-2 py-1">
+                Frame {cs.n} / {total}
+              </span>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* The case in one section: five rows, one per stage, every word from the
-          case file. It used to be five full-screen sections of one paragraph
-          each, alternating ink and paper — long to scroll for what it said. */}
+      {/* 03 — CRAFT BREAKDOWN: Direction · Execution · Craft / Post */}
       <section className="px-6 md:px-10 border-t border-foreground/15">
         <div className="max-w-[1280px] mx-auto py-14 md:py-20">
           {[
-            { n: "01", label: "The Context", text: cs.symptom, quote: false },
-            { n: "02", label: "What We Found", text: cs.verdict, quote: true },
-            { n: "03", label: "The Conditions", text: cs.constraint, quote: false },
-            { n: "04", label: "What We Shaped", text: cs.whatWeDid, quote: false },
-            { n: "05", label: "The Refinement", text: cs.whatWeKilled, quote: false },
+            { n: "01", label: "Direction", sub: "แนวคิดและภาษาภาพที่ออกแบบ", text: cs.direction, showApproach: true },
+            { n: "02", label: "Execution", sub: "วิธีถ่ายทำจริงและสภาพแวดล้อมหน้างาน", text: cs.execution, showApproach: false },
+            { n: "03", label: "Craft / Post", sub: "การตัดต่อ เกรดสี และออกแบบเสียง", text: cs.craftPost, showApproach: false },
           ].map((row) => (
-            <div key={row.n} className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-10 md:py-12 border-t border-foreground/15 first:border-t-0 first:pt-0">
+            <div
+              key={row.n}
+              className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-10 md:py-12 border-t border-foreground/15 first:border-t-0 first:pt-0"
+            >
               <div className="md:col-span-4">
                 <SectionLabel index={row.n} label={row.label} />
-                {row.quote && (
+                <p lang="th" className="mt-3 font-thai text-[13px] text-muted-foreground">
+                  {row.sub}
+                </p>
+                {row.showApproach && (
                   <Link to="/services" hash={cs.approach} className="cta-link mt-5">
                     <span>{getApproach(cs.approach)?.name}</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -154,14 +158,7 @@ const CaseStudy = () => {
                 )}
               </div>
               <div className="md:col-span-8">
-                <p
-                  lang="th"
-                  className={
-                    row.quote
-                      ? "editorial-quote max-w-[680px] text-[20px] md:text-[28px]"
-                      : "font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.85] text-foreground/85 max-w-[640px]"
-                  }
-                >
+                <p lang="th" className="font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.85] text-foreground/85 max-w-[660px]">
                   {row.text}
                 </p>
               </div>
@@ -170,10 +167,7 @@ const CaseStudy = () => {
         </div>
       </section>
 
-      {/* BEFORE / AFTER — hidden until each case has real before/after frames (no placeholder imagery in production). */}
-
-      {/* Further frames — the cover is already the page's lead image, so it is
-          never repeated here. Two frames sit side by side; an odd one leads. */}
+      {/* Further frames — only shown when real additional stills exist */}
       {frames.length > 0 && (
         <section className="px-6 md:px-10 border-t border-foreground/15">
           <div className="max-w-[1280px] mx-auto py-16 md:py-24">
@@ -202,11 +196,12 @@ const CaseStudy = () => {
         </section>
       )}
 
-      {/* 06 — NEXT */}
+      {/* NEXT */}
       {next && (
         <section className="px-6 md:px-10 border-t border-foreground/15">
           <Link
-            to="/work/$slug" params={{ slug: next.slug }}
+            to="/work/$slug"
+            params={{ slug: next.slug }}
             className="group block max-w-[1280px] mx-auto py-16 md:py-24"
           >
             <div className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">

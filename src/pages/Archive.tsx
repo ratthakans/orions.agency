@@ -10,8 +10,8 @@ import { archive } from "@/data/archive";
 const Archive = () => (
   <div>
     <SEO
-      title="Archive — Notes on Stories, Refined. · ORIONS"
-      description="บันทึกสั้น ๆ จาก ORIONS ว่าด้วยมุมมอง แนวคิดของแบรนด์ วิธีทำงาน และ signature approaches"
+      title="Archive — Notes from the studio · ORIONS"
+      description="บันทึกสั้น ๆ จาก ORIONS ว่าด้วยมุมมอง การเล่าเรื่อง และวิธีทำงาน"
       path="/archive"
     />
 
@@ -19,7 +19,7 @@ const Archive = () => (
       <div className="max-w-[1280px] mx-auto pt-28 md:pt-36 pb-16 md:pb-24">
         <SectionLabel label="Archive" />
         <Reveal emphasis="lead">
-          <h1 className="mt-9 h-display-lg max-w-[16ch]">Notes on stories, refined.</h1>
+          <h1 className="mt-9 h-display-lg max-w-[16ch]">Notes from the studio.</h1>
         </Reveal>
       </div>
     </section>

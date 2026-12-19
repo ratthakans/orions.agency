@@ -1,6 +1,6 @@
 # ORIONS — Visual System
 
-The site expresses **Stories, refined.** through typography, sequence and precise spacing. This document describes the live implementation in `src/index.css`, `tailwind.config.ts` and `src/fonts.ts`.
+The site expresses **Stories, Grounded.** through typography, sequence and precise spacing. This document describes the live implementation in `src/index.css`, `tailwind.config.ts` and `src/fonts.ts`.
 
 ## Palette
 
@@ -13,7 +13,7 @@ Use CSS variables for every surface and line. `--accent`, `--ring`, and the Tail
 | Role | Face | Rule |
 |---|---|---|
 | English headings | Unbounded 500/600 | Uppercase, tight tracking, fluid `.h-display-*` scale. A `<span>` inside a heading inherits the heading's face (the document is `lang=th`, which would otherwise hand it IBM Plex Sans Thai) |
-| Master line and editorial statements | Newsreader 400/500 | "Stories, Refined." in the hero and on the share image, set as written (not uppercase); also case-page verdicts, approach pivots on `/services` and Archive pull lines |
+| Master line and editorial statements | Newsreader 400/500 | "Stories, Grounded." in the hero and on the share image, set as written (not uppercase); also approach pivots on `/services`, Originals taglines and Archive pull lines |
 | Body and Thai | IBM Plex Sans Thai | Comfortable measure and generous leading; Thai is never forced uppercase |
 | Labels and metadata | IBM Plex Mono | Small uppercase labels, indexes and navigation details |
 
@@ -39,9 +39,9 @@ Interactions use underlines, opacity and small movements, with reduced-motion al
 
 ## Structure
 
-The site follows the ORIONS blueprint: **Stories, Refined.** · three services · two signature approaches. Pages are concept, work, services and about, plus the Archive, contact and privacy; nav is Work · Services · About · Archive.
+The site follows the ORIONS 2027 Master Blueprint: **Stories, Grounded.** · Creative Studio & Field Production · three linear services (Creative & Direction, Film & Field Production, Post-Production & Sound) · two signature approaches (Deep Narrative, Calculated Execution) · verified client work (GCOO, MY HOTEL, HONG MOVE, HEAVY ORGANIZER, KHAO YAI COUNTRY CLUB) · ORIONS Originals (UNMAPPED, NO SIGNAL). Nav is Work · Services · About · Archive.
 
-Each blueprint layer appears on exactly one page. Home: the master idea and belief (hero), the brand idea (Story · Behavior · Aesthetic · Experience), selected work, one line per service (approaches are not shown here), the founder, and the promise as its closing band. `/services`: the three services with their six items each, the two signature approaches set apart from them (they combine services — they are never listed as services), and the method Observe → Reframe → Shape → Embed. `/about`: the founder, the point of view as one line (Better = More Intentional.) over the four principles, the record. Brand voice and the architecture diagram stay internal and never ship.
+Home follows the 7-section restructure map: Hero (showreel + Stories, Grounded.), Selected Frames (001–006), About (Founder-led), Selected Work & Campaigns (5 verified cases), ORIONS Originals (UNMAPPED & NO SIGNAL), Services (01/02/03) + Signature Approaches, and The Promise & Contact. `/services`: the three services with their six items each, Field Environments on a snow canvas, and the two signature approaches set apart from them. `/about`: founder-led claim, the team, the point of view (Original Stories. Real Locations. Disciplined Craft.) over the four principles, and the record.
 
 The Archive is a grid of twelve numbered pieces, each with a 4:3 thumbnail; an article opens on the same image at 3:2 with a credit beneath. Archive images are Pexels photographs chosen for what each piece says — the one place on the site that uses stock, by the founder's decision. They are saved in `src/assets/archive/` rather than hotlinked, and every one is credited "Photo by … on Pexels" with a link to its Pexels page (a test enforces both). Everywhere else, imagery is the studio's own work. No dates, no categories; each piece keeps its blueprint layer in data for structured data only.
 

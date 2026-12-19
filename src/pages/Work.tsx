@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { X, Play, ChevronLeft, ChevronRight, Layers, ArrowUpRight } from "lucide-react";
-import { approaches, getApproach, type ApproachSlug } from "@/data/practice";
+import { approaches, getApproach, originals, type ApproachSlug } from "@/data/practice";
 import Reveal from "@/components/Reveal";
 import SEO from "@/components/SEO";
 import SectionLabel from "@/components/SectionLabel";
@@ -10,11 +10,7 @@ import type { SiteItem } from "@/data/portfolio";
 import Picture, { type PictureData } from "@/components/Picture";
 import { SITE_URL } from "@/lib/site";
 
-/** Cases kept on the record but off the lead board: the board shows the five
- *  that carry the studio's taste, and these follow as a plain list. */
-const MORE_CASES = new Set(["democrat-party", "royal-thai-air-force", "palawat-party"]);
-
-/** Company flagship showreel — featured at the top of /work. */
+/** Company flagship showreel — featured on /work. */
 const SHOWREEL_ID = "308_jYAVkwI";
 
 /** Justified tile — flex-grows by the image's real aspect (read on load), uncropped. */
@@ -90,8 +86,8 @@ const Work = () => {
   return (
     <div>
       <SEO
-        title="Work — Selected Work · ORIONS"
-        description="Selected work by ORIONS — เรื่องของแบรนด์ที่ถูกค้นหา ขัดเกลา และถ่ายทอดผ่านแคมเปญ ภาพยนตร์ งานออกแบบ และประสบการณ์ดิจิทัล"
+        title="Work — Selected Work & ORIONS Originals · ORIONS"
+        description="Selected Work & Campaigns และ ORIONS Originals — งานลูกค้าที่มี Visual จริงและโปรเจกต์สารคดี/ภาคสนามโดย ORIONS Creative Studio & Field Production"
         path="/work"
         schema={{
           "@context": "https://schema.org",
@@ -111,12 +107,17 @@ const Work = () => {
             <h1 className="mt-8 h-display-lg">Selected work.</h1>
           </Reveal>
           <Reveal delay={0.1}>
-            <p lang="th" className="mt-8 font-thai thai-wrap text-[15px] md:text-[17px] text-muted-foreground max-w-[640px] leading-[1.8]">
-              เริ่มจากเรื่องและสิ่งที่เราเห็นในแต่ละโจทย์ แล้วดูว่ามันมีชีวิตผ่านงานรูปแบบใด
+            <p lang="th" className="mt-8 font-thai thai-wrap text-[15px] md:text-[17px] text-muted-foreground max-w-[660px] leading-[1.8]">
+              แยกงานลูกค้าที่มีภาพและวิดีโอจริงออกจากโปรเจกต์ต้นฉบับของสตูดิโอ — แสดงเฉพาะชิ้นงานที่ลงมือผลิตจริงเท่านั้น
             </p>
           </Reveal>
           <div className="mt-9 flex flex-wrap gap-2" aria-label="เลือกประเภทผลงาน">
-            {[...portfolio, { key: "all", chip: "ทั้งหมด" }].map((c) => (
+            {[
+              portfolio[0],
+              { key: "originals", chip: "ORIONS Originals" },
+              ...portfolio.slice(1),
+              { key: "all", chip: "ทั้งหมด" },
+            ].map((c) => (
               <button
                 key={c.key}
                 type="button"
@@ -381,7 +382,7 @@ const Work = () => {
                 ))}
               </div>
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-                {cat.cases.filter((cs) => !MORE_CASES.has(cs.slug) && (approach === "all" || cs.approach === approach)).map((cs) => (
+                {cat.cases.filter((cs) => approach === "all" || cs.approach === approach).map((cs) => (
                   <Link
                     key={cs.slug}
                     to="/work/$slug" params={{ slug: cs.slug }}
@@ -396,41 +397,86 @@ const Work = () => {
                     <span aria-hidden className="halftone absolute inset-0" />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-90" />
                     <div className="absolute left-0 right-0 bottom-0 z-[3] p-4 flex flex-col gap-1">
-                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-foreground">{getApproach(cs.approach)?.name ?? cs.approach} · {cs.niche} · {cs.year}</span>
+                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-foreground">{getApproach(cs.approach)?.name ?? cs.approach} · {cs.year}</span>
                       <span className="font-display text-[17px] md:text-[19px] font-medium tracking-[-0.01em] leading-tight">{cs.title}</span>
-                      <span lang="th" className="font-thai text-[12px] leading-[1.55] text-foreground/80">{cs.verdictShort}</span>
+                      <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-foreground/65">{cs.niche}</span>
+                      <span lang="th" className="mt-1 font-thai text-[12px] leading-[1.55] text-foreground/80">{cs.summary}</span>
                     </div>
                   </Link>
                 ))}
               </div>
-              {(() => {
-                const more = cat.cases.filter((cs) => MORE_CASES.has(cs.slug) && (approach === "all" || cs.approach === approach));
-                if (!more.length) return null;
-                return (
-                  <div className="mt-12">
-                    <div className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">More cases</div>
-                    <ul className="mt-4 border-t border-foreground/15">
-                      {more.map((cs) => (
-                        <li key={cs.slug}>
-                          <Link
-                            to="/work/$slug" params={{ slug: cs.slug }}
-                            className="group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_1.4fr_auto] items-baseline gap-x-8 gap-y-1 py-4 border-b border-foreground/15"
-                          >
-                            <span className="font-display text-[16px] md:text-[18px] leading-tight text-foreground/85 group-hover:text-foreground transition-colors">{cs.title}</span>
-                            <span lang="th" className="hidden md:block font-thai text-[13px] leading-[1.6] text-muted-foreground">{cs.verdictShort}</span>
-                            <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-foreground">{cs.niche} · {cs.year}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })()}
               </>
             ) : null}
           </div>
         </section>
       ))}
+
+      {/* 02B · ORIONS ORIGINALS — IP & Proof of Capability */}
+      {(active === "cases" || active === "originals" || active === "all") && (
+        <section id="originals" className="bg-surface px-6 md:px-10 border-t border-foreground/15 scroll-mt-24">
+          <div className="max-w-[1280px] mx-auto py-16 md:py-20">
+            <div className="flex items-end gap-4 border-b border-foreground/15 pb-3.5">
+              <span className="font-body font-medium text-[52px] md:text-[60px] leading-[0.78] tracking-[-0.03em] text-foreground/25">
+                IP
+              </span>
+              <div className="flex-1">
+                <h2 className="font-display text-[22px] md:text-[25px] font-medium tracking-[-0.01em] leading-[1.05]">
+                  ORIONS Originals
+                </h2>
+                <div className="mt-1.5 font-mono text-[11px] tracking-[0.1em] uppercase text-muted-foreground">
+                  Studio-owned slate · Outdoor, Survival &amp; Extreme
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+              {originals.map((orig) => (
+                <article
+                  key={orig.slug}
+                  className="border border-foreground/20 bg-background p-8 md:p-10 flex flex-col justify-between gap-10"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.2em] uppercase">
+                      <span className="text-muted-foreground tabular-nums">Original {orig.n}</span>
+                      <span className="border border-foreground/25 px-2.5 py-1 text-foreground/85">
+                        {orig.status}
+                      </span>
+                    </div>
+                    <h3 className="mt-7 h-display-md">{orig.title}</h3>
+                    <p className="mt-2 font-mono text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
+                      {orig.genre}
+                    </p>
+                    {orig.tagline && (
+                      <p lang="th" className="mt-6 font-serif text-[21px] md:text-[25px] leading-[1.35] text-foreground">
+                        “{orig.tagline}”
+                      </p>
+                    )}
+                    <p lang="th" className="mt-4 font-thai thai-wrap text-[15px] leading-[1.8] text-foreground/85">
+                      {orig.summaryTh}
+                    </p>
+                    <p lang="th" className="mt-2.5 font-thai thai-wrap text-[14px] leading-[1.8] text-muted-foreground">
+                      {orig.descriptionTh}
+                    </p>
+                  </div>
+                  <div className="pt-6 border-t border-foreground/15 flex items-center justify-between gap-4">
+                    <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-foreground/55">
+                      Partnership &amp; Sponsorship
+                    </span>
+                    <Link
+                      to="/contact"
+                      search={{ pkg: `ORIONS Originals — ${orig.title}` }}
+                      className="cta-link"
+                    >
+                      <span>Talk to ORIONS</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 03 · STUDIO SHOWREEL — company flagship reel.
           Full-bleed and matted to scope. The YouTube poster is a 1280×720 frame
@@ -443,13 +489,13 @@ const Work = () => {
       <section className="border-t border-foreground/15 py-12 md:py-16">
         <div className="px-6 md:px-10">
           <div className="max-w-[1400px] mx-auto">
-            <SectionLabel label="Showreel 2026" />
+            <SectionLabel label="Showreel" />
           </div>
         </div>
         <Reveal delay={0.05}>
           <button
             type="button"
-            aria-label="เล่นโชว์รีล ORIONS 2026"
+            aria-label="เล่นโชว์รีล ORIONS"
             onClick={() => setLightbox({ kind: "video", val: SHOWREEL_ID, ar: 16 / 9 })}
             onMouseEnter={() => setHoverVid(SHOWREEL_ID)}
             onMouseLeave={() => setHoverVid((h) => (h === SHOWREEL_ID ? null : h))}
@@ -459,7 +505,7 @@ const Work = () => {
               <img
                 src={`https://i.ytimg.com/vi/${SHOWREEL_ID}/maxresdefault.jpg`}
                 onError={(e) => { e.currentTarget.src = `https://i.ytimg.com/vi/${SHOWREEL_ID}/hqdefault.jpg`; }}
-                alt="ORIONS — Showreel 2026"
+                alt="ORIONS — Showreel"
                 width={1280}
                 height={720}
                 className="absolute inset-0 w-full h-full object-cover grayscale-[0.25] group-hover:grayscale-0 transition-[filter] duration-700"
@@ -467,7 +513,7 @@ const Work = () => {
               {hoverVid === SHOWREEL_ID && (
                 <iframe
                   src={`https://www.youtube.com/embed/${SHOWREEL_ID}?autoplay=1&mute=1&controls=0&loop=1&playlist=${SHOWREEL_ID}&modestbranding=1&playsinline=1&rel=0`}
-                  title="ORIONS — Showreel 2026"
+                  title="ORIONS — Showreel"
                   tabIndex={-1}
                   aria-hidden="true"
                   className="absolute left-0 top-1/2 -translate-y-1/2 w-full aspect-video pointer-events-none"

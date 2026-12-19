@@ -300,12 +300,12 @@ const spread = (base: VideoItem[], extra: VideoItem[], every: number) =>
 const filmAndMotion: VideoItem[] = [...spread(videoFilm, zolzaFilms, 3), ...longformVids];
 
 export const portfolio: PortCategory[] = [
-  { key: "cases", chip: "Selected work", n: "01", title: "Selected work", sub: "Client brand cases", cases: caseStudies },
-  { key: "digital", chip: "Digital experience", n: "02", title: "Digital experience", sub: "Live sites & applications", sites: digitalSites },
+  { key: "cases", chip: "Selected work", n: "01", title: "Selected Work & Campaigns", sub: "Client campaigns with verified visuals", cases: caseStudies },
+  { key: "film", chip: "Film & motion", n: "02", title: "Film & Motion", sub: "Brand film · documentary · long-form", videos: filmAndMotion, base: 240 },
   { key: "event", chip: "Event", n: "03", title: "Event", sub: "Summits · launches · concerts · galas", events },
-  { key: "film", chip: "Film & motion", n: "04", title: "Film & Motion", sub: "Brand film · long-form", videos: filmAndMotion, base: 240 },
+  { key: "stills", chip: "Art direction & photography", n: "04", title: "Art direction & Photography", sub: "Key visuals · brand identity · shoots", gallery: [...artDirection, ...photography] },
   { key: "music", chip: "Music video", n: "05", title: "Music video", sub: "Artists · covers · live", videos: musicVids, base: 240 },
   { key: "reels", chip: "Reels", n: "06", title: "Reels", sub: "Short-form · vertical", videos: reels, cols: 6 },
-  { key: "social", chip: "Social", n: "07", title: "Social posts & creative ads", sub: "Album posts & creative ads", albums: socialAlbums, gallery: socialAds },
-  { key: "stills", chip: "Art direction & photography", n: "08", title: "Art direction & Photography", sub: "Key visuals · brand identity · shoots", gallery: [...artDirection, ...photography] },
+  { key: "digital", chip: "Digital experience", n: "07", title: "Digital experience", sub: "Live sites & applications", sites: digitalSites },
+  { key: "social", chip: "Social", n: "08", title: "Social posts & creative ads", sub: "Album posts & creative ads", albums: socialAlbums, gallery: socialAds },
 ];

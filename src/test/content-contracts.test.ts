@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { caseStudies } from "@/data/caseStudies";
 import { portfolio } from "@/data/portfolio";
-import { approaches, discipline, fieldUnits, principles, services } from "@/data/practice";
+import { brand, capabilities, services, specialists, standards, terrains } from "@/data/practice";
 import { archive, archiveThemes } from "@/data/archive";
 import { siteSchema } from "@/lib/site-schema";
 
@@ -57,23 +57,35 @@ describe("site shape", () => {
 });
 
 describe("blueprint", () => {
-  it("has three services of six items each, in the blueprint's order", () => {
-    expect(services.map((s) => s.name)).toEqual(["Creative Direction", "Access & Operations", "Field Production"]);
-    services.forEach((s) => expect(s.items).toHaveLength(6));
+  it("sells six capabilities, three services of three parts, and four terrains", () => {
+    expect(services.map((s) => s.name)).toEqual(["Creative & Narrative Direction", "Access, Permits & Fixer Ops", "Field, Aerial & Specialist Production"]);
+    services.forEach((s) => expect(s.items).toHaveLength(3));
+    expect(capabilities).toHaveLength(6);
+    expect(capabilities.map((c) => c.name)).toContain("Aerial & Drone Unit");
+    expect(terrains).toHaveLength(4);
+    expect(standards.items).toHaveLength(3);
   });
 
-  /** "สองตัวนี้ไม่ใช่ service เพิ่ม" — they must never be listed as services. */
-  it("has two signature approaches, kept apart from the services", () => {
-    expect(approaches.map((a) => a.name)).toEqual(["Deep Narrative", "Calculated Access"]);
-    const serviceNames = new Set(services.map((s) => s.name));
-    approaches.forEach((a) => expect(serviceNames.has(a.name)).toBe(false));
+  /** Licence, medical and insurance claims need a document behind them first.
+   *  Delete the matching word here when that document exists. */
+  it("does not claim credentials that are not confirmed", () => {
+    const claims = JSON.stringify([capabilities, services, terrains, specialists, standards]) + fromRoot("public/llms.txt");
+    expect(claims).not.toMatch(/CAAT|Licensed|Medic|Safety Diver|Insurance|อพยพ/i);
   });
 
-  it("leads the field units with Aerial and rests on a four-step discipline", () => {
-    expect(fieldUnits.map((u) => u.name)).toEqual(["Aerial", "Underwater & Sea", "Forest & Mountain", "Border & Restricted"]);
-    expect(services[2].items).toContain("Aerial");
-    expect(discipline.steps.map((s) => s.name)).toEqual(["Assess", "Clear", "Prepare", "Execute"]);
-    expect(principles).toHaveLength(4);
+  it("uses one phone number, and neither LINE nor a sales name", () => {
+    const text = ["src/components/Nav.tsx", "src/components/Footer.tsx", "src/components/StickyMobileCTA.tsx", "src/pages/Contact.tsx", "src/lib/site.ts", "public/llms.txt"].map(fromRoot).join("\n") + JSON.stringify(siteSchema);
+    expect(text).toContain("+66 92 390 5464");
+    expect(text).not.toMatch(/354.?2628|พลอย|line\.me|LINE/);
+  });
+
+  /** Retired client work and party politics, off every surface and image name. */
+  it("keeps retired clients off the site and redirects their pages", () => {
+    const text = ["src/data/caseStudies.ts", "src/data/portfolio.ts", "src/data/archive.ts", "src/data/team.ts", "public/sitemap.xml"].map(fromRoot).join("\n");
+    expect(text).not.toMatch(/gcoo|my.?hotel|hong.?move|heavy.?organizer|khao.?yai|democrat|movement party|palawat/i);
+    ["gcoo", "my-hotel", "hongmove", "heavy-organizer", "khaoyai-country-club", "democrat-party", "palawat-party"].forEach((slug) =>
+      expect(redirects.find((r) => r.source === `/work/${slug}`)?.destination).toBe("/work"),
+    );
   });
 
   /** The site has changed models four times; none of the old ones may leak back. */
@@ -82,7 +94,7 @@ describe("blueprint", () => {
       .map((name) => fromRoot(`src/pages/${name}.tsx`))
       .concat([fromRoot("src/data/practice.ts"), documentSource(), fromRoot("public/llms.txt")])
       .join("\n");
-    expect(surfaces).not.toMatch(/Three movements|getMovement|Story · Direction · Expression|The ORIONS method|Boutique by design|Where aesthetic meets algorithm|Creative Unlock|Stories Embed|Stories, Refined|[Bb]outique/);
+    expect(surfaces).not.toMatch(/Three movements|getMovement|Story · Direction · Expression|The ORIONS method|Boutique by design|Where aesthetic meets algorithm|Creative Unlock|Stories Embed|Stories, Refined|Stories, Grounded|[Bb]outique/);
     expect(surfaces).not.toMatch(/Discover.{0,40}Connect.{0,40}Shape/s);
   });
 
@@ -123,12 +135,12 @@ describe("blueprint", () => {
     expect(fromRoot("src/pages/Index.tsx")).toContain("Stories,");
     // The schema computes these from practice.ts, so check the values it renders.
     const [org, service, site] = siteSchema;
-    expect(org.slogan).toBe("Stories, Grounded.");
-    expect(site.alternateName).toBe("Stories, Grounded.");
+    expect(org.slogan).toBe("Stories, Unfiltered.");
+    expect(site.alternateName).toBe("Stories, Unfiltered.");
     const offers = (service.hasOfferCatalog as { itemListElement: { itemOffered: { name: string } }[] }).itemListElement;
-    expect(offers.map((o) => o.itemOffered.name)).toEqual([...services, ...approaches].map((x) => x.name));
-    expect(fromRoot("public/llms.txt")).toContain("Stories, Grounded.");
-    expect(fromRoot("src/data/practice.ts")).toContain("Creative Studio & Field Production");
+    expect(offers.map((o) => o.itemOffered.name)).toEqual(services.map((x) => x.name));
+    expect(fromRoot("public/llms.txt")).toContain("Stories, Unfiltered.");
+    expect(brand.descriptor).toBe("Creative Agency & Field Production");
   });
 
   /** The master line is Newsreader, and heading spans never fall to the Thai
@@ -184,20 +196,19 @@ describe("work page", () => {
   it("shows client work first", () => {
     const work = fromRoot("src/pages/Work.tsx");
     expect(work.indexOf("{/* 02 · CATEGORY BOARDS */}")).toBeLessThan(work.indexOf("{/* 03 · STUDIO SHOWREEL"));
-    expect(work).toContain("cs.verdictShort");
   });
 
-  it("puts the field record ahead of brand work", () => {
+  it("puts the client cases ahead of the format boards", () => {
     const work = fromRoot("src/pages/Work.tsx");
-    expect(work.indexOf("<FieldCases />")).toBeGreaterThan(0);
-    expect(work.indexOf("<FieldCases />")).toBeLessThan(work.indexOf("{/* 02 · CATEGORY BOARDS */}"));
+    expect(work.indexOf("<SelectedCases />")).toBeGreaterThan(0);
+    expect(work.indexOf("<SelectedCases />")).toBeLessThan(work.indexOf("{/* 02 · CATEGORY BOARDS */}"));
   });
 
   /** A randomised-order gallery once caused a hydration mismatch, and the
    *  helper that replaced it was later deleted while a call site survived,
    *  crashing the whole route. Order stays deterministic and data-defined. */
   it("keeps the portfolio order deterministic", () => {
-    expect(portfolio[0].key).toBe("cases");
+    expect(portfolio[0].key).toBe("film");
     expect(fromRoot("src/pages/Work.tsx")).not.toMatch(/Math\.random|shuffle\(/);
   });
 });

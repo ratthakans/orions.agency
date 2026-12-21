@@ -4,7 +4,8 @@ import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SEO from "@/components/SEO";
 import SectionLabel from "@/components/SectionLabel";
-import { getCaseStudy, getAdjacent, caseStudies } from "@/data/caseStudies";
+import { getCaseStudy, getNext, caseStudies } from "@/data/caseStudies";
+import CaseRows from "@/components/CaseRows";
 import Picture from "@/components/Picture";
 
 const CaseStudy = () => {
@@ -13,9 +14,8 @@ const CaseStudy = () => {
 
   if (!cs) return <Navigate to="/work" replace />;
 
-  const { next } = getAdjacent(slug);
+  const next = getNext(slug);
   const total = String(caseStudies.length).padStart(2, "0");
-  const frames = cs.gallery.filter((img) => img !== cs.cover);
   const url = `${SITE_URL}/work/${cs.slug}`;
 
   const schema = [
@@ -26,7 +26,7 @@ const CaseStudy = () => {
       headline: cs.title,
       abstract: cs.summary,
       about: cs.niche,
-      dateCreated: cs.year,
+      ...(cs.year ? { dateCreated: cs.year } : {}),
       url,
       creator: { "@type": "Organization", name: "ORIONS", url: SITE_URL },
     },
@@ -43,8 +43,8 @@ const CaseStudy = () => {
   return (
     <div>
       <SEO
-        title={`${cs.title} — Brand Work · ORIONS`}
-        description={cs.summary}
+        title={`${cs.title} — Work · ORIONS`}
+        description={cs.challenge}
         path={`/work/${cs.slug}`}
         image={cs.cover.img.src}
         schema={schema}
@@ -64,7 +64,7 @@ const CaseStudy = () => {
           </Reveal>
 
           <div className="mt-10">
-            <SectionLabel index="Brand work" label={`Case ${cs.n} / ${total}`} />
+            <SectionLabel index="Work" label={`Case ${cs.n} / ${total}`} />
           </div>
 
           <Reveal delay={0.1} emphasis="lead">
@@ -76,41 +76,18 @@ const CaseStudy = () => {
 
           <Reveal delay={0.16}>
             <p lang="th" className="mt-6 font-body text-[18px] md:text-[24px] text-muted-foreground max-w-[640px] leading-[1.45]">
-              {cs.verdictShort}
+              {cs.summary}
             </p>
           </Reveal>
 
-          {/* Meta strip */}
           <Reveal delay={0.2}>
-            <dl className="card-soft mt-12 grid grid-cols-2 gap-y-8 gap-x-6 p-8 max-w-[640px]">
-              {[
-                { k: "Category", v: cs.niche },
-                { k: "Year", v: cs.year },
-              ].map((m) => (
-                <div key={m.k}>
-                  <dt className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
-                    {m.k}
-                  </dt>
-                  <dd className="mt-3 h-display-sm">
-                    {m.v}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-
-          {cs.domain && (
-            <Reveal delay={0.3}>
-              <a
-                href={cs.url || `https://${cs.domain}`}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-8 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] uppercase text-foreground hover:text-foreground transition-colors"
-              >
-                {cs.domain} <ArrowUpRight className="w-3 h-3" />
+            <div className="mt-10 pt-5 border-t border-foreground/15 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 font-mono text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
+              <span>{[cs.niche, cs.year].filter(Boolean).join(" · ")}</span>
+              <a href={cs.link.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 lg:min-h-0 text-foreground hover:text-foreground/70 transition-colors">
+                {cs.link.label} <ArrowUpRight className="w-3 h-3" />
               </a>
-            </Reveal>
-          )}
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -130,72 +107,13 @@ const CaseStudy = () => {
         </div>
       </section>
 
-      {/* The case in one section: five rows, one per stage, every word from the
-          case file. It used to be five full-screen sections of one paragraph
-          each, alternating ink and paper — long to scroll for what it said. */}
       <section className="px-6 md:px-10 border-t border-foreground/15">
         <div className="max-w-[1280px] mx-auto py-14 md:py-20">
-          {[
-            { n: "01", label: "The Context", text: cs.symptom, quote: false },
-            { n: "02", label: "What We Found", text: cs.verdict, quote: true },
-            { n: "03", label: "The Conditions", text: cs.constraint, quote: false },
-            { n: "04", label: "What We Shaped", text: cs.whatWeDid, quote: false },
-            { n: "05", label: "The Refinement", text: cs.whatWeKilled, quote: false },
-          ].map((row) => (
-            <div key={row.n} className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-10 md:py-12 border-t border-foreground/15 first:border-t-0 first:pt-0">
-              <div className="md:col-span-4">
-                <SectionLabel index={row.n} label={row.label} />
-              </div>
-              <div className="md:col-span-8">
-                <p
-                  lang="th"
-                  className={
-                    row.quote
-                      ? "editorial-quote max-w-[680px] text-[20px] md:text-[28px]"
-                      : "font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.85] text-foreground/85 max-w-[640px]"
-                  }
-                >
-                  {row.text}
-                </p>
-              </div>
-            </div>
-          ))}
+          <CaseRows item={cs} large />
         </div>
       </section>
 
-      {/* BEFORE / AFTER — hidden until each case has real before/after frames (no placeholder imagery in production). */}
-
-      {/* Further frames — the cover is already the page's lead image, so it is
-          never repeated here. Two frames sit side by side; an odd one leads. */}
-      {frames.length > 0 && (
-        <section className="px-6 md:px-10 border-t border-foreground/15">
-          <div className="max-w-[1280px] mx-auto py-16 md:py-24">
-            <SectionLabel label="Selected Frames" />
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-              {frames.map((img, i) => {
-                const lead = frames.length % 2 === 1 && i === 0;
-                return (
-                  <Reveal key={i} delay={0.04 * i} className={lead ? "md:col-span-2" : ""}>
-                    <div
-                      className="group relative w-full overflow-hidden rounded-none bg-muted"
-                      style={{ aspectRatio: lead ? "16 / 9" : "4 / 3" }}
-                    >
-                      <Picture
-                        data={img}
-                        alt={`${cs.title} — frame ${i + 2}`}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                      />
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 06 — NEXT */}
+      {/* NEXT */}
       {next && (
         <section className="px-6 md:px-10 border-t border-foreground/15">
           <Link
@@ -212,7 +130,7 @@ const CaseStudy = () => {
               <ArrowUpRight className="w-10 h-10 md:w-14 md:h-14 text-foreground shrink-0 transition-transform duration-500" />
             </div>
             <div className="mt-4 font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">
-              {next.niche} · {next.year}
+              {[next.niche, next.year].filter(Boolean).join(" · ")}
             </div>
           </Link>
         </section>

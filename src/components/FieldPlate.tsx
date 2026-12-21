@@ -88,18 +88,20 @@ const drawings: Record<Terrain, () => React.ReactNode> = {
       <path d="M150 520L512 292" strokeDasharray="3 8" opacity={0.85} strokeWidth={1.8} />
     </>
   ),
-  rain: () => (
+  road: () => (
     <>
-      <g opacity={0.35}>
-        {range(90).map((i) => {
-          const x = (i * 137) % 900 - 40;
-          const y = (i * 83) % 600;
-          const l = 26 + ((i * 29) % 46);
-          return <path key={i} d={`M${x} ${y}l${f(-l * 0.28)} ${l}`} />;
-        })}
-      </g>
-      {/* Viewfinder marks. */}
-      <path d="M200 190v-40h56M600 190v-40h-56M200 410v40h56M600 410v40h-56M386 300h28M400 286v28" opacity={0.95} strokeWidth={1.8} />
+      <Lines paths={contours(620, 180, 16, 34, 4.2)} />
+      <path d="M-10 540C160 520 180 400 330 400S520 480 610 380 640 220 810 200" strokeWidth={9} opacity={0.35} />
+      <path d="M-10 540C160 520 180 400 330 400S520 480 610 380 640 220 810 200" strokeDasharray="14 10" opacity={1} />
+    </>
+  ),
+  industrial: () => (
+    <>
+      <Lines paths={contours(140, 520, 16, 40, 2.9)} major={5} />
+      {/* A closed site on a survey grid, and the one road that reaches it. */}
+      <path d="M340 130H680V420H340zM380 170H500V270H380zM540 170H640V230H540zM380 310H460V380H380zM540 270H640V380H540z" opacity={0.85} strokeWidth={1.6} />
+      <path d="M320 110H700V440H320z" strokeDasharray="4 8" opacity={0.8} />
+      <path d="M510 440V600M0 340H320" strokeDasharray="14 10" opacity={0.9} strokeWidth={1.8} />
     </>
   ),
 };

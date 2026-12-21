@@ -1,5 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
+import { contact } from "@/lib/site";
 
 /** Sticky bottom action bar — mobile only. Hidden on /contact. */
 const StickyMobileCTA = () => {
@@ -16,13 +17,11 @@ const StickyMobileCTA = () => {
         <ArrowUpRight className="w-3.5 h-3.5" />
       </Link>
       <a
-        href="https://line.me/ti/p/~orions"
-        target="_blank"
-        rel="noreferrer"
+        href={contact.tel}
         className="flex min-h-11 items-center justify-center gap-2 py-3.5 btn-label bg-background text-foreground border-l border-foreground/15 hover:bg-orion hover:text-background transition-colors"
       >
-        <MessageCircle className="w-3.5 h-3.5" />
-        <span>LINE</span>
+        <Phone className="w-3.5 h-3.5" />
+        <span>โทร</span>
       </a>
     </div>
   );

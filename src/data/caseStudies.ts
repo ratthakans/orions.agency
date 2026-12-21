@@ -1,261 +1,79 @@
-import workHongmove from "@/assets/hongmove.jpg?as=picture";
-import workKhaoyai from "@/assets/golf-hero.jpg?as=picture";
-import workKhaoyaiB from "@/assets/golf-clubhouse.jpg?as=picture";
-import workKhaoyaiC from "@/assets/golf-lifestyle.jpg?as=picture";
-import workRtaf from "@/assets/rtaf.jpg?as=picture";
-import workDemocrat from "@/assets/democrat.jpg?as=picture";
-import workHeavy from "@/assets/heavy-organizer.jpg?as=picture";
-import workHeavyB from "@/assets/concert-crowd.jpg?as=picture";
-import workHeavyC from "@/assets/concert-backstage.jpg?as=picture";
-import workGcoo from "@/assets/gcoo.jpg?as=picture";
-import workMyHotel from "@/assets/work-myhotel.jpg?as=picture";
-import workPalawat from "@/assets/work-palawat.jpg?as=picture";
+import workRtaf from "@/assets/work/photography/17.jpg?as=picture";
+import workAudi from "@/assets/credits/audi-q8.jpg?as=picture";
+import workZolza from "@/assets/credits/zolza.jpg?as=picture";
 import type { PictureData } from "@/components/Picture";
 
-
+/** A case is told in three lines: the angle, how it was carried out, and what
+ *  it left behind. */
 export type CaseStudy = {
   slug: string;
   n: string;
   title: string;
-  /** Public domain / handle shown as a meta line */
-  domain: string;
   /** Category label */
   niche: string;
-  year: string;
+  year?: string;
   cover: PictureData;
-  gallery: PictureData[];
-  /** One-line essence of the engagement */
+  /** One-line essence, shown on the card and as the page description. */
   summary: string;
-  /**
-   * §33 patient file. The format is fixed; the weight is not — each case
-   * leads with whichever field is the hero. These two turn /work from a
-   * portfolio into a record of diagnoses:
-   *   symptom — what the client walked in asking for
-   *   verdict — what the real problem turned out to be
-   */
-  symptom: string;
-  verdict: string;
-  /**
-   * The verdict compressed to a single card-length line. Cards lead with this
-   * rather than `summary` — a scope line ("localize + payment gateway") is
-   * supplier language; the verdict is the consultancy talking.
-   */
-  verdictShort: string;
-  /** Short challenge line (deck "Challenge") */
+  /** Challenge / Angle */
   challenge: string;
-  /** Live site URL — "" if none (card shows no external link) */
-  url: string;
-  /** The constraint — the hardest part of the brief (เงื่อนไข) */
-  constraint: string;
-  /** What we did (เราทำ) */
-  whatWeDid: string;
-  /** What we refused to do — the thing the client wanted that we cut (สิ่งที่ตัดทิ้ง) */
-  whatWeKilled: string;
+  /** Access & Execution. Absent until the team supplies it: the page then
+   *  shows the row as pending instead of a guess. */
+  access?: string;
+  /** Narrative / Impact */
+  narrative: string;
+  /** Where to see it — the film, or the client's live site. */
+  link: { label: string; url: string };
 };
 
+/** STAGING — Audi and ZOLZA are drafted from what is public (the films and the
+ *  live site); the wording needs the team's check before launch. */
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "democrat-party",
-    n: "01",
-    title: "Democrat Party",
-    domain: "democrat.or.th",
-    niche: "Politics",
-    year: "2023",
-    cover: workDemocrat,
-    gallery: [workDemocrat], // real cover only — gallery hidden until real frames exist
-    summary: "ทำการเมืองสร้างสรรค์ผ่านกิจกรรม ไม่ใช่การหาเสียง",
-    symptom:
-      "อยากได้แคมเปญสื่อสารที่ทำให้คนรุ่นใหม่กลับมาสนใจพรรคอีกครั้ง",
-    verdict:
-      "เขาเดินเข้ามาขอเสียงที่ดังขึ้น ทั้งที่กฎหมายเลือกตั้งบีบทุกประโยคอยู่ก่อนแล้ว — ในกรอบแบบนี้ ทางออกเดียวคือพูดให้คมขึ้น ไม่ใช่พูดให้มากขึ้น",
-    verdictShort: "ในกรอบที่บีบทุกประโยค ทางออกคือพูดให้คมขึ้น ไม่ใช่มากขึ้น",
-    challenge: "แรงต้านทางการเมือง / ข้อจำกัดของกฎหมายเลือกตั้ง",
-    url: "https://democrat.or.th",
-    constraint:
-      "ทำการเมืองสร้างสรรค์ผ่านกิจกรรม ไม่ใช่การหาเสียง — ใต้กฎหมายเลือกตั้งและแรงต้านทางการเมือง ทุกประโยคมีกรอบ และทุกคำต้องผ่านการพิจารณาว่าเข้าข่ายหรือไม่",
-    whatWeDid:
-      "คอนเซปต์กิจกรรม + คอนเทนต์ที่สื่อสารจุดยืนโดยไม่เข้าข่ายหาเสียง — refine สารให้คมพอจะลงในกรอบที่กฎหมายอนุญาต โดยไม่สูญเสียพลังของเรื่อง",
-    whatWeKilled:
-      "สโลแกนที่เข้าใกล้การหาเสียงตรงๆ ตามที่ทีมงานอยากได้ — ตัดทิ้งตั้งแต่ brief แรก เพราะเข้าข่ายผิดกฎหมายเลือกตั้ง แม้จะจำง่ายกว่า",
-  },
-  {
-    slug: "gcoo",
-    n: "02",
-    title: "GCOO",
-    domain: "gcoo.io",
-    niche: "Mobility",
-    year: "2023",
-    cover: workGcoo,
-    gallery: [workGcoo], // real cover only — gallery hidden until real frames exist
-    summary: "เปิดตลาดไทยด้วย localization + payment gateway",
-    symptom:
-      "อยากเอาแบรนด์จากตลาดแม่มาเปิดในไทย ใช้แคมเปญเดิมที่เคยได้ผลมาแล้ว",
-    verdict:
-      "ปัญหาไม่ใช่การแปลภาษา แต่คือความเชื่อใจ — คนไทยยังไม่เคยใช้ของแบบนี้ และของที่ 'ย้ายมาทั้งดุ้น' จะถูกอ่านว่าไม่ใช่ของที่นี่",
-    verdictShort: "โจทย์ไม่ใช่ภาษา แต่คือความเชื่อใจในของที่คนไทยไม่เคยใช้",
-    challenge: "ข้อกฎหมาย / การดีลสถานที่เพื่อนำรถไปวาง",
-    url: "https://gcoo.io",
-    constraint:
-      "เปิดตลาดไทยด้วย localization + payment gateway — ใต้ข้อกฎหมายและการดีลพื้นที่วางรถจริง ในตลาดที่ผู้ใช้ยังไม่เคยเชื่อใจของแบบนี้มาก่อน",
-    whatWeDid:
-      "localize แบรนด์ + คอนเทนต์เปิดตลาด + งานสื่อสารหาพาร์ตเนอร์พื้นที่ — refine เรื่องของแบรนด์ต่างชาติให้คนไทยรู้สึกว่าเป็นของที่นี่",
-    whatWeKilled:
-      "แคมเปญเปิดตัวแบบเดียวกับที่บริษัทแม่เคยใช้ในตลาดอื่น — ตัดทิ้งเพราะคนไทยไม่เชื่อของที่ 'หน้าตาเหมือนย้ายมาทั้งดุ้น' โดยไม่ปรับให้เป็นของที่นี่จริง",
-  },
-  {
-    slug: "my-hotel",
-    n: "03",
-    title: "My Hotel",
-    domain: "pzentsmart.com",
-    niche: "Hospitality / OTA",
-    year: "2024",
-    cover: workMyHotel,
-    gallery: [workMyHotel],
-    summary: "วางตัวเป็น first smart hotel OTA ของไทย",
-    symptom:
-      "อยากได้เว็บและคอนเทนต์เปิดตัวแพลตฟอร์มจองโรงแรมใหม่",
-    verdict:
-      "แพลตฟอร์มยังไม่มีของจะขาย เพราะยังไม่มีโรงแรมไหนเชื่อพอจะเอาห้องมาให้ — งานจริงจึงอยู่ฝั่งซัพพลาย ไม่ใช่ฝั่งคนจอง",
-    verdictShort: "งานจริงอยู่ฝั่งโรงแรม ไม่ใช่ฝั่งคนจอง",
-    challenge: "การดีลกับผู้ให้บริการให้เกิดความเชื่อถือ",
-    url: "https://pzentsmart.com",
-    constraint:
-      "วางตัวเป็น first smart hotel OTA ของไทย — ของใหม่ที่ต้องสร้างความเชื่อถือกับผู้ให้บริการก่อนจะมีดีลและมีของให้ขายจริง",
-    whatWeDid:
-      "วางแบรนด์ + คอนเทนต์เปิดตัว + งานสื่อสารหาพาร์ตเนอร์โรงแรม — สร้างความน่าเชื่อถือให้แพลตฟอร์มใหม่ตั้งแต่วันแรก",
-    whatWeKilled:
-      "การชูฟีเจอร์เทคโนโลยีเป็นจุดขายหลัก — ตัดทิ้งเพราะโรงแรมไม่ได้อยากรู้ว่าระบบฉลาดแค่ไหน อยากรู้ว่าเชื่อใจได้ไหมมากกว่า",
-  },
-  {
-    slug: "hongmove",
-    n: "04",
-    title: "HONG MOVE",
-    domain: "hongmove.co.th",
-    niche: "Airport Mobility",
-    year: "2025",
-    cover: workHongmove,
-    gallery: [workHongmove], // real cover only — gallery hidden until real frames exist
-    summary: "เปิดตัว taxi VIP EV ใน AOT พร้อมวางระบบความเป็นไปได้",
-    symptom:
-      "อยากได้สื่อประชาสัมพันธ์เปิดตัวบริการแท็กซี่ VIP EV ในสนามบิน",
-    verdict:
-      "ในสนามบิน สารมีเวลาไม่กี่วินาทีและต้องข้ามสี่ภาษาพร้อมกัน — สิ่งที่ต้องออกแบบจึงเป็นความเร็วในการเข้าใจ ไม่ใช่ปริมาณสื่อ",
-    verdictShort: "ต้องออกแบบความเร็วในการเข้าใจ ไม่ใช่ปริมาณสื่อ",
-    challenge: "รองรับหลายภาษา — มาเลย์ · จีน · อาหรับ · ฮินดี",
-    url: "https://hongmove.co.th",
-    constraint:
-      "เปิดตัว taxi VIP EV ใน AOT พร้อมวางระบบความเป็นไปได้ — ผู้ใช้หลากภาษาในบริบทสนามบินที่ทุกคนต้องเข้าใจได้ทันทีในไม่กี่วินาที",
-    whatWeDid:
-      "งานสื่อสารและคอนเทนต์ 4 ภาษา (มาเลย์ · จีน · อาหรับ · ฮินดี) สำหรับบริบทสนามบิน — refine สารให้สั้น คม และข้ามกำแพงภาษาได้",
-    whatWeKilled:
-      "มาสคอตและมุกตลกในสื่อประชาสัมพันธ์ ที่ทีมงานเสนอให้ดูเป็นกันเอง — ตัดทิ้งเพราะบริบทสนามบินต้องการความน่าเชื่อถือมากกว่าความน่ารัก",
-  },
-  {
-    slug: "heavy-organizer",
-    n: "05",
-    title: "HEAVY ORGANIZER",
-    domain: "heavyorganizer.com",
-    niche: "Music Festival",
-    year: "2024",
-    cover: workHeavy,
-    gallery: [workHeavy, workHeavyB, workHeavyC],
-    summary: "เทศกาลดนตรีสีเขียว carbon ต่ำ ที่ต้องการความร่วมมือจากผู้ร่วมงาน",
-    symptom:
-      "อยากให้คนมางานรู้ว่าเทศกาลนี้เป็นงานสีเขียว carbon ต่ำ",
-    verdict:
-      "ความยั่งยืนที่ถูกเล่าแบบสั่งสอน จะกลืนความสนุกของเทศกาลจนหมด — และคนจะร่วมมือก็ต่อเมื่อรู้สึกเป็นเจ้าของ ไม่ใช่ตอนถูกบอกให้ทำ",
-    verdictShort: "คนร่วมมือตอนรู้สึกเป็นเจ้าของ ไม่ใช่ตอนถูกสั่งสอน",
-    challenge: "สร้างความตระหนักและความร่วมมือจากผู้ร่วมงาน",
-    url: "https://heavyorganizer.com",
-    constraint:
-      "เทศกาลดนตรีสีเขียว carbon ต่ำ — ต้องสร้างความตระหนักและความร่วมมือจากผู้ร่วมงาน โดยไม่ทำให้ความยั่งยืนกลายเป็นเรื่องน่าเบื่อที่บดบังความสนุก",
-    whatWeDid:
-      "เล่าเรื่องความยั่งยืนให้เป็นส่วนหนึ่งของความสนุก + แคมเปญกระตุ้นการมีส่วนร่วม — ทำให้คนอยากร่วมมือเพราะรู้สึกเป็นเจ้าของ ไม่ใช่เพราะถูกบอกให้ทำ",
-    whatWeKilled:
-      "ป้ายรณรงค์สิ่งแวดล้อมโทนสั่งสอนที่ทีมอีเวนต์อยากติดทั่วงาน — ตัดทิ้งเพราะมันทำให้คนรู้สึกถูกสอน ไม่ใช่ถูกชวนมาร่วมสนุก",
-  },
-  {
-    slug: "khaoyai-country-club",
-    n: "06",
-    title: "Khao Yai Country Club",
-    domain: "brc-kycgolf.com",
-    niche: "Leisure Golf",
-    year: "2024",
-    cover: workKhaoyai,
-    gallery: [workKhaoyai, workKhaoyaiB, workKhaoyaiC],
-    summary: "ปรับมุมมองสู่ leisure golf โดยไม่เสียภาพลักษณ์เดิม",
-    symptom:
-      "อยากรีแบรนด์สนามให้ดูใหม่ เข้าถึงลูกค้ากลุ่มไลฟ์สไตล์มากขึ้น",
-    verdict:
-      "ภาพลักษณ์ไม่ใช่ด่านแรก — ตราบใดที่แต่ละฝ่ายในสนามยังถือ positioning คนละอัน ไม่ว่าจะสื่อสารอะไรออกไป มันก็จะขัดกันเอง",
-    verdictShort: "ตราบใดที่ในสนามยังถือ positioning คนละอัน สื่อสารอะไรก็ขัดกันเอง",
-    challenge: "การเมืองภายในสนาม / การบริหารแบบแยกส่วน",
-    url: "https://brc-kycgolf.com",
-    constraint:
-      "ปรับมุมมองสู่ leisure golf โดยไม่เสียภาพลักษณ์เดิม — ท่ามกลางการเมืองในสนามและการบริหารแบบแยกส่วน ที่ทุกฝ่ายต้องยอมรับร่วมกันก่อนจะสื่อสารออกไปได้",
-    whatWeDid:
-      "หา positioning ใหม่ที่ทุกฝ่ายยอมรับร่วมกัน ก่อนสื่อสารออกไป — ขยับภาพจำเดิมทีละขั้น โดยไม่ทำให้คนที่รักของเดิมหาย",
-    whatWeKilled:
-      "แคมเปญที่เอียงไปทางกลุ่มสมาชิกฝ่ายเดียวตามที่บอร์ดบางส่วนต้องการ — ตัดทิ้งเพราะจะยิ่งตอกลิ่มการเมืองภายในที่มีอยู่แล้วให้ลึกขึ้น",
-  },
-  {
     slug: "royal-thai-air-force",
-    n: "07",
+    n: "01",
     title: "Royal Thai Air Force",
-    domain: "rtaf.mi.th",
     niche: "Government",
     year: "2024",
     cover: workRtaf,
-    gallery: [workRtaf], // real cover only — gallery hidden until real frames exist
-    summary: "สื่อสารข้อมูลที่ถูกต้องและน่าสนใจในภาวะตึงเครียด",
-    symptom:
-      "อยากได้คอนเทนต์ที่ตอบโต้ข่าวปลอมได้เร็วและหนักแน่น",
-    verdict:
-      "ปัญหาไม่ใช่ความเร็วในการตอบ แต่คือยิ่งตอบแรงยิ่งขยายข่าวปลอม — ต้องวางระบบให้พูดได้ทันในกรอบที่เปิดเผยได้ โดยไม่ไปเพิ่มน้ำหนักให้เรื่องที่ไม่จริง",
-    verdictShort: "ยิ่งตอบแรง ยิ่งขยายข่าวปลอม",
-    challenge: "fake news / ต้องรักษาความลับทางราชการ",
-    url: "https://rtaf.mi.th",
-    constraint:
-      "สื่อสารข้อมูลที่ถูกต้องและน่าสนใจในภาวะตึงเครียด — ท่ามกลางข่าวปลอมและความลับทางราชการ ที่ทั้งต้องเปิดเผยได้และต้องเร็วพอจะทันกระแส",
-    whatWeDid:
-      "คอนเทนต์ข้อมูลที่ตรวจสอบได้ + แนวทางตอบข่าวผิดแบบเรียลไทม์ในกรอบที่เปิดเผยได้ — วางระบบให้พูดได้ทันโดยไม่หลุดเส้นความมั่นคง",
-    whatWeKilled:
-      "การตอบโต้ข่าวปลอมแบบดุเดือดที่ทีมสื่อสารภายในอยากใช้ — ตัดทิ้งเพราะยิ่งตอบแรง ยิ่งทำให้เรื่องที่ไม่จริงดูน่าสนใจและน่าเชื่อขึ้น",
+    summary: "ยิ่งตอบแรง ยิ่งขยายข่าวปลอม",
+    challenge:
+      "โจทย์คือคอนเทนต์ที่ตอบโต้ข่าวปลอมได้เร็วและหนักแน่น แต่ยิ่งตอบแรงยิ่งขยายข่าวนั้น เราจึงเลือกพูดให้ทันโดยไม่เพิ่มน้ำหนักให้เรื่องที่ไม่จริง",
+    access:
+      "ทำงานในภาวะตึงเครียดและใต้ข้อจำกัดของความลับทางราชการ ทุกข้อมูลอยู่ในกรอบที่เปิดเผยได้และตรวจสอบได้",
+    narrative:
+      "คอนเทนต์ข้อมูลที่ตรวจสอบได้ พร้อมแนวทางตอบข่าวผิดที่ทีมใช้ได้ทันทีโดยไม่หลุดเส้นความมั่นคง",
+    link: { label: "rtaf.mi.th", url: "https://rtaf.mi.th" },
   },
   {
-    slug: "palawat-party",
-    n: "08",
-    title: "Movement Party",
-    domain: "",
-    niche: "Politics",
-    year: "2023",
-    cover: workPalawat,
-    gallery: [workPalawat],
-    summary: "พรรคใหม่ที่นำเสนอมุมมองทางการเมืองภายใต้เวลาจำกัด",
-    symptom:
-      "อยากเปิดตัวพรรคใหม่ให้คนรู้จักเร็วที่สุดในเวลาที่มีจำกัด",
-    verdict:
-      "เวลาที่จำกัดทำให้พรรคใหม่ทุกพรรคอยากดังก่อน — แต่พรรคที่ดังด้วยการชี้นิ้วใส่คนอื่น จะถูกจำว่าเป็นพรรคที่ด่า ไม่ใช่พรรคที่มีจุดยืน",
-    verdictShort: "คำถามไม่ใช่คนรู้จักไหม แต่คือถูกจำในฐานะอะไร",
-    challenge: "ไม่มีฐานเสียงเดิม / ข้อจำกัดของกฎหมายเลือกตั้ง",
-    url: "",
-    constraint:
-      "พรรคใหม่ที่ต้องนำเสนอมุมมองทางการเมืองภายใต้เวลาจำกัด — ไม่มีฐานเสียงเดิม และทุกการสื่อสารอยู่ใต้ข้อจำกัดของกฎหมายเลือกตั้ง",
-    whatWeDid:
-      "วางจุดยืนและสารหลักให้ชัดในเวลาสั้น + คอนเทนต์แนะนำพรรค — refine เรื่องให้คนจำได้เร็วโดยไม่ข้ามกรอบกฎหมาย",
-    whatWeKilled:
-      "การเปรียบเทียบตัวเองกับพรรคใหญ่โดยตรงเพื่อเรียกความสนใจ — ตัดทิ้งเพราะพรรคใหม่ที่ชนะด้วยการชี้นิ้วใส่คนอื่น มักถูกจำในฐานะพรรคที่ด่า ไม่ใช่พรรคที่มีจุดยืน",
+    slug: "audi-q8",
+    n: "02",
+    title: "Audi Q8 TFSI e edition one",
+    niche: "Automotive",
+    cover: workAudi,
+    summary: "Sport and luxury on a grand scale",
+    challenge: "เล่ารถ plug-in hybrid รุ่นใหม่ให้เห็นทั้งความสปอร์ตและความหรูในเรื่องเดียวกัน",
+    narrative: "ภาพยนตร์แบรนด์ภายใต้ประโยค “Sport and luxury on a grand scale” เผยแพร่ผ่านช่องทางของ Audi Thailand",
+    link: { label: "Watch the film", url: "https://www.youtube.com/watch?v=_aEZ3MWhjV4" },
+  },
+  {
+    slug: "zolza",
+    n: "03",
+    title: "ZOLZA",
+    niche: "Beverage",
+    cover: workZolza,
+    summary: "SET ชีวิตให้ FRESH",
+    challenge: "Sparkling cider vinegar ยังเป็นของใหม่สำหรับหลายคน เราจึงเล่าผ่านช่วงเวลาที่คนหยิบมันขึ้นมาดื่มจริง",
+    access: "หนังสั้นห้าเรื่องจากห้าช่วงเวลา ตั้งแต่ริมทะเล วงบาร์บีคิว ปาร์ตี้ ไปจนถึงคืนดูบอล",
+    narrative: "โลกของแบรนด์และเว็บไซต์ที่พูดประโยคเดียวกันทุกที่ “SET ชีวิตให้ FRESH”",
+    link: { label: "zolzadrink.com", url: "https://www.zolzadrink.com" },
   },
 ];
 
 export const getCaseStudy = (slug: string) =>
   caseStudies.find((c) => c.slug === slug);
 
-export const getAdjacent = (slug: string) => {
+export const getNext = (slug: string) => {
   const i = caseStudies.findIndex((c) => c.slug === slug);
-  if (i === -1) return { prev: null, next: null };
-  return {
-    prev: i > 0 ? caseStudies[i - 1] : caseStudies[caseStudies.length - 1],
-    next: i < caseStudies.length - 1 ? caseStudies[i + 1] : caseStudies[0],
-  };
+  return i === -1 ? null : caseStudies[(i + 1) % caseStudies.length];
 };

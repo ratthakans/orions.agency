@@ -3,44 +3,50 @@ import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SEO from "@/components/SEO";
 import SectionLabel from "@/components/SectionLabel";
+import Sentences from "@/components/Sentences";
 import PersonProfile from "@/components/PersonProfile";
-import { creative, director, founder } from "@/data/team";
-import { caseStudies } from "@/data/caseStudies";
-import { brand, pointOfView, principles } from "@/data/practice";
-
-/** Read from the record rather than asserted, so the page cannot drift into a
- *  claim the work does not back. */
-const fields = Array.from(new Set(caseStudies.map((item) => item.niche)));
+import { director, founder } from "@/data/team";
+import { about, specialists } from "@/data/practice";
 
 const About = () => (
   <div>
     <SEO
-      title="About ORIONS — A small crew for real places"
-      description="ORIONS คือ creative studio และทีม field production ในกรุงเทพฯ นำโดยรัฐกันต์ สุวรรณภักดี ดูแลตั้งแต่โครงเรื่อง การเข้าพื้นที่ จนถึงภาพที่ถ่ายกลับมา"
+      title="About ORIONS — Agency mind. Field backbone."
+      description="ORIONS คือ creative agency ที่มีทีมภาคสนามของตัวเอง นำโดยรัฐกันต์ สุวรรณภักดี ดูแลตั้งแต่โครงเรื่อง การขออนุญาตพื้นที่ จนถึงวันสุดท้ายหน้างาน"
       path="/about"
     />
 
     <section className="section-ink px-6 md:px-10">
       <div className="max-w-[1280px] mx-auto pt-28 md:pt-36 pb-16 md:pb-24">
-        <SectionLabel label={`About · ${brand.descriptor}`} />
+        <SectionLabel label="About ORIONS" />
         <Reveal emphasis="lead">
-          <h1 className="mt-9 h-display-lg max-w-[15ch]">A small crew that goes where the story is.</h1>
+          <h1 className="mt-9 h-display-lg "><Sentences text={about.headline} /></h1>
         </Reveal>
         <Reveal delay={0.1}>
-          <p lang="th" className="mt-9 max-w-[720px] font-thai thai-wrap text-[17px] md:text-[20px] leading-[1.8] text-foreground/85">
-            ทีมเล็กเข้าถึงพื้นที่ได้ลึกกว่า และอยู่กับเรื่องได้นานกว่า เราดูแลตั้งแต่โครงเรื่อง การขออนุญาต ไปจนถึงเฟรมสุดท้ายด้วยสายตาเดียวกันของงานที่ส่งมอบ
-          </p>
+          <p className="mt-10 max-w-[30ch] font-serif text-[25px] md:text-[38px] leading-[1.2]">{about.bridge}</p>
         </Reveal>
       </div>
     </section>
 
-    {/* The founder led the old page's fourth section. On a founder-led practice
-        that is the argument, so it runs second — right under the claim. */}
     <section className="px-6 md:px-10 border-t border-foreground/15">
       <div className="max-w-[1280px] mx-auto py-16 md:py-24">
-        <SectionLabel label="From the founder" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+          <div className="space-y-6 font-body text-[17px] md:text-[19px] leading-[1.65] text-foreground/85">
+            {about.en.map((p) => <p key={p}>{p}</p>)}
+          </div>
+          <div lang="th" className="space-y-6 font-thai thai-wrap text-[16px] md:text-[17px] leading-[1.85] text-foreground/80">
+            {[about.bridgeTh, ...about.th].map((p) => <p key={p}>{p}</p>)}
+          </div>
+        </div>
+        <p className="mt-14 pt-6 border-t border-foreground/15 font-mono text-[11px] leading-[1.9] tracking-[0.1em] uppercase text-muted-foreground">{about.byline}</p>
+      </div>
+    </section>
+
+    <section className="px-6 md:px-10 border-t border-foreground/15">
+      <div className="max-w-[1280px] mx-auto py-16 md:py-24">
+        <SectionLabel label="Core leadership" />
         <div className="mt-10">
-          <PersonProfile person={founder} lead="งานของเราเริ่มจากการสังเกตอย่างจริงจัง แล้วค่อยขัดเกลาจนเรื่องที่สำคัญชัดขึ้น" />
+          <PersonProfile person={founder} />
         </div>
       </div>
     </section>
@@ -55,56 +61,28 @@ const About = () => (
       </div>
     </section>
 
-    <section className="px-6 md:px-10 border-t border-foreground/15">
-      <div className="max-w-[1280px] mx-auto py-16 md:py-24">
-        <SectionLabel label="Creative" />
-        <div className="mt-10">
-          <PersonProfile person={creative} />
-        </div>
-      </div>
-    </section>
-
-    {/* Point of view, as one line, with the principles that follow from it. */}
     <section className="bg-surface px-6 md:px-10 border-t border-foreground/15">
-      <div className="max-w-[1280px] mx-auto py-16 md:py-24 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-24">
-        <SectionLabel label="Point of view" />
+      <div className="max-w-[1280px] mx-auto py-16 md:py-24 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-24">
         <div>
-          <Reveal emphasis="lead">
-            <h2 className="h-display-md">{pointOfView}</h2>
-          </Reveal>
-          <ul className="mt-12 border-t border-foreground/15">
-            {principles.map((line) => (
-              <li key={line} className="py-5 border-b border-foreground/15 font-body text-[18px] md:text-[21px]">{line}</li>
+          <SectionLabel label="Specialist network" />
+          <p lang="th" className="mt-7 max-w-[34ch] font-thai thai-wrap text-[16px] md:text-[17px] leading-[1.8] text-foreground/80">ประกอบทีมตามสเกลของแต่ละภารกิจ</p>
+        </div>
+        <div>
+          <ul className="border-t border-foreground/15">
+            {specialists.map((name) => (
+              <li key={name} className="py-5 border-b border-foreground/15 font-body text-[19px] md:text-[23px]">{name}</li>
             ))}
           </ul>
-        </div>
-      </div>
-    </section>
-
-    {/* Substance from the record, not from adjectives: the fields actually
-        worked in, read out of the case studies. */}
-    <section className="px-6 md:px-10 border-t border-foreground/15">
-      <div className="max-w-[1280px] mx-auto py-16 md:py-24">
-        <SectionLabel label="Across the record" />
-        <Reveal emphasis="lead">
-          <h2 className="mt-8 h-display-md max-w-[22ch]">Brand work, on the same record.</h2>
-        </Reveal>
-        <ul className="mt-12 pt-7 border-t border-foreground/15 flex flex-wrap gap-x-8 gap-y-3">
-          {fields.map((field) => (
-            <li key={field} className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted-foreground">
-              {field}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5">
-          <Link to="/work" className="cta-link">
-            <span>See the work</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
-          <Link to="/contact" className="cta-link cta-link-muted">
-            <span>Talk to ORIONS</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
+          <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5">
+            <Link to="/work" className="cta-link">
+              <span>See the work</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+            <Link to="/contact" className="cta-link cta-link-muted">
+              <span>Talk to ORIONS</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

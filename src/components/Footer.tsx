@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { brand } from "@/data/practice";
+import { contact } from "@/lib/site";
 
 const navLinks = [
   { to: "/work", label: "Work" },
@@ -35,20 +36,21 @@ const Footer = () => {
           <span className="inline-block w-1.5 h-1.5 bg-signal" aria-hidden />
           Bangkok · {bkkTime} ICT
         </span>
+        <span className="hidden md:inline tracking-[0.12em]">{brand.telemetry}</span>
       </div>
       <div className="px-6 md:px-10 pt-12 md:pt-14 pb-20 md:pb-6 max-w-[1280px] mx-auto">
         {/* No headline row: every page that needs one already ends on a call to
             action, and the address is in the Contact column below. */}
-        <p className="mb-12 font-serif text-[24px] md:text-[34px] leading-[1.15]">{brand.oneLiner}</p>
+        <p className="mb-12 font-serif text-[24px] md:text-[34px] leading-[1.15]">{brand.promise}</p>
         {/* 3 columns */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10">
           <div>
             <div className="font-mono text-[11px] tracking-[0.22em] uppercase text-foreground mb-5">— Contact</div>
-            <p className="mb-3 font-mono text-[11px] leading-[1.6] tracking-[0.08em] uppercase text-foreground/60">Production &amp; Fixer Inquiries</p>
+            <p className="mb-3 font-mono text-[11px] leading-[1.6] tracking-[0.08em] uppercase text-foreground/60">{brand.inquiries}</p>
             <ul className="lg:space-y-2 font-thai text-[13px] leading-[1.8] text-foreground/85">
               <li><a href="mailto:hello@orions.agency" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">hello@orions.agency</a></li>
-              <li><a href="tel:+66893542628" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">+66 89 354 2628 · คุณพลอย</a></li>
-              <li><a href="https://line.me/ti/p/~orions" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">LINE @orions</a></li>
+              <li><a href={contact.tel} className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">{contact.phone}</a></li>
+              <li><a href={contact.whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">WhatsApp</a></li>
             </ul>
           </div>
 
@@ -95,7 +97,7 @@ const Footer = () => {
           <p>© {year} ORIONS — All rights reserved.</p>
           <div className="flex items-center gap-5">
             <Link to="/privacy" className="inline-flex min-h-11 items-center lg:min-h-0 hover:opacity-100 hover:text-foreground transition-colors">Privacy</Link>
-            <p>{brand.master}</p>
+            <p className="hidden md:block">{brand.master} · {brand.descriptor}</p>
           </div>
         </div>
       </div>

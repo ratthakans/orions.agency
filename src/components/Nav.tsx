@@ -1,6 +1,7 @@
 import { useState, useEffect, Fragment } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import Logo from "@/components/Logo";
+import { contact } from "@/lib/site";
 
 const links = [
   { label: "Work", to: "/work" },
@@ -50,7 +51,7 @@ const Nav = () => {
 
         {/* Desktop nav */}
         <nav className="hidden lg:flex items-center gap-7">
-          {links.map((l) => (
+          {links.map((l, i) => (
             <Fragment key={l.to}>
               <Link
                 to={l.to}
@@ -63,7 +64,7 @@ const Nav = () => {
                   } after:origin-left`
                 }
               >
-                {l.label}
+                <span aria-hidden className="mr-1.5 font-mono text-[10px] opacity-60">0{i + 1}</span>{l.label}
               </Link>
             </Fragment>
           ))}
@@ -78,7 +79,7 @@ const Nav = () => {
               }`
             }
           >
-            Contact ↗
+            <span aria-hidden className="text-[10px] opacity-60">05</span>Contact ↗
           </Link>
         </nav>
 
@@ -123,7 +124,7 @@ const Nav = () => {
         </nav>
         <div className="px-6 pt-4 pb-8 font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground flex flex-col items-start">
           <a href="mailto:hello@orions.agency" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">hello@orions.agency</a>
-          <a href="tel:+66893542628" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">+66 89 354 2628</a>
+          <a href={contact.tel} className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">{contact.phone}</a>
         </div>
       </div>
     </header>

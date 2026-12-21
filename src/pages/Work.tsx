@@ -4,15 +4,12 @@ import { X, Play, ChevronLeft, ChevronRight, Layers, ArrowUpRight } from "lucide
 import Reveal from "@/components/Reveal";
 import SEO from "@/components/SEO";
 import SectionLabel from "@/components/SectionLabel";
-import FieldCases from "@/components/FieldCases";
+import SelectedCases from "@/components/SelectedCases";
+import { brand } from "@/data/practice";
 import { portfolio, type GalleryImage, type VideoItem } from "@/data/portfolio";
 import type { SiteItem } from "@/data/portfolio";
 import Picture, { type PictureData } from "@/components/Picture";
 import { SITE_URL } from "@/lib/site";
-
-/** Cases kept on the record but off the lead board: the board shows the five
- *  that carry the studio's taste, and these follow as a plain list. */
-const MORE_CASES = new Set(["democrat-party", "royal-thai-air-force", "palawat-party"]);
 
 /** Company flagship showreel — featured at the top of /work. */
 const SHOWREEL_ID = "308_jYAVkwI";
@@ -41,7 +38,7 @@ const JustifiedTile = ({ data, alt, rowH, onClick }: { data: PictureData; alt: s
 const Work = () => {
   // Curated case studies are the default sales surface; "ทั้งหมด" still lets
   // visitors browse every craft board. Order is deterministic (SSG-safe).
-  const [active, setActive] = useState<string>("cases");
+  const [active, setActive] = useState<string>("film");
   const [hoverVid, setHoverVid] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<
     | { kind: "img" | "video"; val: string; ar?: number; file?: boolean }
@@ -87,8 +84,8 @@ const Work = () => {
   return (
     <div>
       <SEO
-        title="Work — Field Record & Brand Work · ORIONS"
-        description="งานภาคสนามของ ORIONS เล่าผ่านสภาพพื้นที่ วิธีเข้าถึง และแก่นเรื่องที่ได้กลับมา พร้อมงานแบรนด์ แคมเปญ และภาพยนตร์"
+        title="Work — Film, Brand & Field Production · ORIONS"
+        description="ผลงานของ ORIONS เล่าด้วยมุมที่เลือก วิธีลงมือ และสิ่งที่เหลืออยู่หลังจบงาน พร้อมภาพยนตร์ อีเวนต์ เว็บไซต์ และงานภาพ"
         path="/work"
         schema={{
           "@context": "https://schema.org",
@@ -105,11 +102,11 @@ const Work = () => {
         <div className="max-w-[1280px] mx-auto pt-28 md:pt-32 pb-12 md:pb-16">
           <SectionLabel label="Work" />
           <Reveal delay={0.05} emphasis="lead">
-            <h1 className="mt-8 h-display-lg">The field record.</h1>
+            <h1 className="mt-8 h-display-lg">{brand.workLine}</h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p lang="th" className="mt-8 font-thai thai-wrap text-[15px] md:text-[17px] text-muted-foreground max-w-[640px] leading-[1.8]">
-              แต่ละงานเล่าด้วยสามบรรทัด สภาพพื้นที่ วิธีเข้าถึง และแก่นเรื่องที่ได้กลับมา
+              แต่ละงานเล่าด้วยสามบรรทัด มุมที่เลือก วิธีลงมือ และสิ่งที่เหลืออยู่หลังจบงาน
             </p>
           </Reveal>
         </div>
@@ -117,14 +114,14 @@ const Work = () => {
 
       <section className="px-6 md:px-10 border-t border-foreground/15">
         <div className="max-w-[1280px] mx-auto py-16 md:py-20">
-          <FieldCases />
+          <SelectedCases />
         </div>
       </section>
 
-      {/* Brand and commercial work, kept whole under its own heading. */}
+      {/* The archive of formats, kept whole under its own heading. */}
       <section className="section-ink px-6 md:px-10 border-t border-foreground/15">
         <div className="max-w-[1280px] mx-auto py-14 md:py-16">
-          <h2 className="h-display-md">Brand work</h2>
+          <h2 className="h-display-md">By format</h2>
           <div className="mt-9 flex flex-wrap gap-2" aria-label="เลือกประเภทผลงาน">
             {[...portfolio, { key: "all", chip: "ทั้งหมด" }].map((c) => (
               <button
@@ -374,55 +371,6 @@ const Work = () => {
                   ))}
                 </div>
               </div>
-            ) : cat.cases ? (
-              <>
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-                {cat.cases.filter((cs) => !MORE_CASES.has(cs.slug)).map((cs) => (
-                  <Link
-                    key={cs.slug}
-                    to="/work/$slug" params={{ slug: cs.slug }}
-                    className="group film-frame block rounded-none border border-foreground/12 bg-foreground/[0.04] aspect-[4/5] hover:border-foreground/35 transition-colors"
-                  >
-                    <Picture
-                      data={cs.cover}
-                      alt={cs.title}
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover grayscale-[0.3] group-hover:grayscale-0 group-hover:scale-[1.04] transition-[transform,filter] duration-700"
-                    />
-                    <span aria-hidden className="halftone absolute inset-0" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-90" />
-                    <div className="absolute left-0 right-0 bottom-0 z-[3] p-4 flex flex-col gap-1">
-                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-foreground">{cs.niche} · {cs.year}</span>
-                      <span className="font-display text-[17px] md:text-[19px] font-medium tracking-[-0.01em] leading-tight">{cs.title}</span>
-                      <span lang="th" className="font-thai text-[12px] leading-[1.55] text-foreground/80">{cs.verdictShort}</span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-              {(() => {
-                const more = cat.cases.filter((cs) => MORE_CASES.has(cs.slug));
-                if (!more.length) return null;
-                return (
-                  <div className="mt-12">
-                    <div className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">More cases</div>
-                    <ul className="mt-4 border-t border-foreground/15">
-                      {more.map((cs) => (
-                        <li key={cs.slug}>
-                          <Link
-                            to="/work/$slug" params={{ slug: cs.slug }}
-                            className="group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_1.4fr_auto] items-baseline gap-x-8 gap-y-1 py-4 border-b border-foreground/15"
-                          >
-                            <span className="font-display text-[16px] md:text-[18px] leading-tight text-foreground/85 group-hover:text-foreground transition-colors">{cs.title}</span>
-                            <span lang="th" className="hidden md:block font-thai text-[13px] leading-[1.6] text-muted-foreground">{cs.verdictShort}</span>
-                            <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-foreground">{cs.niche} · {cs.year}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })()}
-              </>
             ) : null}
           </div>
         </section>

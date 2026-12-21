@@ -105,6 +105,41 @@
       "source": "/blog/:slug*",
       "destination": "/archive",
       "permanent": true
+    },
+    {
+      "source": "/work/democrat-party",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/gcoo",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/my-hotel",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/hongmove",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/heavy-organizer",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/khaoyai-country-club",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/palawat-party",
+      "destination": "/work",
+      "permanent": true
     }
   ],
   "rewrites": [

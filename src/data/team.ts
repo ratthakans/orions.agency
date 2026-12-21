@@ -2,7 +2,6 @@
 
 import founderPortrait from "@/assets/team/founder-portrait.jpg?as=picture";
 import directorPortrait from "@/assets/team/director-niti.jpg?as=picture";
-import creativePortrait from "@/assets/team/creative-rommy.jpg?as=picture";
 import audiQ8 from "@/assets/credits/audi-q8.jpg?as=picture";
 import zolza from "@/assets/credits/zolza.jpg?as=picture";
 import koetKaeChepTo from "@/assets/credits/koet-kae-chep-to.jpg?as=picture";
@@ -36,7 +35,7 @@ export const founder: Person = {
   nameTh: "รัฐกันต์ สุวรรณภักดี",
   role: "Founder & Creative Director",
   portrait: founderPortrait,
-  bio: "ดูแลงานสร้างสรรค์ของ ORIONS ตั้งแต่โจทย์ แนวคิด สารหลัก ไปจนถึงทิศทางภาพ ผ่านงานให้แบรนด์อย่าง Audi Thailand และ ZOLZA รวมถึงแบรนด์ในหลากหลายธุรกิจ ตั้งแต่ยานยนต์ เครื่องดื่ม ไปจนถึงงานบริการและอีเวนต์",
+  bio: "กำกับทิศทาง วางโครงเรื่อง และลงมือเก็บภาพภาคสนามด้วยตัวเอง ผ่านงานให้แบรนด์อย่าง Audi Thailand และ ZOLZA",
   credits: [
     {
       title: "Audi Q8 TFSI e edition one",
@@ -79,11 +78,4 @@ export const director: Person = {
     },
   ],
   more: { label: "krafx.com", url: "https://krafx.com" },
-};
-
-export const creative: Person = {
-  name: "Rommy",
-  role: "Creative · Content Strategy",
-  portrait: creativePortrait,
-  bio: "แตกโจทย์ของแบรนด์ออกเป็นกลยุทธ์คอนเทนต์ที่ทำ performance ได้จริง — ใช้ data อ่านพฤติกรรมกลุ่มเป้าหมาย แล้ววางว่าจะพูดกับใคร พูดอะไร และผลิตออกมาในรูปแบบไหน ให้ทุกชิ้นแม่นตั้งแต่ก่อนเริ่มถ่าย ไม่ใช่มาแก้หลังปล่อย",
 };

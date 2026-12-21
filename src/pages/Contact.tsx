@@ -5,20 +5,22 @@ import Reveal from "@/components/Reveal";
 import SEO from "@/components/SEO";
 import SectionHeading from "@/components/ui/SectionHeading";
 import SectionLabel from "@/components/SectionLabel";
+import Sentences from "@/components/Sentences";
 import { toast } from "sonner";
 import { track } from "@/lib/analytics";
 import Picture from "@/components/Picture";
 import founder from "@/assets/team/founder-portrait.jpg?as=picture";
+import { contact } from "@/lib/site";
 import { inquirySchema, type Inquiry } from "@/lib/contact";
-import { fieldUnits, services } from "@/data/practice";
+import { brand, capabilities, services } from "@/data/practice";
 
 type FieldErrors = Partial<Record<keyof Inquiry, string>>;
 type SubmitStatus = { kind: "success" | "error"; message: string } | null;
 
-/** Grouped the way the site is: the three services, then the field units. */
+/** Grouped the way the site is: the three services, then the capabilities. */
 const packageGroups: { label: string; options: string[] }[] = [
   { label: "Services", options: services.map((item) => item.name) },
-  { label: "Field units", options: fieldUnits.map((item) => item.name) },
+  { label: "Capabilities", options: capabilities.map((item) => item.name) },
 ];
 
 const packageOptions = packageGroups.flatMap((group) => group.options);
@@ -134,7 +136,7 @@ const Contact = () => {
   return (
     <div>
       <SEO
-        title="Contact — Production & Fixer Inquiries · ORIONS"
+        title="Contact — Creative, Field Production, Aerial & Fixer Inquiries · ORIONS"
         description="เล่าโจทย์ พื้นที่ หรือภารกิจให้ ORIONS ฟัง สำหรับงานถ่ายทำภาคสนาม งานประสานพื้นที่ และ fixer ในประเทศไทย hello@orions.agency"
         path="/contact"
       />
@@ -142,21 +144,13 @@ const Contact = () => {
       {/* 01 — HERO + inline timeline */}
       <section className="section-ink px-6 md:px-10">
         <div className="max-w-[1280px] mx-auto pt-28 md:pt-32 pb-20 md:pb-24">
-          <SectionLabel label="Production & Fixer Inquiries" />
+          <SectionLabel label={brand.inquiries} />
           <Reveal delay={0.05}>
-            <h1 lang="th" className="mt-8 h-display-lg max-w-[16ch] thai-wrap">
-              Where does<br />your story happen?
-            </h1>
+            <h1 className="mt-8 h-display-lg "><Sentences text={brand.promise} /></h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p lang="th" className="mt-8 max-w-[640px] font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.8] text-foreground/85">
-              เล่าโจทย์ พื้นที่ หรือภารกิจของคุณให้เราฟัง เราจะช่วยวางโครงเรื่องและพามันลงสู่ภาคสนามจริง
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <p className="mt-8 font-mono text-[11px] tracking-[0.05em] text-muted-foreground">
-              <span className="text-foreground">—</span> เริ่มจากการสนทนา
+              {brand.invitation}
             </p>
           </Reveal>
 
@@ -175,8 +169,8 @@ const Contact = () => {
           <Reveal delay={0.25}>
             <div className="mt-12 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
               <a href="mailto:hello@orions.agency" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">hello@orions.agency</a>
-              <a href="tel:+66893542628" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">+66 89 354 2628 · คุณพลอย</a>
-              <a href="https://line.me/ti/p/~orions" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">LINE @orions</a>
+              <a href={contact.tel} className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">{contact.phone}</a>
+              <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">WhatsApp</a>
             </div>
           </Reveal>
         </div>
@@ -299,8 +293,8 @@ const Contact = () => {
                   </div>
                 </div>
                 <div className="mt-6 pt-5 border-t border-foreground/12">
-                  <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">โทรคุยรายละเอียด — คุณพลอย · Sales Director</div>
-                  <a href="tel:+66893542628" className="mt-1.5 inline-flex min-h-11 items-center font-thai text-[15px] text-foreground hover:text-foreground transition-colors">089-354-2628</a>
+                  <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">Phone / WhatsApp</div>
+                  <a href={contact.tel} className="mt-1.5 inline-flex min-h-11 items-center font-body text-[17px] text-foreground hover:text-foreground/75 transition-colors">{contact.phone}</a>
                 </div>
               </div>
 
@@ -326,7 +320,7 @@ const Contact = () => {
                   Bangkok 10240, Thailand
                 </p>
                 <p className="mt-8 font-mono text-[11px] tracking-[0.12em] uppercase text-muted-foreground">
-                  Bangkok, Thailand · Mon–Fri
+                  Bangkok · ICT · Thailand &amp; Southeast Asia (GMT+7)
                 </p>
               </div>
             </div>
@@ -334,11 +328,10 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Sticky mobile LINE pill */}
-      <a href="https://line.me/ti/p/~orions" target="_blank" rel="noreferrer"
-        className="md:hidden fixed bottom-5 right-5 z-40 inline-flex min-h-11 items-center gap-2 bg-foreground text-background px-4 py-3 font-mono text-[11px] tracking-[0.22em] uppercase shadow-lg"
-        aria-label="Chat on LINE">
-        <MessageCircle className="w-4 h-4" /> Chat
+      {/* Sticky mobile call pill */}
+      <a href={contact.whatsapp} target="_blank" rel="noreferrer"
+        className="md:hidden fixed bottom-5 right-5 z-40 inline-flex min-h-11 items-center gap-2 bg-foreground text-background px-4 py-3 font-mono text-[11px] tracking-[0.18em] uppercase shadow-lg">
+        <MessageCircle className="w-4 h-4" /> WhatsApp
       </a>
     </div>
   );

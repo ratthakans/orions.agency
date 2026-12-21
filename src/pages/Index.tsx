@@ -5,26 +5,26 @@ import Reveal from "@/components/Reveal";
 import SEO from "@/components/SEO";
 import CTABand from "@/components/CTABand";
 import SectionLabel from "@/components/SectionLabel";
+import Sentences from "@/components/Sentences";
 import Picture from "@/components/Picture";
 import FieldPlate from "@/components/FieldPlate";
 import FieldImage from "@/components/FieldImage";
-import FieldCases from "@/components/FieldCases";
-import FieldUnits from "@/components/FieldUnits";
+import SelectedCases from "@/components/SelectedCases";
 import founderPortrait from "@/assets/team/founder-portrait.jpg?as=picture";
-import { approaches, brand, discipline, services } from "@/data/practice";
+import { about, brand, services } from "@/data/practice";
 import { frameRows } from "@/data/field";
 
 const frames = frameRows.flat();
 
-/** Home in the blueprint's order: hero, frames, about, work, services with the
- *  field units, approaches and the trust anchor, then the promise. */
+/** Home in the blueprint's order: hero, frames, about, work, services, then the
+ *  promise and the way in. */
 const Index = () => (
   <div>
     <SEO
-      title="ORIONS — Stories, Grounded. · Creative Studio & Field Production"
-      description="ORIONS — Creative Studio & Field Production ในกรุงเทพฯ คิดเรื่องที่ลึกจริง เปิดทางเข้าพื้นที่ยาก และถ่ายทำในโลกความจริง ทั้งมุมสูง ใต้น้ำ ภูเขา และชายแดน"
+      title="ORIONS — Stories, Unfiltered. · Creative Agency & Field Production"
+      description="ORIONS — Creative Agency & Field Production คิดเรื่องจากโลกความจริง เปิดทางเข้าพื้นที่ยาก และถ่ายทำทั้งทางอากาศ ทะเล ภูเขา และชายแดน ทั่วไทยและเอเชียตะวันออกเฉียงใต้"
       path="/"
-      schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: brand.master, description: `ORIONS is a creative studio and field production company. ${brand.belief.en}` }}
+      schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: brand.master, description: `ORIONS is a creative agency and field production company. ${brand.belief.en}` }}
     />
 
     {/* Concept, part one: the master idea and the belief under it. */}
@@ -38,12 +38,12 @@ const Index = () => (
       <div className="max-w-[1400px] mx-auto w-full pt-36 pb-16 md:pb-20 relative z-10">
         <div className="flex items-start justify-between gap-8">
           <Reveal><SectionLabel label={`ORIONS · ${brand.descriptor}`} /></Reveal>
-          <span className="hidden md:block font-mono text-[11px] tracking-[0.22em] uppercase text-foreground/75">Founder-led · Bangkok</span>
+          <span className="hidden md:block font-mono text-[11px] tracking-[0.12em] uppercase text-foreground/75">{brand.telemetry}</span>
         </div>
         <Reveal delay={0.08} emphasis="lead">
           <h1 className="mt-12 md:mt-16 hero-title">
             <span className="block whitespace-nowrap">Stories,</span>
-            <span className="block whitespace-nowrap">Grounded.</span>
+            <span className="block whitespace-nowrap">Unfiltered.</span>
           </h1>
         </Reveal>
         <div className="mt-12 md:mt-16 pt-7 border-t border-foreground/30 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-20">
@@ -90,11 +90,11 @@ const Index = () => (
                 className={`md:[flex:var(--ar)_1_0%] ${frame.ar > 1.5 ? "col-span-2" : ""}`}
               >
                 <div className={`relative overflow-hidden border border-foreground/12 md:aspect-[var(--ar)] ${frame.ar > 1.5 ? "aspect-video" : "aspect-[4/5]"}`}>
-                  <FieldImage image={frame.image} terrain={frame.terrain} alt={`${frame.title} — ${frame.place}`} />
+                  <FieldImage image={frame.image} terrain={frame.terrain} alt={frame.title} />
                 </div>
                 <figcaption className="mt-2 mb-2 flex items-baseline justify-between gap-3 font-mono text-[10px] tracking-[0.16em] uppercase">
                   <span aria-hidden className="text-foreground/45 tabular-nums">{String(frames.indexOf(frame) + 1).padStart(3, "0")}</span>
-                  <span className="text-right text-muted-foreground">{frame.title} · {frame.place}</span>
+                  <span className="text-right text-muted-foreground">{frame.title}</span>
                 </figcaption>
               </figure>
             ))}
@@ -111,7 +111,7 @@ const Index = () => (
         <div>
           <SectionLabel label="About" />
           <Reveal emphasis="lead">
-            <h2 className="mt-8 h-display-md max-w-[16ch]">Small by choice. Built for the field.</h2>
+            <h2 className="mt-8 h-display-md "><Sentences text={about.headline} /></h2>
           </Reveal>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-8 md:gap-12 items-start">
@@ -123,7 +123,7 @@ const Index = () => (
           />
           <div>
             <p lang="th" className="max-w-[520px] font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.8] text-foreground/80">
-              งานสารคดีและภาพยนตร์ที่ดีเกิดจากทีมที่คิดลึก เข้าถึงจริง และคุมทุกเฟรมได้ในทุกสถานการณ์
+              {about.bridgeTh}
             </p>
             <p lang="th" className="mt-6 font-thai text-[15px]">รัฐกันต์ สุวรรณภักดี</p>
             <p className="mt-1 font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">Founder &amp; Creative Director</p>
@@ -142,7 +142,7 @@ const Index = () => (
           <div>
             <SectionLabel label="Selected work" />
             <Reveal emphasis="lead">
-              <h2 className="mt-8 h-display-lg">Frames from the field.</h2>
+              <h2 className="mt-8 h-display-lg">{brand.workLine}</h2>
             </Reveal>
           </div>
           <Link to="/work" className="cta-link">
@@ -151,12 +151,12 @@ const Index = () => (
           </Link>
         </div>
         <div className="mt-14">
-          <FieldCases />
+          <SelectedCases />
         </div>
       </div>
     </section>
 
-    {/* Services in the order the work happens: shape, clear, shoot. */}
+    {/* Services in the order the work happens. */}
     <section className="px-6 md:px-10 border-t border-foreground/15">
       <div className="max-w-[1400px] mx-auto py-16 md:py-24">
         <div className="flex items-end justify-between gap-8">
@@ -176,8 +176,8 @@ const Index = () => (
               <span className="font-mono text-[11px] text-muted-foreground">{s.n}</span>
               <h3 className="h-display-md">{s.name}</h3>
               <div>
-                <p className="font-body text-[17px] md:text-[20px]">{s.line}</p>
-                <p lang="th" className="mt-3 font-thai thai-wrap text-[14px] md:text-[15px] leading-[1.75] text-foreground/75">{s.th}</p>
+                <p className="font-serif text-[21px] md:text-[25px] leading-[1.2]">{s.line}</p>
+                <p className="mt-3 font-mono text-[11px] leading-[1.9] tracking-[0.08em] uppercase text-muted-foreground">{s.items.map((item) => item.name).join(" · ")}</p>
               </div>
               <ArrowUpRight className="hidden md:block w-5 h-5 text-foreground/40 group-hover:text-foreground transition-colors" />
             </Link>
@@ -186,42 +186,10 @@ const Index = () => (
       </div>
     </section>
 
-    <section className="px-6 md:px-10 border-t border-foreground/15">
-      <div className="max-w-[1400px] mx-auto py-16 md:py-24">
-        <SectionLabel label="Field units" />
-        <Reveal emphasis="lead">
-          <h2 className="mt-8 h-display-lg max-w-[18ch]">Above, below, and on the ground.</h2>
-        </Reveal>
-        <div className="mt-12 md:mt-14">
-          <FieldUnits />
-        </div>
-      </div>
-    </section>
-
-    {/* How the three services are worked, and the discipline under them. */}
-    <section className="section-paper px-6 md:px-10">
-      <div className="max-w-[1400px] mx-auto py-16 md:py-24">
-        <SectionLabel label="Signature approaches" />
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
-          {approaches.map((a) => (
-            <Link key={a.slug} to="/services" hash={a.slug} className="group block pt-7 border-t border-foreground/30">
-              <h3 className="h-display-md">{a.name}</h3>
-              <p className="mt-4 font-serif text-[24px] md:text-[30px] leading-[1.15]">{a.line}</p>
-              <p lang="th" className="mt-5 max-w-[520px] font-thai thai-wrap text-[15px] md:text-[16px] leading-[1.8] text-foreground/80">{a.th}</p>
-            </Link>
-          ))}
-        </div>
-        <div className="mt-16 md:mt-20 pt-7 border-t border-foreground/30 grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-20">
-          <p className="font-display text-[18px] md:text-[22px] leading-[1.3]">{discipline.line}</p>
-          <p lang="th" className="max-w-[520px] font-thai thai-wrap text-[15px] leading-[1.8] text-foreground/80">{discipline.th}</p>
-        </div>
-      </div>
-    </section>
-
     <CTABand
-      eyebrow="The promise"
+      eyebrow={brand.inquiries}
       title={brand.promise}
-      subtitle="เล่าโจทย์ พื้นที่ หรือภารกิจของคุณให้เราฟัง เราจะช่วยวางโครงเรื่องและพามันลงสู่ภาคสนามจริง"
+      subtitle={brand.invitation}
       primary={{ label: "Talk to ORIONS", to: "/contact" }}
       secondary={{ label: "Explore our work", to: "/work" }}
       tone="ink"

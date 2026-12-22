@@ -1,25 +1,29 @@
 import type { PictureData } from "@/components/Picture";
-import type { Terrain } from "@/data/practice";
-import audiQ8 from "@/assets/credits/audi-q8.jpg?as=picture";
+import buakaw from "@/assets/field/buakaw-portrait.jpg?as=picture";
+import rajadamnern from "@/assets/field/rajadamnern.jpg?as=picture";
+import airbase from "@/assets/work/photography/16.jpg?as=picture";
+import takeoff from "@/assets/work/photography/18.jpg?as=picture";
+import homerun from "@/assets/work/event/homerun-homeroom.jpg?as=picture";
+import zolzaBeach from "@/assets/field/zolza-beach.jpg?as=picture";
 
-/** STAGING — the six selected frames.
+/** Six selected frames, all from the portfolio. The caption names the project
+ *  the picture belongs to and what is in it — not who held the camera, and
+ *  nothing here may be stock or generated.
  *
- *  A frame without an `image` renders as a drawn survey plate marked
- *  "pending". The label must describe the photograph that sits under it, and
- *  nothing here may be stock or generated: the claim is that ORIONS was there.
- *  Add the real photograph as `image` and the mark disappears. */
+ *  STAGING — the two Air Force photographs need their source confirmed, and
+ *  the blueprint's sea, border and diving frames replace these as they arrive. */
 
-export type Frame = { title: string; terrain: Terrain; ar: number; image?: PictureData };
+export type Frame = { title: string; kind: string; image: PictureData };
 
 export const frameRows: Frame[][] = [
   [
-    { title: "Aerial / Maritime", terrain: "aerial", ar: 4 / 3 },
-    { title: "Field Study / Border Range", terrain: "border", ar: 4 / 3 },
-    { title: "Brand Film / Audi Q8", terrain: "road", ar: 16 / 9, image: audiQ8 },
+    { title: "TAT Soft Power", kind: "Film", image: buakaw },
+    { title: "Royal Thai Air Force", kind: "Airbase", image: airbase },
+    { title: "Homerun Homeroom", kind: "Live event", image: homerun },
   ],
   [
-    { title: "Marine / Coastal Access", terrain: "sea", ar: 16 / 9 },
-    { title: "Remote Terrain / Expedition", terrain: "mountain", ar: 4 / 3 },
-    { title: "Sub-Surface / Diving Unit", terrain: "underwater", ar: 4 / 5 },
+    { title: "Rajadamnern Stadium", kind: "Film", image: rajadamnern },
+    { title: "Royal Thai Air Force", kind: "Aviation", image: takeoff },
+    { title: "ZOLZA", kind: "Campaign film", image: zolzaBeach },
   ],
 ];

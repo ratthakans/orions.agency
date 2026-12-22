@@ -6,13 +6,11 @@ import SEO from "@/components/SEO";
 import SectionLabel from "@/components/SectionLabel";
 import SelectedCases from "@/components/SelectedCases";
 import { brand } from "@/data/practice";
-import { portfolio, type GalleryImage, type VideoItem } from "@/data/portfolio";
+import { portfolio, SHOWREEL_ID, type GalleryImage, type VideoItem } from "@/data/portfolio";
 import type { SiteItem } from "@/data/portfolio";
 import Picture, { type PictureData } from "@/components/Picture";
 import { SITE_URL } from "@/lib/site";
 
-/** Company flagship showreel — featured at the top of /work. */
-const SHOWREEL_ID = "308_jYAVkwI";
 
 /** Justified tile — flex-grows by the image's real aspect (read on load), uncropped. */
 const JustifiedTile = ({ data, alt, rowH, onClick }: { data: PictureData; alt: string; rowH: number; onClick: () => void }) => {

@@ -44,7 +44,7 @@ const CaseStudy = () => {
     <div>
       <SEO
         title={`${cs.title} — Work · ORIONS`}
-        description={cs.challenge}
+        description={cs.challenge ?? cs.summary}
         path={`/work/${cs.slug}`}
         image={cs.cover.img.src}
         schema={schema}
@@ -83,9 +83,12 @@ const CaseStudy = () => {
           <Reveal delay={0.2}>
             <div className="mt-10 pt-5 border-t border-foreground/15 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 font-mono text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
               <span>{[cs.niche, cs.year].filter(Boolean).join(" · ")}</span>
-              <a href={cs.link.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 lg:min-h-0 text-foreground hover:text-foreground/70 transition-colors">
-                {cs.link.label} <ArrowUpRight className="w-3 h-3" />
-              </a>
+              <span>{cs.scope.join(" · ")}</span>
+              {cs.link && (
+                <a href={cs.link.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 lg:min-h-0 text-foreground hover:text-foreground/70 transition-colors">
+                  {cs.link.label} <ArrowUpRight className="w-3 h-3" />
+                </a>
+              )}
             </div>
           </Reveal>
         </div>
@@ -106,6 +109,33 @@ const CaseStudy = () => {
           </Reveal>
         </div>
       </section>
+
+      {cs.films && (
+        <section className="px-6 md:px-10 border-t border-foreground/15">
+          <div className="max-w-[1280px] mx-auto py-14 md:py-20">
+            <SectionLabel label={cs.films.length > 1 ? "The films" : "The film"} />
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+              {cs.films.map((film, i) => (
+                <figure key={film.title} className={i === 0 ? "md:col-span-2" : ""}>
+                  {film.youtube ? (
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${film.youtube}?rel=0`}
+                      title={film.title}
+                      loading="lazy"
+                      allow="encrypted-media; picture-in-picture"
+                      allowFullScreen
+                      className="w-full aspect-video bg-black"
+                    />
+                  ) : (
+                    <video src={film.file} poster={film.poster} controls playsInline preload="none" aria-label={film.title} className="w-full aspect-video object-cover bg-black" />
+                  )}
+                  <figcaption className="mt-3 font-mono text-[11px] tracking-[0.14em] uppercase text-muted-foreground">{film.title}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="px-6 md:px-10 border-t border-foreground/15">
         <div className="max-w-[1280px] mx-auto py-14 md:py-20">

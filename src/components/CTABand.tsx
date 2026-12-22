@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
+import { contact } from "@/lib/site";
 
 interface Action {
   label: string;
@@ -16,13 +17,15 @@ interface Props {
   subtitle?: React.ReactNode;
   primary: Action;
   secondary?: Action;
+  /** Address and number under the links, for the page that ends the visit. */
+  showContact?: boolean;
   /** Kept for API compatibility; "ink" tints the outer band slightly. */
   tone?: "ink" | "snow";
   className?: string;
 }
 
 /** Closing CTA — an open, cinematic statement (no boxed panel, text-link CTAs). */
-const CTABand = ({ eyebrow, title, subtitle, primary, secondary, tone = "snow", className = "" }: Props) => {
+const CTABand = ({ eyebrow, title, subtitle, primary, secondary, showContact = false, tone = "snow", className = "" }: Props) => {
   const bandBg = tone === "ink" ? "bg-surface" : "";
   return (
     <section className={`${bandBg} px-6 md:px-10 border-t border-foreground/15 ${className}`}>
@@ -56,6 +59,13 @@ const CTABand = ({ eyebrow, title, subtitle, primary, secondary, tone = "snow", 
             )}
           </div>
         </Reveal>
+        {showContact && (
+          <div className="mt-14 pt-6 border-t border-foreground/15 flex flex-wrap items-center gap-x-8 gap-y-1 font-mono text-[11px] tracking-[0.14em] uppercase text-muted-foreground">
+            <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center text-foreground hover:opacity-80 transition-opacity">{contact.email}</a>
+            <a href={contact.tel} className="inline-flex min-h-11 items-center text-foreground hover:opacity-80 transition-opacity">{contact.phone}</a>
+            <span>Bangkok · Thailand &amp; SEA (GMT+7)</span>
+          </div>
+        )}
       </div>
     </section>
   );

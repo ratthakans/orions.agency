@@ -12,6 +12,7 @@ export const brand = {
     th: "เราคิดเรื่องจากโลกความจริง เปิดทางเข้าพื้นที่ยาก และลงมือถ่ายทำในที่ที่กองถ่ายทั่วไปหยุดทำงาน",
   },
   workLine: "Stories made visible.",
+  fieldLine: "Built for the field.",
   promise: "Real places. Deeper stories.",
   invitation: "เล่าโจทย์ พื้นที่ หรือภารกิจของคุณให้เราฟัง เราจะช่วยวางโครงเรื่อง เปิดทาง และพามันลงสู่ภาคสนามจริง",
   inquiries: "Creative, Field Production, Aerial & Fixer Inquiries",
@@ -44,12 +45,13 @@ export const specialists = [
 
 type ServiceSlug = "creative-direction" | "access-operations" | "field-production";
 
-type Service = { slug: ServiceSlug; n: string; name: string; line: string; items: { name: string; th: string }[] };
+type Service = { slug: ServiceSlug; n: string; stage: string; name: string; line: string; items: { name: string; th: string }[] };
 
 export const services: Service[] = [
   {
     slug: "creative-direction",
     n: "01",
+    stage: "Concept",
     name: "Creative & Narrative Direction",
     line: "Find the deeper angle.",
     items: [
@@ -61,6 +63,7 @@ export const services: Service[] = [
   {
     slug: "access-operations",
     n: "02",
+    stage: "Access",
     name: "Access, Permits & Fixer Ops",
     line: "Turn friction into locations.",
     items: [
@@ -72,6 +75,7 @@ export const services: Service[] = [
   {
     slug: "field-production",
     n: "03",
+    stage: "Capture",
     name: "Field, Aerial & Specialist Production",
     line: "Execute where real things happen.",
     items: [

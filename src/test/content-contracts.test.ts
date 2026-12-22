@@ -192,6 +192,19 @@ describe("archive", () => {
   });
 });
 
+/** Files in public/ skip the image pipeline: imported as a picture they arrive
+ *  as a plain URL, and the page that reads their size crashes at runtime while
+ *  the build still passes. */
+describe("images", () => {
+  it("never imports a picture from public/", () => {
+    ["src/data", "src/pages", "src/components"].forEach((dir) =>
+      readdirSync(resolve(process.cwd(), dir)).filter((f) => /\.tsx?$/.test(f)).forEach((f) =>
+        expect(fromRoot(`${dir}/${f}`), f).not.toMatch(/from "[^"]*public\//),
+      ),
+    );
+  });
+});
+
 describe("work page", () => {
   it("shows client work first", () => {
     const work = fromRoot("src/pages/Work.tsx");

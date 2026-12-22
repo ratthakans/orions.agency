@@ -1,16 +1,15 @@
 import { useEffect, useState } from "react";
 import Picture, { type PictureData } from "@/components/Picture";
-import reel from "@/assets/hero-reel.mp4";
 
-/** The opening frame: a still that is always there, and a muted loop that
- *  arrives on top of it once we know the visitor should get it.
+/** The opening frame: a still that is always there, and an optional muted loop
+ *  that arrives on top of it once we know the visitor should get it.
  *
  *  The still is the LCP element and ships in the prerendered HTML, so the
  *  headline never waits on video. The clip mounts only after hydration, and
  *  only when all three are true — wide screen, motion allowed, data saver off —
- *  which keeps 2 MB off phones and honours prefers-reduced-motion by simply
- *  never requesting the file. */
-const HeroReel = ({ still }: { still: PictureData }) => {
+ *  which keeps it off phones and honours prefers-reduced-motion by simply
+ *  never requesting the file. Pass `reel` once there is field footage. */
+const HeroReel = ({ still, reel }: { still: PictureData; reel?: string }) => {
   const [showReel, setShowReel] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -26,7 +25,7 @@ const HeroReel = ({ still }: { still: PictureData }) => {
   return (
     <div className={`cinematic-hero-media${ready ? " has-reel" : ""}`} aria-hidden="true">
       <Picture data={still} alt="" loading="eager" fetchPriority="high" />
-      {showReel && (
+      {reel && showReel && (
         <video
           className={`hero-reel${ready ? " is-ready" : ""}`}
           src={reel}

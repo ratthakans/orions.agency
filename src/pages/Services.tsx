@@ -48,7 +48,7 @@ const Services = () => (
       <section key={s.slug} id={s.slug} className="px-6 md:px-10 border-t border-foreground/15 scroll-mt-16">
         <div className="max-w-[1280px] mx-auto py-14 md:py-20 grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-20">
           <div>
-            <span className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground">{s.n}</span>
+            <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">{s.n} · {s.stage}</span>
             <h2 className="mt-5 h-display-md max-w-[14ch]">{s.name}</h2>
             <p className="mt-5 font-serif text-[24px] md:text-[30px] leading-[1.15]">{s.line}</p>
             <Link to="/contact" search={{ pkg: s.name }} className="cta-link mt-9">

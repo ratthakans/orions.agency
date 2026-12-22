@@ -4,6 +4,9 @@
 
 import type { PictureData } from "@/components/Picture";
 
+/** The company showreel, on the home page and /work. */
+export const SHOWREEL_ID = "308_jYAVkwI";
+
 export type GalleryImage = { src: PictureData; ar: number };
 export type VideoItem = {
   title: string;

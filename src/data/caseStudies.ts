@@ -24,7 +24,7 @@ export type CaseStudy = {
   /** One-line essence, shown on the card and as the page description. */
   summary: string;
   /** Challenge / Angle. This and the next two are absent until the team
-   *  supplies them: the page then shows the row as pending, not a guess. */
+   *  supplies them: the page then leaves the row out, not a guess. */
   challenge?: string;
   /** Access & Execution */
   access?: string;

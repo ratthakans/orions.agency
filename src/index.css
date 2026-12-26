@@ -350,9 +350,9 @@
   /* Masked cinema title reveal */
   .hero-line-mask {
     display: block;
-    overflow: hidden;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
+    /* The title is set tighter than its own letters, so the mask reaches past
+       the line box: overflow: hidden here shaved the i dots and the f and d. */
+    clip-path: inset(-0.16em -0.1em -0.12em);
   }
   .hero-line-rise {
     display: block;
@@ -471,6 +471,15 @@ h1.hero-title {
                 linear-gradient(180deg, hsl(var(--background) / .5) 0%, transparent 26%, transparent 52%, hsl(var(--background) / .94) 100%);
   }
 }
+/* Small landscape screens: the headline reaches further across, so the face
+   steps further right. */
+@media (min-width: 768px) and (max-width: 1279px) and (orientation: landscape) {
+  .cinematic-hero-media img { left: 42%; width: 58%; object-position: 40% 25%; }
+  .cinematic-hero-media::before {
+    background: linear-gradient(90deg, hsl(var(--background)) 42%, hsl(var(--background) / .4) 58%, transparent 76%),
+                linear-gradient(180deg, hsl(var(--background) / .5) 0%, transparent 26%, transparent 52%, hsl(var(--background) / .94) 100%);
+  }
+}
 /* The showreel loop. It lands on top of the poster (its own first frame),
    under the scrim and the grain, so the opening frame never flashes or jumps. */
 .hero-reel {
@@ -495,15 +504,20 @@ h1.hero-title {
   from { transform: scale(1.04) translate3d(0, 0, 0); }
   to { transform: scale(1.1) translate3d(-1%, .5%, 0); }
 }
-@media (max-width: 767px) {
-  /* Phones get the still only. A 16:9 frame cropped to portrait keeps just a
-     narrow middle band, so the window slides left to leave the subject clear
-     of the headline, and the grain eases off over a static image. */
-  .cinematic-hero-media img { object-position: 52% center; }
-  .cinematic-hero-media::after { opacity: 0.3; }
-  .cinematic-hero-media::before {
-    background: linear-gradient(180deg, hsl(var(--background) / .72), hsl(var(--background) / .6) 38%, hsl(var(--background) / .95));
+@media (max-width: 767px), (max-width: 1279px) and (orientation: portrait) {
+  /* Phones and upright tablets get the still held to the top of the frame under the nav and
+     dissolving below the chin. .hero-copy starts where the face ends, so the
+     two never overlap and the picture needs no scrim over it. */
+  .section-ink.cinematic-hero-section { --hero-still: max(44svh, 300px); align-items: flex-start; }
+  .cinematic-hero-media img {
+    top: 56px; left: 0; width: 100%; height: var(--hero-still); object-position: 40% 0;
+    filter: saturate(0.92) contrast(1.04) brightness(0.98);
+    -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 98%);
+    mask-image: linear-gradient(180deg, #000 52%, transparent 98%);
   }
+  .cinematic-hero-media::before { background: none; }
+  .cinematic-hero-section .hero-copy { padding-top: calc(56px + var(--hero-still) * 0.64); }
+  .cinematic-hero-section .hero-label * { color: hsl(var(--foreground) / .88); line-height: 1.5; }
 }
 
 /* View Transitions — smooth cross-fade between routes (Nav + CTAs opt in) */

@@ -21,7 +21,7 @@ Unbounded is intentionally wider than the previous serif display. Headlines must
 
 ## Composition
 
-- The home masthead is a still from the studio's own film, set in the right of the frame so the headline stays clear of the face. `HeroReel` takes an optional `reel` once there is field footage; it mounts only after hydration, on a wide screen with motion allowed and data saver off.
+- The home masthead is a still from the studio's own film, set in the right of the frame so the headline stays clear of the face; on phones and upright tablets it holds the top of the frame, unscrimmed, and the copy starts below the chin. `HeroReel` takes an optional `reel` once there is field footage; it mounts only after hydration, on a wide screen with motion allowed and data saver off.
 - Selected work runs one frame across, two side by side, one across. The home page shows pictures and one line; `/work` tells each case in three lines.
 - Selected frames share one row height per row, like a contact sheet. Captions name the project and what is in the picture. Never stock, never generated.
 - A case line the team has not supplied is left out, never filled with a guess.

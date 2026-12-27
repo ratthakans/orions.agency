@@ -94,7 +94,7 @@ describe("blueprint", () => {
       .map((name) => fromRoot(`src/pages/${name}.tsx`))
       .concat([fromRoot("src/data/practice.ts"), documentSource(), fromRoot("public/llms.txt")])
       .join("\n");
-    expect(surfaces).not.toMatch(/Three movements|getMovement|Story · Direction · Expression|The ORIONS method|Boutique by design|Where aesthetic meets algorithm|Creative Unlock|Stories Embed|Stories, Refined|Stories, Grounded|[Bb]outique/);
+    expect(surfaces).not.toMatch(/Three movements|getMovement|Story · Direction · Expression|The ORIONS method|Boutique by design|Where aesthetic meets algorithm|Creative Unlock|Stories Embed|Stories, Unfiltered|Stories, Grounded|[Bb]outique/);
     expect(surfaces).not.toMatch(/Discover.{0,40}Connect.{0,40}Shape/s);
   });
 
@@ -135,11 +135,11 @@ describe("blueprint", () => {
     expect(fromRoot("src/pages/Index.tsx")).toContain("Stories,");
     // The schema computes these from practice.ts, so check the values it renders.
     const [org, service, site] = siteSchema;
-    expect(org.slogan).toBe("Stories, Unfiltered.");
-    expect(site.alternateName).toBe("Stories, Unfiltered.");
+    expect(org.slogan).toBe("Stories, Refined.");
+    expect(site.alternateName).toBe("Stories, Refined.");
     const offers = (service.hasOfferCatalog as { itemListElement: { itemOffered: { name: string } }[] }).itemListElement;
     expect(offers.map((o) => o.itemOffered.name)).toEqual(services.map((x) => x.name));
-    expect(fromRoot("public/llms.txt")).toContain("Stories, Unfiltered.");
+    expect(fromRoot("public/llms.txt")).toContain("Stories, Refined.");
     expect(brand.descriptor).toBe("Creative Agency & Field Production");
   });
 

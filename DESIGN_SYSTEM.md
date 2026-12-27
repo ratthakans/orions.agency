@@ -1,6 +1,6 @@
 # ORIONS — Visual System
 
-The site expresses **Stories, Unfiltered.** through typography, sequence and precise spacing. This document describes the live implementation in `src/index.css`, `tailwind.config.ts` and `src/fonts.ts`.
+The site expresses **Stories, Refined.** through typography, sequence and precise spacing. This document describes the live implementation in `src/index.css`, `tailwind.config.ts` and `src/fonts.ts`.
 
 ## Palette
 
@@ -13,7 +13,7 @@ Use CSS variables for every surface and line. `--accent`, `--ring`, and the Tail
 | Role | Face | Rule |
 |---|---|---|
 | English headings | Unbounded 500/600 | Uppercase, tight tracking, fluid `.h-display-*` scale. A `<span>` inside a heading inherits the heading's face (the document is `lang=th`, which would otherwise hand it IBM Plex Sans Thai) |
-| Master line and editorial statements | Newsreader 400/500 | "Stories, Unfiltered." in the hero and on the share image, set as written (not uppercase); also case-page verdicts, approach pivots on `/services` and Archive pull lines |
+| Master line and editorial statements | Newsreader 400/500 | "Stories, Refined." in the hero and on the share image, set as written (not uppercase); also case-page verdicts, approach pivots on `/services` and Archive pull lines |
 | Body and Thai | IBM Plex Sans Thai | Comfortable measure and generous leading; Thai is never forced uppercase |
 | Labels and metadata | IBM Plex Mono | Small uppercase labels, indexes and navigation details |
 
@@ -21,7 +21,7 @@ Unbounded is intentionally wider than the previous serif display. Headlines must
 
 ## Composition
 
-- The home masthead is a still from the studio's own film, set in the right of the frame so the headline stays clear of the face; on phones and upright tablets it holds the top of the frame, unscrimmed, and the copy starts below the chin. `HeroReel` takes an optional `reel` once there is field footage; it mounts only after hydration, on a wide screen with motion allowed and data saver off.
+- The home masthead is the 2026 showreel loop over its own first frame, set under a scrim so the headline reads. The still ships in the HTML; the clip mounts only after hydration, on a wide screen with motion allowed and data saver off, so phones get the still.
 - Selected work runs one frame across, two side by side, one across. The home page shows pictures and one line; `/work` tells each case in three lines.
 - Selected frames share one row height per row, like a contact sheet. Captions name the project and what is in the picture. Never stock, never generated.
 - A case line the team has not supplied is left out, never filled with a guess.

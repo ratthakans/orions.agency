@@ -5,7 +5,7 @@
 
 export const brand = {
   descriptor: "Creative Agency & Field Production",
-  master: "Stories, Unfiltered.",
+  master: "Stories, Refined.",
   telemetry: "13.7563° N, 100.5018° E · Thailand & SEA (GMT+7)",
   belief: {
     en: "We develop the story, secure the access, and film where standard crews stop.",

@@ -11,7 +11,7 @@ import Picture from "@/components/Picture";
 import HeroReel from "@/components/HeroReel";
 import CaseCards from "@/components/CaseCards";
 import Lightbox from "@/components/Lightbox";
-import heroStill from "@/assets/field/hero-buakaw.jpg?as=picture";
+import heroPoster from "@/assets/hero-reel-poster.jpg?as=picture";
 import { about, brand, capabilities, services, specialists, standards, terrains } from "@/data/practice";
 import { frameRows, type Frame } from "@/data/field";
 import { SHOWREEL_ID } from "@/data/portfolio";
@@ -29,25 +29,26 @@ const Index = () => {
   return (
     <div>
       <SEO
-        title="ORIONS — Stories, Unfiltered. · Creative Agency & Field Production"
+        title="ORIONS — Stories, Refined. · Creative Agency & Field Production"
         description="ORIONS — Creative Agency & Field Production คิดเรื่องจากโลกความจริง เปิดทางเข้าพื้นที่ยาก และถ่ายทำทั้งทางอากาศ ทะเล ภูเขา และชายแดน ทั่วไทยและเอเชียตะวันออกเฉียงใต้"
         path="/"
         schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: brand.master, description: `ORIONS is a creative agency and field production company. ${brand.belief.en}` }}
       />
 
-      <section className="cinematic-hero-section section-ink min-h-[92svh] px-6 md:px-10 flex items-start md:items-center relative isolate overflow-hidden">
-        {/* A still from the TAT Soft Power film, until there is field footage. */}
-        <HeroReel still={heroStill} />
-        <div className="max-w-[1400px] mx-auto w-full hero-copy md:pt-32 pb-14 md:pb-16 relative z-10">
+      <section className="section-ink min-h-[90svh] px-6 md:px-10 flex items-center relative isolate overflow-hidden">
+        <HeroReel still={heroPoster} />
+        <div className="max-w-[1400px] mx-auto w-full pt-36 pb-16 md:pb-20 relative z-10">
           <div className="flex items-start justify-between gap-8">
-            <div className="hero-label"><Reveal><SectionLabel label={`ORIONS · ${brand.descriptor}`} /></Reveal></div>
+            <Reveal><SectionLabel label={`ORIONS · ${brand.descriptor}`} /></Reveal>
             <span className="hidden md:block font-mono text-[11px] tracking-[0.12em] uppercase text-foreground/75">{brand.telemetry}</span>
           </div>
-          <h1 className="mt-5 md:mt-16 hero-title">
-            <span className="hero-line-mask"><span className="hero-line-rise whitespace-nowrap">Stories,</span></span>
-            <span className="hero-line-mask"><span className="hero-line-rise hero-line-rise-2 whitespace-nowrap">Unfiltered.</span></span>
-          </h1>
-          <div className="mt-7 md:mt-16 pt-6 md:pt-7 border-t border-foreground/30 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-9 lg:gap-16">
+          <Reveal delay={0.08} emphasis="lead">
+            <h1 className="mt-12 md:mt-16 hero-title">
+              <span className="block whitespace-nowrap">Stories,</span>
+              <span className="block whitespace-nowrap">Refined.</span>
+            </h1>
+          </Reveal>
+          <div className="mt-12 md:mt-16 pt-7 border-t border-foreground/30 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-9 lg:gap-16">
             <Reveal delay={0.18}>
               <p className="max-w-[560px] font-body text-[19px] md:text-[23px] leading-[1.45] text-foreground/95">{brand.belief.en}</p>
               {/* The Thai reader's first sentence is in Thai, not a section later. */}

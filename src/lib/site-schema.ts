@@ -1,11 +1,11 @@
-import { approaches, brand, services } from "@/data/practice";
+import { brand, services } from "@/data/practice";
 
 /** Site-wide structured data, rendered once in <head> by the root route.
  *
  *  Two kinds of content, kept apart on purpose. The business facts below —
  *  legal name, address, contact points, tax ID — are the studio's and change
  *  rarely. Everything about the offer (slogan, description, what we know, the
- *  services and approaches we sell) is computed from src/data/practice.ts, so
+ *  services we sell) is computed from src/data/practice.ts, so
  *  renaming a service updates the pages and the structured data together. */
 import { SITE_URL } from "@/lib/site";
 
@@ -103,8 +103,8 @@ export const siteSchema: Record<string, unknown>[] = [
     slogan: brand.master,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Services and signature approaches",
-      itemListElement: [...services, ...approaches].map((item) => ({
+      name: "Services",
+      itemListElement: services.map((item) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: item.name, url: `${SITE_URL}/services#${item.slug}` },
       })),

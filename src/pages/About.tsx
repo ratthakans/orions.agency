@@ -5,18 +5,13 @@ import SEO from "@/components/SEO";
 import SectionLabel from "@/components/SectionLabel";
 import PersonProfile from "@/components/PersonProfile";
 import { creative, director, founder } from "@/data/team";
-import { caseStudies } from "@/data/caseStudies";
-import { brand, pointOfView, principles } from "@/data/practice";
-
-/** Read from the record rather than asserted, so the page cannot drift into a
- *  claim the work does not back. */
-const fields = Array.from(new Set(caseStudies.map((item) => item.niche)));
+import { brand } from "@/data/practice";
 
 const About = () => (
   <div>
     <SEO
       title="About ORIONS — One creative director. Every story."
-      description="ORIONS คือ boutique creative studio ในกรุงเทพฯ นำโดยรัฐกันต์ สุวรรณภักดี — งานทุกชิ้นผ่านสายตาเดียวกันตั้งแต่โจทย์จนถึงงานที่ส่งมอบ"
+      description="ORIONS คือโปรดักชันสตูดิโอในกรุงเทพฯ ทำสารคดีและภาพยนตร์แบรนด์ นำโดยรัฐกันต์ สุวรรณภักดี ทุกเรื่องผ่านสายตาเดียวกันตั้งแต่บทจนถึงไฟนอลคัต"
       path="/about"
     />
 
@@ -28,7 +23,7 @@ const About = () => (
         </Reveal>
         <Reveal delay={0.1}>
           <p lang="th" className="mt-9 max-w-[720px] font-thai thai-wrap text-[17px] md:text-[20px] leading-[1.8] text-foreground/85">
-            งานสร้างสรรค์ที่ดีไม่ได้เกิดจากจำนวนคน แต่เกิดจากคนที่เห็นภาพทั้งหมดพร้อมกัน ตั้งแต่โจทย์ทางธุรกิจ เรื่องของแบรนด์ ไปจนถึงรายละเอียดของงานที่ส่งมอบ
+            งานสร้างสรรค์ที่ดีไม่ได้เกิดจากจำนวนคน แต่เกิดจากคนที่เห็นภาพทั้งหมดพร้อมกัน ตั้งแต่เรื่อง บท การถ่ายทำ ไปจนถึงไฟนอลคัต
           </p>
         </Reveal>
       </div>
@@ -64,38 +59,14 @@ const About = () => (
       </div>
     </section>
 
-    {/* Point of view, as one line, with the principles that follow from it. */}
+    {/* Range, said once. */}
     <section className="bg-surface px-6 md:px-10 border-t border-foreground/15">
-      <div className="max-w-[1280px] mx-auto py-16 md:py-24 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-24">
-        <SectionLabel label="Point of view" />
-        <div>
-          <Reveal emphasis="lead">
-            <h2 className="h-display-md">{pointOfView}</h2>
-          </Reveal>
-          <ul className="mt-12 border-t border-foreground/15">
-            {principles.map((line) => (
-              <li key={line} className="py-5 border-b border-foreground/15 font-body text-[18px] md:text-[21px]">{line}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    {/* Substance from the record, not from adjectives: the fields actually
-        worked in, read out of the case studies. */}
-    <section className="px-6 md:px-10 border-t border-foreground/15">
       <div className="max-w-[1280px] mx-auto py-16 md:py-24">
-        <SectionLabel label="Across the record" />
+        <SectionLabel label="Where we film" />
         <Reveal emphasis="lead">
-          <h2 className="mt-8 h-display-md max-w-[22ch]">Different fields. The same way of looking.</h2>
+          <h2 className="mt-8 h-display-md max-w-[22ch]">In the studio. On location.</h2>
         </Reveal>
-        <ul className="mt-12 pt-7 border-t border-foreground/15 flex flex-wrap gap-x-8 gap-y-3">
-          {fields.map((field) => (
-            <li key={field} className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted-foreground">
-              {field}
-            </li>
-          ))}
-        </ul>
+        <p lang="th" className="mt-8 font-thai thai-wrap text-[17px] md:text-[20px] leading-[1.8] text-foreground/85">{brand.range}</p>
         <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5">
           <Link to="/work" className="cta-link">
             <span>See the work</span>

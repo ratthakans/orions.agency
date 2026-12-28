@@ -1,7 +1,7 @@
 # ORIONS — orions.agency
 
-Marketing site for **ORIONS**, a boutique creative studio in Bangkok.
-*Stories, Refined.* — three services, two signature approaches (`src/data/practice.ts`).
+Marketing site for **ORIONS**, a documentary and film production studio in Bangkok.
+*Stories, Refined.* — documentary, brand film, production (`src/data/practice.ts`).
 
 ## Stack
 

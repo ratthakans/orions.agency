@@ -155,6 +155,7 @@ const socialAdsMods = import.meta.glob("../assets/work/socialads/*.jpg", { eager
 const socialAds: GalleryImage[] = Object.keys(socialAdsMods).sort().map((k) => ({ src: socialAdsMods[k] as PictureData, ar: 1 }));
 
 const videoFilm: VideoItem[] = [
+  { title: "Audi Q8 TFSI e edition one", id: "_aEZ3MWhjV4" },
   { title: "Analog Craft", id: "ogVp48uPnGw", ar: W },
   { title: "Bangpakong Riverside Country Club", id: "yACp1DuNS2M" },
   { title: "Code Mania", id: "tIphJHcWUNI" },
@@ -170,7 +171,6 @@ const videoFilm: VideoItem[] = [
   { title: "Playground", id: "ZwlrikoRG4Q" },
   { title: "Selected film", id: "RQSxdTqv3Bk" },
   { title: "ORIONS film", id: "u4r7Szy3uxI" },
-  { title: "ORIONS film", id: "_aEZ3MWhjV4" },
   { title: "ORIONS film", id: "oCDAv3Lx1n8" },
 ];
 
@@ -281,9 +281,8 @@ const digitalSites: SiteItem[] = [
   },
 ];
 
-// Eight boards. A long craft taxonomy reads like a production house menu, so
-// formats stay merged unless a client would look for them on their own:
-// outcomes lead (cases, live products), then the craft that produced them.
+// Eight boards, moving image first: a production studio is judged on its films.
+// Stills, digital and the earlier brand cases follow as the rest of the record.
 //
 // Film & Motion is brand film and long-form in one justified wall, with the
 // ZOLZA films spread through the brand films rather than stacked together; a
@@ -300,12 +299,12 @@ const spread = (base: VideoItem[], extra: VideoItem[], every: number) =>
 const filmAndMotion: VideoItem[] = [...spread(videoFilm, zolzaFilms, 3), ...longformVids];
 
 export const portfolio: PortCategory[] = [
-  { key: "cases", chip: "Selected work", n: "01", title: "Selected work", sub: "Client brand cases", cases: caseStudies },
-  { key: "digital", chip: "Digital experience", n: "02", title: "Digital experience", sub: "Live sites & applications", sites: digitalSites },
-  { key: "event", chip: "Event", n: "03", title: "Event", sub: "Summits · launches · concerts · galas", events },
-  { key: "film", chip: "Film & motion", n: "04", title: "Film & Motion", sub: "Brand film · long-form", videos: filmAndMotion, base: 240 },
-  { key: "music", chip: "Music video", n: "05", title: "Music video", sub: "Artists · covers · live", videos: musicVids, base: 240 },
-  { key: "reels", chip: "Reels", n: "06", title: "Reels", sub: "Short-form · vertical", videos: reels, cols: 6 },
-  { key: "social", chip: "Social", n: "07", title: "Social posts & creative ads", sub: "Album posts & creative ads", albums: socialAlbums, gallery: socialAds },
-  { key: "stills", chip: "Art direction & photography", n: "08", title: "Art direction & Photography", sub: "Key visuals · brand identity · shoots", gallery: [...artDirection, ...photography] },
+  { key: "film", chip: "Film", n: "01", title: "Film", sub: "Brand film · short film · long-form", videos: filmAndMotion, base: 240 },
+  { key: "music", chip: "Music video", n: "02", title: "Music video", sub: "Artists · covers · live", videos: musicVids, base: 240 },
+  { key: "reels", chip: "Reels", n: "03", title: "Reels", sub: "Short-form · vertical", videos: reels, cols: 6 },
+  { key: "event", chip: "Event", n: "04", title: "Event", sub: "Summits · launches · concerts · galas", events },
+  { key: "stills", chip: "Art direction & photography", n: "05", title: "Art direction & Photography", sub: "Key visuals · shoots", gallery: [...artDirection, ...photography] },
+  { key: "social", chip: "Social", n: "06", title: "Social posts", sub: "Album posts & single posts", albums: socialAlbums, gallery: socialAds },
+  { key: "digital", chip: "Digital", n: "07", title: "Digital", sub: "Live sites & applications", sites: digitalSites },
+  { key: "cases", chip: "Client cases", n: "08", title: "Client cases", sub: "Notes from past projects", cases: caseStudies },
 ];

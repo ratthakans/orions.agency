@@ -6,7 +6,7 @@ export const getRouter = () =>
   createRouter({
     routeTree,
     // Replaces the old ScrollToTop component: a new page starts at the top, a
-    // link with a hash (/services#creative-unlock) scrolls to that section, and
+    // link with a hash (/services#documentary) scrolls to that section, and
     // Back returns to where the reader was.
     scrollRestoration: true,
     defaultPreload: "intent",

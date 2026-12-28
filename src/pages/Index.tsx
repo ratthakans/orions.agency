@@ -10,46 +10,69 @@ import HeroReel from "@/components/HeroReel";
 import heroPoster from "@/assets/hero-reel-poster.jpg?as=picture";
 import founderPortrait from "@/assets/team/founder-portrait.jpg?as=picture";
 import audiQ8 from "@/assets/credits/audi-q8.jpg?as=picture";
-import zolza from "@/assets/credits/zolza.jpg?as=picture";
-import keyArtA from "@/assets/work/artdir/artdir-06.jpg?as=picture";
-import keyArtB from "@/assets/work/artdir/artdir-17.jpg?as=picture";
-import keyArtC from "@/assets/work/artdir/artdir-10.jpg?as=picture";
-import campaignPhoto from "@/assets/work/photography/04.jpg?as=picture";
+import theLastNote from "@/assets/credits/the-last-note.jpg?as=picture";
+import filmBbq from "@/assets/film/zolza-bbq.jpg?as=picture";
+import filmBeach from "@/assets/film/zolza-beach.jpg?as=picture";
+import filmFootball from "@/assets/film/zolza-football.jpg?as=picture";
+import concert from "@/assets/work/event/homerun-homeroom.jpg?as=picture";
+import keyArt from "@/assets/work/artdir/artdir-06.jpg?as=picture";
+import portrait from "@/assets/work/photography/04.jpg?as=picture";
 import type { PictureData } from "@/components/Picture";
-import { approaches, brand, getApproach, services } from "@/data/practice";
-import { caseStudies } from "@/data/caseStudies";
+import { brand, services } from "@/data/practice";
 
-const featuredSlugs = ["heavy-organizer", "hongmove", "khaoyai-country-club"];
-const featuredCases = featuredSlugs.flatMap((slug) => {
-  const item = caseStudies.find((work) => work.slug === slug);
-  return item ? [item] : [];
-});
+/** Three pieces of moving image. The series is the director's own credit and
+ *  says so — it is not presented as an ORIONS production. */
+type Film = { title: string; chip: string; meta: string; line: string; image: PictureData; crop?: string; url?: string };
+const films: Film[] = [
+  {
+    title: "Audi Q8 TFSI e",
+    chip: "Brand film",
+    meta: "Audi Thailand",
+    line: "ภาพยนตร์แบรนด์ของ Audi Q8 TFSI e edition one",
+    image: audiQ8,
+    url: "https://www.youtube.com/watch?v=_aEZ3MWhjV4",
+  },
+  {
+    title: "ZOLZA",
+    chip: "Short films",
+    meta: "Five films",
+    line: "หนังสั้นห้าเรื่อง ตั้งแต่ริมทะเลไปจนถึงคืนดูบอล",
+    image: filmFootball,
+    crop: "object-[22%_50%]",
+  },
+  {
+    title: "ท่วงทำนองที่เลือนหาย",
+    chip: "Director's credit",
+    meta: "Series · Thai PBS · 2026",
+    line: "ซีรีส์ทาง Thai PBS กำกับโดย นิติ ปลัดกอง ผู้กำกับของเรา",
+    image: theLastNote,
+    url: "https://www.thaipbs.or.th/program/TheLastNote",
+  },
+];
 
 type Plate = { title: string; kind: string; image: PictureData };
 const plateRows: Plate[][] = [
   [
-    { title: "Key art", kind: "Art direction", image: keyArtA },
-    { title: "Campaign", kind: "Photography", image: campaignPhoto },
-    { title: "Audi Q8 TFSI e", kind: "Brand film", image: audiQ8 },
+    { title: "ZOLZA — BBQ", kind: "Short film", image: filmBbq },
+    { title: "ZOLZA — Beach", kind: "Short film", image: filmBeach },
   ],
   [
-    { title: "ZOLZA", kind: "Brand world", image: zolza },
-    { title: "Key art", kind: "Art direction", image: keyArtB },
-    { title: "Key art", kind: "Art direction", image: keyArtC },
+    { title: "Homerun Homeroom", kind: "Live event", image: concert },
+    { title: "Key art", kind: "Art direction", image: keyArt },
+    { title: "Studio", kind: "Photography", image: portrait },
   ],
 ];
 const plates = plateRows.flat();
 
-/** Home runs in the founder's order — concept, work, services, about — and
- *  closes on the promise. Each blueprint layer appears on exactly one page;
- *  what shows here is the one-line form, with the detail a click away. */
+/** Home: what ORIONS makes, the work, the person behind it, the three services,
+ *  and the promise. The detail is a click away. */
 const Index = () => (
   <div>
     <SEO
-      title="ORIONS — Stories, Refined. · Boutique Creative Studio"
-      description="ORIONS คือ boutique creative studio — ค้นหาว่าอะไรคือสิ่งที่สำคัญจริงของแบรนด์ ทำให้มันคมขึ้น และทำให้เรื่องนั้นมีชีวิตอยู่ในทุกสิ่งที่แบรนด์ทำ"
+      title="ORIONS — Stories, Refined. · Documentary & Film Production Studio"
+      description="ORIONS คือโปรดักชันสตูดิโอในกรุงเทพฯ ที่ทำสารคดีและภาพยนตร์แบรนด์ ดูแลตั้งแต่บทจนถึงไฟนอลคัต"
       path="/"
-      schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: "Stories, Refined.", description: "ORIONS is a boutique creative studio. We don't reinvent brands. We refine what makes them worth caring about." }}
+      schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: "Stories, Refined.", description: `ORIONS is a ${brand.descriptor.toLowerCase()} in Bangkok. ${brand.belief.en}` }}
     />
 
     {/* Concept, part one: the master idea and the belief under it. */}
@@ -90,7 +113,7 @@ const Index = () => (
       </div>
     </section>
 
-    {/* The work leads: six frames picked for craft, before a word of method.
+    {/* The work leads: five frames picked for craft, before a word of explanation.
         One row height per row, each frame at its own ratio — a contact sheet. */}
     <section className="px-6 md:px-10 border-t border-foreground/15">
       <div className="max-w-[1400px] mx-auto py-14 md:py-20">
@@ -188,30 +211,39 @@ const Index = () => (
           </Link>
         </div>
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-5 lg:gap-x-8 gap-y-12">
-          {featuredCases.map((item, i) => (
-            <Reveal
-              key={item.slug}
-              emphasis="quiet"
-              className={i === 0 ? "md:col-span-2 lg:col-span-8" : i === 1 ? "lg:col-span-4" : "md:col-span-2 lg:col-span-12"}
-            >
-              <Link to="/work/$slug" params={{ slug: item.slug }} className="group block">
-                <div className={`film-frame bg-surface-2 ${i === 0 ? "aspect-[16/10]" : i === 1 ? "aspect-[4/5]" : "aspect-[21/9]"}`}>
+          {films.map((film, i) => {
+            const card = (
+              <>
+                <div className={`film-frame bg-surface-2 ${i === 0 ? "aspect-video" : i === 1 ? "aspect-[4/5]" : "aspect-video md:aspect-[21/9]"}`}>
                   <Picture
-                    data={item.cover}
-                    alt={item.title}
+                    data={film.image}
+                    alt={`${film.title} — ${film.chip}`}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className={`w-full h-full object-cover ${film.crop ?? ""} transition-transform duration-700 group-hover:scale-[1.03]`}
                   />
-                  <span className="absolute left-4 top-4 z-[3] font-mono text-[11px] tracking-[0.18em] uppercase text-white bg-black/50 px-2 py-1">
-                    {getApproach(item.approach)?.name ?? item.approach}
+                  <span className="absolute left-4 bottom-4 z-[3] font-mono text-[11px] tracking-[0.18em] uppercase text-white bg-black/50 px-2 py-1">
+                    {film.chip}
                   </span>
                 </div>
-                <div className="mt-5 font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground">{item.niche} · {item.year}</div>
-                <h3 className="mt-2 font-display text-[23px] md:text-[27px]">{item.title}</h3>
-                <p lang="th" className="mt-3 font-thai thai-wrap text-[14px] leading-[1.75] text-foreground/80">{item.verdictShort}</p>
-              </Link>
-            </Reveal>
-          ))}
+                <div className="mt-5 font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground">{film.meta}</div>
+                <h3 className="mt-2 font-display text-[23px] md:text-[27px]">{film.title}</h3>
+                <p lang="th" className="mt-3 font-thai thai-wrap text-[14px] leading-[1.75] text-foreground/80">{film.line}</p>
+              </>
+            );
+            return (
+              <Reveal
+                key={film.title}
+                emphasis="quiet"
+                className={i === 0 ? "md:col-span-2 lg:col-span-8" : i === 1 ? "md:col-span-2 lg:col-span-4" : "md:col-span-2 lg:col-span-12"}
+              >
+                {film.url ? (
+                  <a href={film.url} target="_blank" rel="noopener noreferrer" className="group block">{card}</a>
+                ) : (
+                  <Link to="/work" className="group block">{card}</Link>
+                )}
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -240,24 +272,14 @@ const Index = () => (
             </Link>
           ))}
         </div>
-        {/* The approaches are what sets ORIONS apart, so they get one quiet line
-            here — set apart from the services, never listed as a fourth. */}
-        <div className="mt-8 flex flex-wrap items-baseline gap-x-8 gap-y-3">
-          <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Signature approaches</span>
-          {approaches.map((a) => (
-            <Link key={a.slug} to="/services" hash={a.slug} className="cta-link">
-              <span>{a.name} — {a.equals}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          ))}
-        </div>
+        <p lang="th" className="mt-8 font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.8] text-foreground/75">{brand.range}</p>
       </div>
     </section>
 
     <CTABand
       eyebrow="The promise"
       title={<>{brand.promise.first} {brand.promise.then}</>}
-      subtitle="เล่าเรื่องของแบรนด์ให้เราฟัง เราจะช่วยมองว่าสิ่งไหนควรถูกทำให้ชัด"
+      subtitle="มีเรื่องที่อยากเล่า ส่งมาคุยกันได้ ยังไม่ต้องมีบทก็ได้"
       primary={{ label: "Talk to ORIONS", to: "/contact" }}
       secondary={{ label: "Explore our work", to: "/work" }}
       tone="ink"

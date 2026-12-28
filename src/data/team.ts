@@ -36,7 +36,7 @@ export const founder: Person = {
   nameTh: "รัฐกันต์ สุวรรณภักดี",
   role: "Founder & Creative Director",
   portrait: founderPortrait,
-  bio: "ดูแลงานสร้างสรรค์ของ ORIONS ตั้งแต่โจทย์ แนวคิด สารหลัก ไปจนถึงทิศทางภาพ ผ่านงานให้แบรนด์อย่าง Audi Thailand และ ZOLZA รวมถึงแบรนด์ในหลากหลายธุรกิจ ตั้งแต่ยานยนต์ เครื่องดื่ม ไปจนถึงงานบริการและอีเวนต์",
+  bio: "ดูแลทุกเรื่องของ ORIONS ตั้งแต่โจทย์ เรื่อง บท ไปจนถึงทิศทางภาพ ผ่านงานให้แบรนด์อย่าง Audi Thailand และ ZOLZA",
   credits: [
     {
       title: "Audi Q8 TFSI e edition one",
@@ -48,7 +48,7 @@ export const founder: Person = {
     {
       title: "ZOLZA — SET ชีวิตให้ FRESH",
       client: "ZOLZA",
-      line: "Brand world & website for a sparkling cider vinegar",
+      line: "Short films & website for a sparkling cider vinegar",
       image: zolza,
       url: "https://www.zolzadrink.com",
     },

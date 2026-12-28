@@ -13,7 +13,7 @@ Use CSS variables for every surface and line. `--accent`, `--ring`, and the Tail
 | Role | Face | Rule |
 |---|---|---|
 | English headings | Unbounded 500/600 | Uppercase, tight tracking, fluid `.h-display-*` scale. A `<span>` inside a heading inherits the heading's face (the document is `lang=th`, which would otherwise hand it IBM Plex Sans Thai) |
-| Master line and editorial statements | Newsreader 400/500 | "Stories, Refined." in the hero and on the share image, set as written (not uppercase); also case-page verdicts, approach pivots on `/services` and Archive pull lines |
+| Master line and editorial statements | Newsreader 400/500 | "Stories, Refined." in the hero and on the share image, set as written (not uppercase); also case-page verdicts and Archive pull lines |
 | Body and Thai | IBM Plex Sans Thai | Comfortable measure and generous leading; Thai is never forced uppercase |
 | Labels and metadata | IBM Plex Mono | Small uppercase labels, indexes and navigation details |
 
@@ -22,7 +22,7 @@ Unbounded is intentionally wider than the previous serif display. Headlines must
 ## Composition
 
 - The home masthead opens on the studio showreel, an oversized two-line statement and a ruled lower row for explanation and actions. An exposure scrim keeps the copy legible. The still is the prerendered LCP element and the loop mounts over it only after hydration, on a wide screen with motion allowed and data saver off — phones and reduced-motion visitors never request the file. Once footage moves it carries its own texture, so the frame's own grain layer steps back.
-- On `/services` the three services sit side by side as equals; the two approaches follow on their own surface, so they never read as a fourth and fifth service.
+- On `/services` the three services sit side by side as equals; the working order (Script → Shoot → Cut) follows on paper.
 - The next section inverts to a snow canvas. Most other pages remain on ink with thin rules instead of boxes or shadows.
 - Selected work follows an 8/4 image rhythm followed by one panoramic frame. Use asymmetrical editorial grids, visible indexes and generous margins. Work imagery carries color, while surrounding interface remains restrained.
 - Shared `SectionLabel`, `.cta-link`, `.h-display-*`, `.section-ink` and `.section-paper` keep routes consistent. Preserve content hierarchy and route ownership.
@@ -39,9 +39,9 @@ Interactions use underlines, opacity and small movements, with reduced-motion al
 
 ## Structure
 
-The site follows the ORIONS blueprint: **Stories, Refined.** · three services · two signature approaches. Pages are concept, work, services and about, plus the Archive, contact and privacy; nav is Work · Services · About · Archive.
+ORIONS is a documentary and film production studio: **Stories, Refined.** · Documentary · Brand Film · Production. It does not sell campaigns, brand strategy or a named method. Pages are concept, work, services and about, plus the Archive, contact and privacy; nav is Work · Services · About · Archive.
 
-Each blueprint layer appears on exactly one page. Home: the master idea and belief (hero), the brand idea (Story · Behavior · Aesthetic · Experience), selected work, one line per service (approaches are not shown here), the founder, and the promise as its closing band. `/services`: the three services with their six items each, the two signature approaches set apart from them (they combine services — they are never listed as services), and the method Observe → Reframe → Shape → Embed. `/about`: the founder, the point of view as one line (Better = More Intentional.) over the four principles, the record. Brand voice and the architecture diagram stay internal and never ship.
+Home: the master idea and one plain sentence (hero), selected frames, the founder, three pieces of moving image, one line per service, and the promise as its closing band. `/services`: the three services with five items each, then Script → Shoot → Cut. `/work` opens on Film; client cases come last. `/about`: the founder, the director, the creative, and where we film. A director's own credit is always labelled as one.
 
 The Archive is a grid of twelve numbered pieces, each with a 4:3 thumbnail; an article opens on the same image at 3:2 with a credit beneath. Archive images are Pexels photographs chosen for what each piece says — the one place on the site that uses stock, by the founder's decision. They are saved in `src/assets/archive/` rather than hotlinked, and every one is credited "Photo by … on Pexels" with a link to its Pexels page (a test enforces both). Everywhere else, imagery is the studio's own work. No dates, no categories; each piece keeps its blueprint layer in data for structured data only.
 

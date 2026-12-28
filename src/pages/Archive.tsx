@@ -11,7 +11,7 @@ const Archive = () => (
   <div>
     <SEO
       title="Archive — Notes on Stories, Refined. · ORIONS"
-      description="บันทึกสั้น ๆ จาก ORIONS ว่าด้วยมุมมอง แนวคิดของแบรนด์ วิธีทำงาน และ signature approaches"
+      description="บันทึกสั้น ๆ จาก ORIONS ว่าด้วยมุมมอง การเล่าเรื่อง และวิธีทำงาน"
       path="/archive"
     />
 

@@ -1,113 +1,55 @@
-/** The ORIONS blueprint, as the site renders it. Every page reads from here.
+/** What ORIONS says about itself, as the site renders it. Every page reads
+ *  from here.
  *
- *  Three layers and no more: the master idea (Stories, Refined.), three
- *  services, and two signature approaches that combine those services for a
- *  bigger problem. The method sits under them as how the work is done. The
- *  founder's words are used as written; nothing here is paraphrased. */
+ *  A production studio: documentary and brand film, plus production for teams
+ *  that already have a script. No campaigns, no brand strategy, no named
+ *  method — the creative work (finding the story, the script, the direction)
+ *  is part of every film, never sold on its own. */
 
 export const brand = {
-  descriptor: "Boutique Creative Studio",
+  descriptor: "Documentary & Film Production Studio",
   master: "Stories, Refined.",
   belief: {
-    th: "ทุกแบรนด์มีเรื่องราวของตัวเองอยู่แล้ว ORIONS ไม่ได้เข้ามาเพื่อสร้างเรื่องใหม่ทุกครั้ง แต่เพื่อค้นหาว่าอะไรคือสิ่งที่สำคัญจริง ทำให้มันคมขึ้น และทำให้เรื่องนั้นมีชีวิตอยู่ในทุกสิ่งที่แบรนด์ทำ",
-    en: "We don't reinvent brands. We refine what makes them worth caring about.",
+    th: "โปรดักชันสตูดิโอที่ทำสารคดีและภาพยนตร์แบรนด์ ดูแลตั้งแต่บทจนถึงไฟนอลคัต",
+    en: "We make documentaries and brand films, from script to final cut.",
   },
-  promise: { first: "First, we find what matters.", then: "Then, we make it matter everywhere." },
+  promise: { first: "First, we find the story.", then: "Then, we film it." },
+  /** Range, said once and calmly. Never sold as hardship. */
+  range: "ในสตูดิโอหรือนอกสถานที่ เราไปได้หมด",
 };
 
-/** Brand Idea — where a story actually lives. */
-export const brandIdea = {
-  line: "A story is not what a brand says. It is what people come to understand.",
-  th: "เรื่องราวของแบรนด์ไม่ได้อยู่แค่ใน tagline หรือ campaign",
-  parts: [
-    { name: "Story", line: "what it means" },
-    { name: "Behavior", line: "how it acts" },
-    { name: "Aesthetic", line: "what form it takes" },
-    { name: "Experience", line: "how it is remembered" },
-  ],
-  close: "It should be experienced.",
-};
-
-export const pointOfView = "Better = More Intentional.";
-
-export const principles = [
-  "More isn't the answer. Better is.",
-  "Nothing exists without intention.",
-  "Identity should be embedded, not applied.",
-  "One story. Many expressions.",
-];
-
-type ServiceSlug = "brand-strategy" | "creative-communication" | "brand-experience";
-
-type Service = { slug: ServiceSlug; n: string; name: string; line: string; items: string[] };
+type Service = { slug: string; n: string; name: string; line: string; th: string; items: string[] };
 
 export const services: Service[] = [
   {
-    slug: "brand-strategy",
+    slug: "documentary",
     n: "01",
-    name: "Brand & Strategy",
-    line: "Find what matters.",
-    items: ["Brand Strategy", "Positioning", "Brand Narrative", "Audience & Demand", "Messaging", "Opportunity Mapping"],
+    name: "Documentary",
+    line: "Real people, real places.",
+    th: "สารคดีเรื่องคน แบรนด์ องค์กร และสถานที่",
+    items: ["Research & Interviews", "Story & Script", "Directing", "Filming", "Edit & Final Cut"],
   },
   {
-    slug: "creative-communication",
+    slug: "brand-film",
     n: "02",
-    name: "Creative & Communication",
-    line: "Give it a point of view.",
-    items: ["Creative Direction", "Campaign Concept", "Art Direction", "Content System", "Copywriting", "Film & Production"],
+    name: "Brand Film",
+    line: "One film, one story.",
+    th: "ภาพยนตร์แบรนด์และหนังสั้น จบเป็นเรื่องๆ",
+    items: ["Concept & Script", "Art Direction", "Directing", "Cinematography", "Edit & Final Cut"],
   },
   {
-    slug: "brand-experience",
+    slug: "production",
     n: "03",
-    name: "Brand Experience",
-    line: "Make it live in the real world.",
-    items: ["Brand Identity", "Digital Experience", "UX/UI", "Customer Journey", "Service Experience", "Spatial & Physical Experience"],
+    name: "Production",
+    line: "You have the script. We shoot it.",
+    th: "รับถ่ายให้เอเจนซี่และทีมที่มีบทอยู่แล้ว",
+    items: ["Crew & Equipment", "Locations", "Music Video", "Live Events", "Post-production"],
   },
 ];
 
-export type ApproachSlug = "creative-unlock" | "stories-embed";
-
-type Approach = {
-  slug: ApproachSlug;
-  name: string;
-  line: string;
-  /** Who it is for, in the founder's words */
-  for: string;
-  /** The line the approach turns on */
-  pivot: string;
-  /** Creative Unlock = Possibility · Stories Embed = Coherence */
-  equals: string;
-};
-
-/** Not two more services — the way ORIONS combines the three for a bigger
- *  problem. The site must never list them alongside the services as peers. */
-export const approaches: Approach[] = [
-  {
-    slug: "creative-unlock",
-    name: "Creative Unlock",
-    line: "Find another way forward.",
-    for: "สำหรับแบรนด์ที่กำลังหา growth ใหม่ audience ใหม่ demand ใหม่ product ใหม่ activation ใหม่ หรือ new S-curve",
-    pivot: "What haven't we seen yet?",
-    equals: "Possibility",
-  },
-  {
-    slug: "stories-embed",
-    name: "Stories Embed",
-    line: "Make the story live everywhere.",
-    for: "สำหรับแบรนด์ที่มี direction แล้ว แต่ product, channel, communication และ experience ยังไม่รู้สึกเป็นเรื่องเดียวกัน",
-    pivot: "One story. Many expressions.",
-    equals: "Coherence",
-  },
+/** The working order of any film, in plain words. */
+export const stages = [
+  { name: "Script", th: "คุยกับคน หาเรื่อง แล้วเขียนบทให้ชัดก่อนออกกอง" },
+  { name: "Shoot", th: "กำกับและถ่ายทำ โดยมีครีเอทีฟไดเรกเตอร์คนเดิมดูทุกเฟรม" },
+  { name: "Cut", th: "ตัดต่อ ใส่เสียง ปรับสี จนเป็นไฟนอลคัต" },
 ];
-
-export const getApproach = (slug: string) => approaches.find((a) => a.slug === slug);
-
-export const method = {
-  steps: [
-    { name: "Observe", line: "See what others overlook." },
-    { name: "Reframe", line: "Find another way forward." },
-    { name: "Shape", line: "Turn meaning into form." },
-    { name: "Embed", line: "Make it live everywhere." },
-  ],
-  close: { line: "Refinement is not polish.", then: "It is precision." },
-};

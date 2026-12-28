@@ -10,19 +10,12 @@ import { track } from "@/lib/analytics";
 import Picture from "@/components/Picture";
 import founder from "@/assets/team/founder-portrait.jpg?as=picture";
 import { inquirySchema, type Inquiry } from "@/lib/contact";
-import { approaches, services } from "@/data/practice";
+import { services } from "@/data/practice";
 
 type FieldErrors = Partial<Record<keyof Inquiry, string>>;
 type SubmitStatus = { kind: "success" | "error"; message: string } | null;
 
-/** Grouped the way the site is: the three services, then the two signature
- *  approaches for a problem that needs more than one of them. */
-const packageGroups: { label: string; options: string[] }[] = [
-  { label: "Services", options: services.map((item) => item.name) },
-  { label: "Signature approaches", options: approaches.map((item) => item.name) },
-];
-
-const packageOptions = packageGroups.flatMap((group) => group.options);
+const packageOptions = services.map((item) => item.name);
 
 const Contact = () => {
   const { pkg } = useSearch({ from: "/contact" });
@@ -136,7 +129,7 @@ const Contact = () => {
     <div>
       <SEO
         title="Contact — เริ่มต้นบทสนทนา · ORIONS"
-        description="มีเรื่องของแบรนด์ที่อยากทำให้ชัดขึ้น? เล่าโจทย์ให้ ORIONS ฟัง เริ่มต้นบทสนทนาที่ hello@orions.agency"
+        description="มีเรื่องที่อยากถ่ายทอดเป็นสารคดีหรือภาพยนตร์? เล่าให้ ORIONS ฟังได้ที่ hello@orions.agency"
         path="/contact"
       />
 
@@ -146,12 +139,12 @@ const Contact = () => {
           <SectionLabel label="Start a conversation" />
           <Reveal delay={0.05}>
             <h1 lang="th" className="mt-8 h-display-lg max-w-[16ch] thai-wrap">
-              Have a story<br />worth refining?
+              Have a story<br />worth filming?
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p lang="th" className="mt-8 max-w-[640px] font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.8] text-foreground/85">
-              บอกเราว่าแบรนด์กำลังอยู่ตรงไหน และอยากให้ผู้คนเข้าใจหรือจดจำอะไร เราจะช่วยมองว่าควรเริ่มจากเรื่องไหน
+              บอกเราว่าอยากเล่าเรื่องอะไร มีบทแล้วหรือยังไม่มีก็ได้ เราจะช่วยมองว่าควรเริ่มถ่ายจากตรงไหน
             </p>
           </Reveal>
 
@@ -189,7 +182,7 @@ const Contact = () => {
           <SectionHeading
             lang="th"
             eyebrow="02 — Send a brief"
-            title={<>เล่าเรื่อง<em className="text-foreground">แบรนด์</em>ให้เราฟัง.</>}
+            title={<>เล่าเรื่อง<em className="text-foreground">ของคุณ</em>ให้เราฟัง.</>}
           />
 
           <div className="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
@@ -239,12 +232,8 @@ const Contact = () => {
                     className={`${inputCls} appearance-none cursor-pointer`}
                   >
                     <option value="">— ยังไม่แน่ใจ เล่าโจทย์ให้เราฟังได้ —</option>
-                    {packageGroups.map((group) => (
-                      <optgroup key={group.label} label={group.label}>
-                        {group.options.map((o) => (
-                          <option key={o} value={o}>{o}</option>
-                        ))}
-                      </optgroup>
+                    {packageOptions.map((o) => (
+                      <option key={o} value={o}>{o}</option>
                     ))}
                   </select>
                 </div>
@@ -256,7 +245,7 @@ const Contact = () => {
                     maxLength={2000}
                     value={form.brief}
                     onChange={(e) => updateField("brief", e.target.value)}
-                    placeholder="แบรนด์ของคุณกำลังเปลี่ยนอะไร และอยากให้ผู้คนเข้าใจหรือจดจำอะไร"
+                    placeholder="อยากเล่าเรื่องอะไร ให้ใครดู และอยากให้เสร็จช่วงไหน"
                     aria-invalid={!!errors.brief}
                     aria-describedby={errors.brief ? "field-brief-error" : undefined}
                     className={`${inputCls} resize-none`}
@@ -309,7 +298,7 @@ const Contact = () => {
               <div className="card-accent p-7 md:p-8">
                 <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-foreground">— Start a conversation</div>
                 <p lang="th" className="mt-4 font-thai thai-wrap text-[14px] leading-[1.8] text-foreground/80">
-                  ยังไม่แน่ใจว่าต้องเริ่มจากงานแบบไหน? ส่งเรื่องของแบรนด์มาได้ เราจะทำความเข้าใจโจทย์ก่อน แล้วเสนอแนวทางและขอบเขตที่เหมาะสม
+                  ยังไม่แน่ใจว่าต้องเริ่มจากงานแบบไหน? ส่งเรื่องที่สนใจมาได้ เราจะทำความเข้าใจโจทย์ก่อน แล้วเสนอแนวทางและขอบเขตที่เหมาะสม
                 </p>
                 <a href="mailto:hello@orions.agency?subject=Start a conversation — ORIONS"
                   className="cta-link mt-6">

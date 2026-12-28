@@ -27,28 +27,28 @@
 
 @layer base {
   :root {
-    /* ORIONS — Strict Archival Monochrome (Obsidian / Paper / Stone) */
-    --background: 60 4% 4.5%;          /* #0B0B0A Archival Obsidian */
-    --foreground: 48 20% 95%;          /* #F4F3EE Warm Snow */
+    /* ORIONS — monochrome ink / snow */
+    --background: 0 0% 5.5%;            /* #0E0E0E Black Russian */
+    --foreground: 60 33% 98%;          /* #FDFDF9 Snow */
 
-    --surface: 60 4% 7.2%;             /* #121211 Soft Ink */
-    --surface-foreground: 48 20% 95%;
-    --surface-2: 60 4% 9.5%;           /* #181817 Elevated Surface */
+    --surface: 0 0% 7.8%;              /* #141414 soft band */
+    --surface-foreground: 60 33% 98%;
+    --surface-2: 0 0% 9.4%;            /* #181818 card */
 
-    --card: 60 4% 9.5%;
+    --card: 0 0% 9.4%;                 /* #181818 */
 
-    --primary: 48 20% 95%;
-    --primary-foreground: 60 4% 4.5%;
+    --primary: 60 33% 98%;
+    --primary-foreground: 0 0% 5.5%;
 
-    --muted: 60 4% 15%;
-    --muted-foreground: 48 5% 60%;     /* #9C9B94 Neutral Stone */
+    --muted: 0 0% 15.3%;
+    --muted-foreground: 60 5% 65%;     /* brightened for readability on dark */
 
-    --accent: 48 20% 95%;
+    --accent: 60 33% 98%;
 
     --destructive: 0 72% 48%;
-    --destructive-foreground: 48 20% 95%;
+    --destructive-foreground: 60 33% 98%;
 
-    --border: 60 4% 16%;               /* #292927 Hairline */
+    --border: 0 0% 15.3%;              /* #272727 line */
 
   }
 }
@@ -332,17 +332,17 @@
       linear-gradient(180deg, hsl(var(--foreground) / 0.05), hsl(var(--card)) 60%);
   }
 
-  /* === Section surfaces — strict monochrome with one archival paper invert === */
+  /* === Section "ink" mode — now a subtle elevated dark band (base is already dark) === */
   .section-ink {
-    background-color: hsl(var(--background));
-    --surface: 60 4% 7.2%;
-    --card: 60 4% 9.5%;
+    background-color: hsl(var(--surface-2));
+    --surface: 0 0% 11%;
+    --card: 0 0% 12.5%;
   }
   .section-paper {
-    --background: 46 18% 90%;          /* #EAE8E1 Warm Archival Paper */
-    --foreground: 60 5% 6%;            /* #10100F Deep Ink */
-    --muted-foreground: 60 4% 34%;
-    --accent: 60 5% 6%;
+    --background: 60 33% 98%;
+    --foreground: 0 0% 5.5%;
+    --muted-foreground: 0 0% 32%;
+    --accent: 0 0% 5.5%;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
   }
@@ -373,7 +373,6 @@ h1:lang(th) em, h2:lang(th) em, h3:lang(th) em, h4:lang(th) em, h5:lang(th) em, 
 /* A <span> inside a heading (line breaks, emphasis) takes the heading's face.
    Without this, :lang(th) above handed it the Thai body font — which is how the
    hero line ended up in IBM Plex Sans Thai. Spans that ask for a font keep it. */
-:is(h1, h2, h3, h4, h5, h6):lang(th) a:not([class*="font-"]),
 :is(h1, h2, h3, h4, h5, h6):lang(th) span:not([class*="font-"]) {
   font-family: inherit;
 }
@@ -406,13 +405,14 @@ h1.hero-title {
 ::-webkit-scrollbar-thumb { background: hsl(var(--foreground) / 0.18); border-radius: 6px; }
 ::-webkit-scrollbar-thumb:hover { background: hsl(var(--accent)); }
 
-/* Subtle static grain layer — restrained for clean editorial typography. */
+/* Small static grain tile: visible in image shadows, quiet over reading text.
+   A cached raster avoids a viewport-sized SVG turbulence filter on every paint. */
 .grain::before {
   content: '';
   position: fixed; inset: 0;
   pointer-events: none;
   z-index: 70;
-  opacity: 0.12;
+  opacity: 0.24;
   background: url('./assets/film-grain.png') repeat;
   background-size: 256px 256px;
 }

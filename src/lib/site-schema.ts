@@ -1,13 +1,13 @@
-import { brand, capabilities, services } from "@/data/practice";
+import { approaches, brand, services } from "@/data/practice";
 
 /** Site-wide structured data, rendered once in <head> by the root route.
  *
  *  Two kinds of content, kept apart on purpose. The business facts below —
  *  legal name, address, contact points, tax ID — are the studio's and change
  *  rarely. Everything about the offer (slogan, description, what we know, the
- *  services we sell) is computed from src/data/practice.ts, so
+ *  services and approaches we sell) is computed from src/data/practice.ts, so
  *  renaming a service updates the pages and the structured data together. */
-import { contact, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 const [organization, professionalService, website] = [
   {
@@ -32,8 +32,8 @@ const [organization, professionalService, website] = [
     },
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": contact.phone,
-      "email": contact.email,
+      "telephone": "+66-89-354-2628",
+      "email": "hello@orions.agency",
       "contactType": "customer service",
       "availableLanguage": [
         "English",
@@ -42,10 +42,14 @@ const [organization, professionalService, website] = [
     },
     "foundingDate": "2025",
     "taxID": "0105568063442",
-    "areaServed": ["Thailand", "Southeast Asia"],
+    "areaServed": {
+      "@type": "Country",
+      "name": "Thailand"
+    },
     "sameAs": [
       "https://www.instagram.com/orions.agency",
-      "https://www.facebook.com/orions.agency"
+      "https://www.facebook.com/orions.agency",
+      "https://line.me/ti/p/~orions"
     ]
   },
   {
@@ -53,8 +57,8 @@ const [organization, professionalService, website] = [
     "@type": "ProfessionalService",
     "image": `${SITE_URL}/og-brand.jpg`,
     "url": SITE_URL,
-    "telephone": contact.phone,
-    "email": contact.email,
+    "telephone": "+66-89-354-2628",
+    "email": "hello@orions.agency",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "246/8 Soi Yothin Phatthana",
@@ -63,7 +67,7 @@ const [organization, professionalService, website] = [
       "postalCode": "10240",
       "addressCountry": "TH"
     },
-    "areaServed": ["Thailand", "Southeast Asia"],
+    "areaServed": "Thailand",
     "knowsLanguage": [
       "Thai",
       "English"
@@ -90,7 +94,7 @@ export const siteSchema: Record<string, unknown>[] = [
     ...organization,
     slogan: brand.master,
     description,
-    knowsAbout: [...services.map((s) => s.name), ...capabilities.map((c) => c.name)],
+    knowsAbout: [...services.map((s) => s.name), ...services.flatMap((s) => s.items)],
   },
   {
     ...professionalService,
@@ -99,8 +103,8 @@ export const siteSchema: Record<string, unknown>[] = [
     slogan: brand.master,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Core services",
-      itemListElement: services.map((item) => ({
+      name: "Services and signature approaches",
+      itemListElement: [...services, ...approaches].map((item) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: item.name, url: `${SITE_URL}/services#${item.slug}` },
       })),

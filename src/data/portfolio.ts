@@ -1,11 +1,9 @@
-// Work-page portfolio, by format. Each category renders one of: `videos`,
-// `albums`, `events`, `sites` or `gallery` (drop files in
-// src/assets/work/<cat>/). Client cases live in caseStudies.ts.
+// Work-page portfolio. Each category renders one of: `videos`, `albums`,
+// `gallery` (drop files in src/assets/work/<cat>/), or `cases` (brand projects
+// that link to their /work/:slug detail pages).
 
+import { caseStudies, type CaseStudy } from "./caseStudies";
 import type { PictureData } from "@/components/Picture";
-
-/** The company showreel, on the home page and /work. */
-export const SHOWREEL_ID = "308_jYAVkwI";
 
 export type GalleryImage = { src: PictureData; ar: number };
 export type VideoItem = {
@@ -115,6 +113,8 @@ type PortCategory = {
   n: string;
   title: string;
   sub: string;
+  /** Brand-project cards that link to their /work/:slug detail pages. */
+  cases?: CaseStudy[];
   /** Live sites & apps — link out to the shipped product. */
   sites?: SiteItem[];
   /** Events produced — photo cards, opened in the lightbox. */
@@ -160,6 +160,8 @@ const videoFilm: VideoItem[] = [
   { title: "Code Mania", id: "tIphJHcWUNI" },
   { title: "RWS", id: "vjuXICAVBSU", ar: W },
   { title: "International Women's Day", id: "eAmZwUalppo" },
+  { title: "Khao Yai Championship 2024", id: "iG9aR2mycDc" },
+  { title: "Khao Yai Country Club — Friend's Cup", id: "d7U4H-TRaKQ" },
   { title: "Coffee Meets Bagel", id: "bpbwTIewymk", ar: W },
   { title: "QA Meetup", id: "2wbXppemA1A", ar: W },
   { title: "Thai Milk Crisis", id: "4cpR13MpFKQ" },
@@ -215,6 +217,15 @@ const digitalSites: SiteItem[] = [
     note: "AI trip planner — เปลี่ยนอารมณ์และเวลาที่มี ให้เป็นวันหนึ่งที่เล่าเป็นเรื่อง.",
   },
   {
+    name: "HONG MOVE",
+    domain: "hongmove.com",
+    shot: siteShot("hongmove"),
+    url: "https://hongmove.com",
+    kind: "Website · App",
+    niche: "Airport Mobility",
+    note: "แท็กซี่ VIP EV จากสนามบินสู่ปลายทาง — จาก mobility สู่ mixed-use.",
+  },
+  {
     name: "SETA Asia",
     domain: "setaasia.com",
     shot: siteShot("seta-asia"),
@@ -251,6 +262,15 @@ const digitalSites: SiteItem[] = [
     note: "โปรแกรมสุขภาพองค์กร — ดูแลพนักงานอย่างเป็นการลงทุนระยะยาว.",
   },
   {
+    name: "Khao Yai Country Club",
+    domain: "brc-kycgolf.com",
+    shot: siteShot("khaoyai-country-club"),
+    url: "https://brc-kycgolf.com",
+    kind: "Website",
+    niche: "Leisure Golf",
+    note: "สนามกอล์ฟไลฟ์สไตล์ — ปรับภาพจำสู่ leisure golf โดยไม่ทิ้งของเดิม.",
+  },
+  {
     name: "EFFICIENCY",
     domain: "efficiency.co.th",
     shot: siteShot("efficiency"),
@@ -261,9 +281,9 @@ const digitalSites: SiteItem[] = [
   },
 ];
 
-// Seven boards. A long craft taxonomy reads like a production house menu, so
+// Eight boards. A long craft taxonomy reads like a production house menu, so
 // formats stay merged unless a client would look for them on their own:
-// film leads, because that is what most clients come to see.
+// outcomes lead (cases, live products), then the craft that produced them.
 //
 // Film & Motion is brand film and long-form in one justified wall, with the
 // ZOLZA films spread through the brand films rather than stacked together; a
@@ -280,11 +300,12 @@ const spread = (base: VideoItem[], extra: VideoItem[], every: number) =>
 const filmAndMotion: VideoItem[] = [...spread(videoFilm, zolzaFilms, 3), ...longformVids];
 
 export const portfolio: PortCategory[] = [
-  { key: "film", chip: "Film & motion", n: "01", title: "Film & Motion", sub: "Brand film · long-form", videos: filmAndMotion, base: 240 },
-  { key: "event", chip: "Event", n: "02", title: "Event", sub: "Summits · launches · concerts · galas", events },
-  { key: "digital", chip: "Digital experience", n: "03", title: "Digital experience", sub: "Live sites & applications", sites: digitalSites },
-  { key: "music", chip: "Music video", n: "04", title: "Music video", sub: "Artists · covers · live", videos: musicVids, base: 240 },
-  { key: "reels", chip: "Reels", n: "05", title: "Reels", sub: "Short-form · vertical", videos: reels, cols: 6 },
-  { key: "social", chip: "Social", n: "06", title: "Social posts & creative ads", sub: "Album posts & creative ads", albums: socialAlbums, gallery: socialAds },
-  { key: "stills", chip: "Art direction & photography", n: "07", title: "Art direction & Photography", sub: "Key visuals · brand identity · shoots", gallery: [...artDirection, ...photography] },
+  { key: "cases", chip: "Selected work", n: "01", title: "Selected work", sub: "Client brand cases", cases: caseStudies },
+  { key: "digital", chip: "Digital experience", n: "02", title: "Digital experience", sub: "Live sites & applications", sites: digitalSites },
+  { key: "event", chip: "Event", n: "03", title: "Event", sub: "Summits · launches · concerts · galas", events },
+  { key: "film", chip: "Film & motion", n: "04", title: "Film & Motion", sub: "Brand film · long-form", videos: filmAndMotion, base: 240 },
+  { key: "music", chip: "Music video", n: "05", title: "Music video", sub: "Artists · covers · live", videos: musicVids, base: 240 },
+  { key: "reels", chip: "Reels", n: "06", title: "Reels", sub: "Short-form · vertical", videos: reels, cols: 6 },
+  { key: "social", chip: "Social", n: "07", title: "Social posts & creative ads", sub: "Album posts & creative ads", albums: socialAlbums, gallery: socialAds },
+  { key: "stills", chip: "Art direction & photography", n: "08", title: "Art direction & Photography", sub: "Key visuals · brand identity · shoots", gallery: [...artDirection, ...photography] },
 ];

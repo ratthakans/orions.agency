@@ -1,114 +1,113 @@
-/** What ORIONS says about itself. Every page reads from here.
+/** The ORIONS blueprint, as the site renders it. Every page reads from here.
  *
- *  The position: a creative agency, strongest in documentary, happy to go
- *  wherever the story is. Say that once and calmly — no hardship, no danger,
- *  no comparison with other crews. */
+ *  Three layers and no more: the master idea (Stories, Refined.), three
+ *  services, and two signature approaches that combine those services for a
+ *  bigger problem. The method sits under them as how the work is done. The
+ *  founder's words are used as written; nothing here is paraphrased. */
 
 export const brand = {
-  descriptor: "Creative Agency & Documentary Studio",
+  descriptor: "Boutique Creative Studio",
   master: "Stories, Refined.",
-  place: "Thailand & Southeast Asia",
   belief: {
-    en: "We find the story that is already there, and film it where it lives.",
-    th: "เราถนัดงานสารคดี หาเรื่องที่มีอยู่จริง แล้วตามไปเล่าถึงที่",
+    th: "ทุกแบรนด์มีเรื่องราวของตัวเองอยู่แล้ว ORIONS ไม่ได้เข้ามาเพื่อสร้างเรื่องใหม่ทุกครั้ง แต่เพื่อค้นหาว่าอะไรคือสิ่งที่สำคัญจริง ทำให้มันคมขึ้น และทำให้เรื่องนั้นมีชีวิตอยู่ในทุกสิ่งที่แบรนด์ทำ",
+    en: "We don't reinvent brands. We refine what makes them worth caring about.",
   },
-  workLine: "Stories made visible.",
-  capabilityLine: "Documentary at heart.",
-  promise: "True stories, told well.",
-  invitation: "เล่าให้เราฟังว่ากำลังคิดเรื่องอะไรอยู่ ยังไม่ต้องมีบรีฟก็ได้ เราจะช่วยหามุมที่น่าเล่า แล้วคิดต่อไปด้วยกัน",
-  inquiries: "New projects",
+  promise: { first: "First, we find what matters.", then: "Then, we make it matter everywhere." },
 };
 
-export const about = {
-  headline: "Agency mind. Documentary eye.",
-  bridge: "An agency decides what to say. A documentary listens first. We do both.",
-  bridgeTh: "เอเจนซี่เริ่มจากคิดว่าจะพูดอะไร คนทำสารคดีเริ่มจากการฟัง เราทำทั้งสองอย่าง",
-  en: [
-    "ORIONS is a creative agency in Bangkok. We make concepts, films and campaigns, and documentary is what we do best: time with real people, the detail that matters, and an honest picture at the end of it.",
-    "Some stories happen in a studio. Others are up a hill or out at sea. We are comfortable in both.",
-    "Ratthakans, Founder & Creative Director, stays with every project from the first idea to the last day of the shoot.",
+/** Brand Idea — where a story actually lives. */
+export const brandIdea = {
+  line: "A story is not what a brand says. It is what people come to understand.",
+  th: "เรื่องราวของแบรนด์ไม่ได้อยู่แค่ใน tagline หรือ campaign",
+  parts: [
+    { name: "Story", line: "what it means" },
+    { name: "Behavior", line: "how it acts" },
+    { name: "Aesthetic", line: "what form it takes" },
+    { name: "Experience", line: "how it is remembered" },
   ],
-  th: [
-    "ORIONS เป็นครีเอทีฟเอเจนซี่ในกรุงเทพฯ เราทำคอนเซปต์ ภาพยนตร์ และแคมเปญ โดยถนัดงานสารคดีที่สุด ใช้เวลากับคนจริง มองหารายละเอียดที่สำคัญ และเล่าออกมาอย่างซื่อตรง",
-    "บางเรื่องเกิดในสตูดิโอ บางเรื่องอยู่บนเขาหรือกลางทะเล เราไปได้ทั้งนั้น",
-    "Ratthakans (รัฐกันต์ สุวรรณภักดี) ดูแลทุกโปรเจกต์ด้วยตัวเอง ตั้งแต่ไอเดียแรกจนถึงวันถ่ายวันสุดท้าย",
-  ],
-  byline: "Bangkok · Thailand & Southeast Asia",
+  close: "It should be experienced.",
 };
 
-/** STAGING — the blueprint also asks for "CAAT-Licensed" operators, "Safety
- *  Divers" and "Remote Medics". Those are licence and safety claims: restore
- *  the words once there is a named person or a document behind each one. */
-export const specialists = [
-  "Line Producers",
-  "Local Coordinators",
-  "Aerial & Drone Operators",
-  "Marine & Underwater Crew",
+export const pointOfView = "Better = More Intentional.";
+
+export const principles = [
+  "More isn't the answer. Better is.",
+  "Nothing exists without intention.",
+  "Identity should be embedded, not applied.",
+  "One story. Many expressions.",
 ];
 
-type ServiceSlug = "creative-direction" | "documentary-film" | "production";
+type ServiceSlug = "brand-strategy" | "creative-communication" | "brand-experience";
 
-type Service = { slug: ServiceSlug; n: string; stage: string; name: string; line: string; items: { name: string; th: string }[] };
+type Service = { slug: ServiceSlug; n: string; name: string; line: string; items: string[] };
 
 export const services: Service[] = [
   {
-    slug: "creative-direction",
+    slug: "brand-strategy",
     n: "01",
-    stage: "The idea",
-    name: "Creative Direction",
-    line: "Find the angle.",
-    items: [
-      { name: "Concept & Story", th: "หามุมที่น่าเล่าของแบรนด์ แล้ววางโครงเรื่องให้ชัดก่อนลงมือทำ" },
-      { name: "Script & Treatment", th: "เขียนบทและออกแบบจังหวะการเล่า จากข้อมูลและคนจริง" },
-      { name: "Art Direction", th: "กำหนดภาพ โทน และอารมณ์ ให้ทุกชิ้นเป็นเรื่องเดียวกัน" },
-    ],
+    name: "Brand & Strategy",
+    line: "Find what matters.",
+    items: ["Brand Strategy", "Positioning", "Brand Narrative", "Audience & Demand", "Messaging", "Opportunity Mapping"],
   },
   {
-    slug: "documentary-film",
+    slug: "creative-communication",
     n: "02",
-    stage: "The film",
-    name: "Documentary & Film",
-    line: "Listen first, then film.",
-    items: [
-      { name: "Research & Interviews", th: "คุยกับคน ทำความเข้าใจเรื่อง ก่อนตัดสินใจว่าจะถ่ายอะไร" },
-      { name: "Directing & Filming", th: "ถ่ายให้เห็นชีวิตจริง โดยไม่ต้องจัดฉากมากเกินไป" },
-      { name: "Edit & Finish", th: "ตัดต่อให้เรื่องเดินด้วยตัวเอง และดูจบแล้วยังจำได้" },
-    ],
+    name: "Creative & Communication",
+    line: "Give it a point of view.",
+    items: ["Creative Direction", "Campaign Concept", "Art Direction", "Content System", "Copywriting", "Film & Production"],
   },
   {
-    slug: "production",
+    slug: "brand-experience",
     n: "03",
-    stage: "The way there",
-    name: "Production & Locations",
-    line: "If the story is there, so are we.",
-    items: [
-      { name: "Locations & Permits", th: "หาโลเคชัน ประสานงาน และขออนุญาตให้เรียบร้อยก่อนวันถ่าย" },
-      { name: "Crew & Logistics", th: "จัดทีม อุปกรณ์ และการเดินทางให้พอดีกับงาน" },
-      { name: "Outdoor, Sea & Aerial", th: "ออกนอกสตูดิโอได้สบาย ทั้งภูเขา ทะเล และภาพจากโดรน" },
-    ],
+    name: "Brand Experience",
+    line: "Make it live in the real world.",
+    items: ["Brand Identity", "Digital Experience", "UX/UI", "Customer Journey", "Service Experience", "Spatial & Physical Experience"],
   },
 ];
 
-/** What a client can ask for by name. Kept to one line each: the services
- *  above already explain how the work is done. */
-export const capabilities: { name: string; th: string }[] = [
-  { name: "Documentary", th: "สารคดีเกี่ยวกับคน แบรนด์ และสถานที่" },
-  { name: "Brand & Campaign Film", th: "ภาพยนตร์แบรนด์และแคมเปญที่มีเรื่องให้เล่า" },
-  { name: "Creative & Art Direction", th: "คอนเซปต์ คีย์วิชวล และทิศทางภาพ" },
-  { name: "Photography", th: "ภาพนิ่งสำหรับแคมเปญ พอร์ตเทรต และงานสารคดี" },
-  { name: "Live Events", th: "บันทึกคอนเสิร์ตและงานสด" },
-  { name: "Aerial & Outdoor", th: "ภาพจากโดรนและงานถ่ายนอกสถานที่" },
+export type ApproachSlug = "creative-unlock" | "stories-embed";
+
+type Approach = {
+  slug: ApproachSlug;
+  name: string;
+  line: string;
+  /** Who it is for, in the founder's words */
+  for: string;
+  /** The line the approach turns on */
+  pivot: string;
+  /** Creative Unlock = Possibility · Stories Embed = Coherence */
+  equals: string;
+};
+
+/** Not two more services — the way ORIONS combines the three for a bigger
+ *  problem. The site must never list them alongside the services as peers. */
+export const approaches: Approach[] = [
+  {
+    slug: "creative-unlock",
+    name: "Creative Unlock",
+    line: "Find another way forward.",
+    for: "สำหรับแบรนด์ที่กำลังหา growth ใหม่ audience ใหม่ demand ใหม่ product ใหม่ activation ใหม่ หรือ new S-curve",
+    pivot: "What haven't we seen yet?",
+    equals: "Possibility",
+  },
+  {
+    slug: "stories-embed",
+    name: "Stories Embed",
+    line: "Make the story live everywhere.",
+    for: "สำหรับแบรนด์ที่มี direction แล้ว แต่ product, channel, communication และ experience ยังไม่รู้สึกเป็นเรื่องเดียวกัน",
+    pivot: "One story. Many expressions.",
+    equals: "Coherence",
+  },
 ];
 
-/** STAGING — held back from the blueprint until each is confirmed: evacuation
- *  plans and backup comms, production insurance, and the "CAAT Drone
- *  Compliance", "Remote Comms" and "Marine & Underwater Safety" micro-specs. */
-export const standards = {
-  headline: "Prepared, so the day feels easy.",
-  en: "Permits, schedule and a plan B are settled before the camera comes out.",
-  items: [
-    { name: "Locations & Permits", meta: "Allow 2–4 weeks", th: "ติดต่อเจ้าของพื้นที่และหน่วยงานที่เกี่ยวข้อง รวมถึงขออนุญาตบินโดรน" },
-    { name: "Planning", meta: "Schedule, weather, plan B", th: "วางตารางตามฤดูกาลและสภาพอากาศ พร้อมแผนสำรองเสมอ" },
-    { name: "Confidentiality", meta: "NDA & closed set", th: "รองรับ NDA และกองถ่ายแบบปิด ทำสัญญาในนาม ORIONS Creative Co., Ltd." },
+export const getApproach = (slug: string) => approaches.find((a) => a.slug === slug);
+
+export const method = {
+  steps: [
+    { name: "Observe", line: "See what others overlook." },
+    { name: "Reframe", line: "Find another way forward." },
+    { name: "Shape", line: "Turn meaning into form." },
+    { name: "Embed", line: "Make it live everywhere." },
   ],
+  close: { line: "Refinement is not polish.", then: "It is precision." },
 };

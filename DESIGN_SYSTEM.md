@@ -1,10 +1,10 @@
 # ORIONS — Visual System
 
-The site expresses **Stories, Refined.** through typography, sequence and precise spacing. This document describes the live implementation in `src/index.css`, `tailwind.config.ts` and `src/fonts.ts`.
+The site expresses **Stories, refined.** through typography, sequence and precise spacing. This document describes the live implementation in `src/index.css`, `tailwind.config.ts` and `src/fonts.ts`.
 
 ## Palette
 
-The interface is a warm monochrome: obsidian `#0B0B0A` for the canvas, warm snow `#F4F3EE` for type, lines and focus, `#121211` and `#181817` for quiet surfaces. One archival paper invert, `#EAE8E1` (`.section-paper`), appears once per page: core capabilities on home, how we prepare on `/services`. Photographic work retains its own colors; UI chrome has no chromatic accent.
+The interface is monochrome. The primary canvas is ink `#0E0E0E`, with snow `#FDFDF9` for type, lines, and focus. Subtle surfaces `#141414` and `#181818` separate dense sections. The home brand-idea section reverses ink and snow for a single editorial interruption. Photographic work retains its own colors; UI chrome has no chromatic accent.
 
 Use CSS variables for every surface and line. `--accent`, `--ring`, and the Tailwind `signal` utility now all refer to a monochrome value. Red is reserved for error feedback. Avoid colored punctuation, gradients, accent pills and decorative glows.
 
@@ -21,10 +21,10 @@ Unbounded is intentionally wider than the previous serif display. Headlines must
 
 ## Composition
 
-- The home masthead is the 2026 showreel loop over its own first frame, set under a scrim so the headline reads. The still ships in the HTML; the clip mounts only after hydration, on a wide screen with motion allowed and data saver off, so phones get the still.
-- Selected work runs one frame across, two side by side, one across. The home page shows pictures and one line; `/work` tells each case in three lines.
-- Selected frames share one row height per row, like a contact sheet. Captions name the project and what is in the picture. Never stock, never generated.
-- A case line the team has not supplied is left out, never filled with a guess.
+- The home masthead opens on the studio showreel, an oversized two-line statement and a ruled lower row for explanation and actions. An exposure scrim keeps the copy legible. The still is the prerendered LCP element and the loop mounts over it only after hydration, on a wide screen with motion allowed and data saver off — phones and reduced-motion visitors never request the file. Once footage moves it carries its own texture, so the frame's own grain layer steps back.
+- On `/services` the three services sit side by side as equals; the two approaches follow on their own surface, so they never read as a fourth and fifth service.
+- The next section inverts to a snow canvas. Most other pages remain on ink with thin rules instead of boxes or shadows.
+- Selected work follows an 8/4 image rhythm followed by one panoramic frame. Use asymmetrical editorial grids, visible indexes and generous margins. Work imagery carries color, while surrounding interface remains restrained.
 - Shared `SectionLabel`, `.cta-link`, `.h-display-*`, `.section-ink` and `.section-paper` keep routes consistent. Preserve content hierarchy and route ownership.
 
 ## Cinematic surface
@@ -39,9 +39,9 @@ Interactions use underlines, opacity and small movements, with reduced-motion al
 
 ## Structure
 
-The site presents a creative agency that is strongest in documentary: six capabilities, three services (the idea, the film, the way there), one promise. The tone is calm and sure — capable outdoors, never selling hardship or danger. Pages are work, services and about, plus the Archive, contact and privacy; nav is Work · Services · About · Archive.
+The site follows the ORIONS blueprint: **Stories, Refined.** · three services · two signature approaches. Pages are concept, work, services and about, plus the Archive, contact and privacy; nav is Work · Services · About · Archive.
 
-Home: hero, names, selected work, selected frames, capabilities, services, people beside how we prepare, and the promise with the contact line. `/services`: capabilities, the three services, how we prepare. `/about`: the position, founder, director, specialist network.
+Each blueprint layer appears on exactly one page. Home: the master idea and belief (hero), the brand idea (Story · Behavior · Aesthetic · Experience), selected work, one line per service (approaches are not shown here), the founder, and the promise as its closing band. `/services`: the three services with their six items each, the two signature approaches set apart from them (they combine services — they are never listed as services), and the method Observe → Reframe → Shape → Embed. `/about`: the founder, the point of view as one line (Better = More Intentional.) over the four principles, the record. Brand voice and the architecture diagram stay internal and never ship.
 
 The Archive is a grid of twelve numbered pieces, each with a 4:3 thumbnail; an article opens on the same image at 3:2 with a credit beneath. Archive images are Pexels photographs chosen for what each piece says — the one place on the site that uses stock, by the founder's decision. They are saved in `src/assets/archive/` rather than hotlinked, and every one is credited "Photo by … on Pexels" with a link to its Pexels page (a test enforces both). Everywhere else, imagery is the studio's own work. No dates, no categories; each piece keeps its blueprint layer in data for structured data only.
 

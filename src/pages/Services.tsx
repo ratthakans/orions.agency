@@ -5,16 +5,15 @@ import SEO from "@/components/SEO";
 import SectionLabel from "@/components/SectionLabel";
 import Sentences from "@/components/Sentences";
 import CTABand from "@/components/CTABand";
-import FieldPlate from "@/components/FieldPlate";
-import { brand, capabilities, services, standards, terrains } from "@/data/practice";
+import { brand, capabilities, services, standards } from "@/data/practice";
 
-/** Services, 6 / 3 / 1: what a client can ask for, how the work is done, where
- *  it happens, the standards under it, then the one promise. */
+/** Services: what a client can ask for, how the work is done, how it is
+ *  prepared, then one question. */
 const Services = () => (
   <div>
     <SEO
-      title="Services — Field Production, Aerial, Permits & Fixer Ops in Thailand · ORIONS"
-      description="ORIONS ดูแลตั้งแต่โครงเรื่อง สำรวจโลเคชัน ขออนุญาตพื้นที่ จนถึงถ่ายทำภาคสนาม ทั้งทางอากาศ ทะเล ป่า ภูเขา และแนวชายแดน"
+      title="Services — Documentary, Film & Creative Direction · ORIONS"
+      description="บริการของ ORIONS ตั้งแต่คอนเซปต์ บท และทิศทางภาพ งานสารคดีและภาพยนตร์แบรนด์ ไปจนถึงโลเคชัน ใบอนุญาต และการถ่ายทำนอกสถานที่"
       path="/services"
     />
 
@@ -22,7 +21,7 @@ const Services = () => (
       <div className="max-w-[1280px] mx-auto pt-28 md:pt-36 pb-14 md:pb-20">
         <SectionLabel label="Services" />
         <Reveal emphasis="lead">
-          <h1 className="mt-9 h-display-lg max-w-[18ch]">Develop the story. Secure the access. Film.</h1>
+          <h1 className="mt-9 h-display-lg max-w-[18ch]"><Sentences text="The idea. The film. The way there." /></h1>
         </Reveal>
       </div>
     </section>
@@ -68,31 +67,9 @@ const Services = () => (
       </section>
     ))}
 
-    <section id="terrains" className="bg-surface px-6 md:px-10 border-t border-foreground/15 scroll-mt-20">
-      <div className="max-w-[1280px] mx-auto py-14 md:py-20">
-        <SectionLabel label="Terrains & operational footprint" />
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {terrains.map((t) => (
-            <article key={t.name} className="border border-foreground/15">
-              <div className="relative aspect-[16/9] lg:aspect-[4/5] overflow-hidden border-b border-foreground/15">
-                <FieldPlate terrain={t.terrain} className="absolute inset-0 w-full h-full" />
-              </div>
-              <div className="p-6">
-                <h2 className="font-display text-[18px] md:text-[20px] leading-[1.2] lg:min-h-[2.4em]">{t.name}</h2>
-                <p lang="th" className="mt-3 font-thai thai-wrap text-[14px] leading-[1.75] text-foreground/80">{t.th}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="mt-8 font-body text-[15px] text-muted-foreground">
-          Private Location Deck available <Link to="/contact" className="underline underline-offset-4 hover:text-foreground transition-colors">upon request</Link>.
-        </p>
-      </div>
-    </section>
-
     <section id="standards" className="section-paper px-6 md:px-10 scroll-mt-20">
       <div className="max-w-[1280px] mx-auto py-14 md:py-20">
-        <SectionLabel label="Operational standards" />
+        <SectionLabel label="How we prepare" />
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 md:items-end">
           <h2 className="h-display-md "><Sentences text={standards.headline} /></h2>
           <p className="max-w-[520px] font-body text-[16px] md:text-[18px] leading-[1.6] text-foreground/80">{standards.en}</p>
@@ -107,14 +84,13 @@ const Services = () => (
             </li>
           ))}
         </ol>
-        <p className="mt-4 pt-6 border-t border-foreground/25 font-mono text-[11px] leading-[2] tracking-[0.1em] uppercase text-foreground/70">{standards.specs.join(" · ")}</p>
       </div>
     </section>
 
     <CTABand
       eyebrow={brand.inquiries}
-      title={<>Tell us where it happens.</>}
-      subtitle="บอกพื้นที่ ช่วงเวลา และสิ่งที่อยากได้กลับมา เราจะช่วยดูว่าต้องเตรียมอะไรบ้าง"
+      title={<>What is the story?</>}
+      subtitle="บอกสิ่งที่อยากเล่า และคนที่อยากให้ดู เราจะช่วยดูว่าควรเริ่มตรงไหน"
       primary={{ label: "Talk to ORIONS", to: "/contact" }}
       secondary={{ label: "See the work", to: "/work" }}
       tone="ink"

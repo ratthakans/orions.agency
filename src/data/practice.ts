@@ -1,49 +1,52 @@
-/** The ORIONS 2027 blueprint, as the site renders it. Every page reads from here.
+/** What ORIONS says about itself. Every page reads from here.
  *
- *  Three core services in the order the work happens, six capabilities, four
- *  terrains, one promise — and the operational standards under all of it. */
+ *  The position: a creative agency, strongest in documentary, happy to go
+ *  wherever the story is. Say that once and calmly — no hardship, no danger,
+ *  no comparison with other crews. */
 
 export const brand = {
-  descriptor: "Creative Agency & Field Production",
+  descriptor: "Creative Agency & Documentary Studio",
   master: "Stories, Refined.",
-  telemetry: "13.7563° N, 100.5018° E · Thailand & SEA (GMT+7)",
+  place: "Thailand & Southeast Asia",
   belief: {
-    en: "We develop the story, secure the access, and film where standard crews stop.",
-    th: "เราคิดเรื่องจากโลกความจริง เปิดทางเข้าพื้นที่ยาก และลงมือถ่ายทำในที่ที่กองถ่ายทั่วไปหยุดทำงาน",
+    en: "We find the story that is already there, and film it where it lives.",
+    th: "เราถนัดงานสารคดี หาเรื่องที่มีอยู่จริง แล้วตามไปเล่าถึงที่",
   },
   workLine: "Stories made visible.",
-  fieldLine: "Built for the field.",
-  promise: "Real places. Deeper stories.",
-  invitation: "เล่าโจทย์ พื้นที่ หรือภารกิจของคุณให้เราฟัง เราจะช่วยวางโครงเรื่อง เปิดทาง และพามันลงสู่ภาคสนามจริง",
-  inquiries: "Creative, Field Production, Aerial & Fixer Inquiries",
+  capabilityLine: "Documentary at heart.",
+  promise: "True stories, told well.",
+  invitation: "เล่าให้เราฟังว่ากำลังคิดเรื่องอะไรอยู่ ยังไม่ต้องมีบรีฟก็ได้ เราจะช่วยหามุมที่น่าเล่า แล้วคิดต่อไปด้วยกัน",
+  inquiries: "New projects",
 };
 
 export const about = {
-  headline: "Agency mind. Field backbone.",
-  bridge: "Most creative agencies stop at the deck. Most field fixers stop at the permit. ORIONS bridges both.",
-  bridgeTh: "เอเจนซี่ส่วนใหญ่จบงานที่สไลด์นำเสนอ ส่วน Fixer ส่วนใหญ่จบงานที่ใบอนุญาต ORIONS เชื่อมทั้งสองโลกเข้าด้วยกัน",
+  headline: "Agency mind. Documentary eye.",
+  bridge: "An agency decides what to say. A documentary listens first. We do both.",
+  bridgeTh: "เอเจนซี่เริ่มจากคิดว่าจะพูดอะไร คนทำสารคดีเริ่มจากการฟัง เราทำทั้งสองอย่าง",
   en: [
-    "We operate as a creative agency with the operational muscle to deploy where standard crews stop — from early story architecture and visual direction to restricted-area clearance, aerial units, and remote field capture across Thailand and Southeast Asia.",
-    "Led directly by Ratthakans (Founder & Creative Director), every project stays close to the eye that conceived it — from the first script page to the final day on location.",
+    "ORIONS is a creative agency in Bangkok. We make concepts, films and campaigns, and documentary is what we do best: time with real people, the detail that matters, and an honest picture at the end of it.",
+    "Some stories happen in a studio. Others are up a hill or out at sea. We are comfortable in both.",
+    "Ratthakans, Founder & Creative Director, stays with every project from the first idea to the last day of the shoot.",
   ],
   th: [
-    "เราทำงานในฐานะ Creative Agency ที่มีกำลังรบภาคสนามจริง ตั้งแต่การวางโครงเรื่องและกำกับภาษาภาพ ไปจนถึงการขออนุญาตพื้นที่จำกัด กองถ่ายทางอากาศ และการลงพื้นที่ห่างไกลทั่วไทยและเอเชียตะวันออกเฉียงใต้",
-    "นำทีมโดย Ratthakans (รัฐกันต์ สุวรรณภักดี) เพื่อให้ทุกโปรเจกต์ถูกดูแลโดยคนชุดเดียวกับที่คิดมันขึ้นมา ตั้งแต่วันแรกจนถึงวันสุดท้ายหน้างาน",
+    "ORIONS เป็นครีเอทีฟเอเจนซี่ในกรุงเทพฯ เราทำคอนเซปต์ ภาพยนตร์ และแคมเปญ โดยถนัดงานสารคดีที่สุด ใช้เวลากับคนจริง มองหารายละเอียดที่สำคัญ และเล่าออกมาอย่างซื่อตรง",
+    "บางเรื่องเกิดในสตูดิโอ บางเรื่องอยู่บนเขาหรือกลางทะเล เราไปได้ทั้งนั้น",
+    "Ratthakans (รัฐกันต์ สุวรรณภักดี) ดูแลทุกโปรเจกต์ด้วยตัวเอง ตั้งแต่ไอเดียแรกจนถึงวันถ่ายวันสุดท้าย",
   ],
-  byline: "Bangkok-based · Thailand & Southeast Asia (GMT+7) · Specialist Network on Demand",
+  byline: "Bangkok · Thailand & Southeast Asia",
 };
 
 /** STAGING — the blueprint also asks for "CAAT-Licensed" operators, "Safety
  *  Divers" and "Remote Medics". Those are licence and safety claims: restore
  *  the words once there is a named person or a document behind each one. */
 export const specialists = [
-  "Line Producers & Local Fixers",
+  "Line Producers",
+  "Local Coordinators",
   "Aerial & Drone Operators",
   "Marine & Underwater Crew",
-  "Wilderness Guides",
 ];
 
-type ServiceSlug = "creative-direction" | "access-operations" | "field-production";
+type ServiceSlug = "creative-direction" | "documentary-film" | "production";
 
 type Service = { slug: ServiceSlug; n: string; stage: string; name: string; line: string; items: { name: string; th: string }[] };
 
@@ -51,37 +54,37 @@ export const services: Service[] = [
   {
     slug: "creative-direction",
     n: "01",
-    stage: "Concept",
-    name: "Creative & Narrative Direction",
-    line: "Find the deeper angle.",
+    stage: "The idea",
+    name: "Creative Direction",
+    line: "Find the angle.",
     items: [
-      { name: "Concept & Story Architecture", th: "คิดคอนเซปต์และโครงเรื่องสำหรับแบรนด์และองค์กรสาย Outdoor / Adventure ที่ต้องการความจริงมากกว่างานโฆษณาสตูดิโอ" },
-      { name: "Documentary Scripting", th: "พัฒนาบทสารคดีและจังหวะการเล่าเรื่องจากข้อเท็จจริงและบริบทของพื้นที่จริง" },
-      { name: "Field Visual Direction", th: "กำกับภาษาภาพและอารมณ์ของเรื่องให้ดิบ จริง และมีน้ำหนักระดับภาพยนตร์" },
+      { name: "Concept & Story", th: "หามุมที่น่าเล่าของแบรนด์ แล้ววางโครงเรื่องให้ชัดก่อนลงมือทำ" },
+      { name: "Script & Treatment", th: "เขียนบทและออกแบบจังหวะการเล่า จากข้อมูลและคนจริง" },
+      { name: "Art Direction", th: "กำหนดภาพ โทน และอารมณ์ ให้ทุกชิ้นเป็นเรื่องเดียวกัน" },
     ],
   },
   {
-    slug: "access-operations",
+    slug: "documentary-film",
     n: "02",
-    stage: "Access",
-    name: "Access, Permits & Fixer Ops",
-    line: "Turn friction into locations.",
+    stage: "The film",
+    name: "Documentary & Film",
+    line: "Listen first, then film.",
     items: [
-      { name: "Deep Location Scouting", th: "ค้นหาและสำรวจโลเคชันที่เข้าถึงยาก ทั้งป่าลึก ยอดเขา ชายแดน และกลางทะเล" },
-      { name: "Permits & Local Clearance", th: "ประสานงานหน่วยงานภาครัฐ ทหาร อุทยาน และชุมชนท้องถิ่น เพื่อขออนุญาตเข้าพื้นที่ทุกขั้นตอน" },
-      { name: "Field Logistics & Safety", th: "จัดการการเดินทาง ขนส่งอุปกรณ์ ทีมเฉพาะทางท้องถิ่น และมาตรการความปลอดภัยหน้างาน" },
+      { name: "Research & Interviews", th: "คุยกับคน ทำความเข้าใจเรื่อง ก่อนตัดสินใจว่าจะถ่ายอะไร" },
+      { name: "Directing & Filming", th: "ถ่ายให้เห็นชีวิตจริง โดยไม่ต้องจัดฉากมากเกินไป" },
+      { name: "Edit & Finish", th: "ตัดต่อให้เรื่องเดินด้วยตัวเอง และดูจบแล้วยังจำได้" },
     ],
   },
   {
-    slug: "field-production",
+    slug: "production",
     n: "03",
-    stage: "Capture",
-    name: "Field, Aerial & Specialist Production",
-    line: "Execute where real things happen.",
+    stage: "The way there",
+    name: "Production & Locations",
+    line: "If the story is there, so are we.",
     items: [
-      { name: "Field Unit Capture", th: "ทีมถ่ายทำเฉพาะกิจสำหรับพื้นที่เข้าถึงยาก ทั้งบนเรือ ใต้น้ำ ภูเขา ป่าลึก และพื้นที่ข้อจำกัดสูง" },
-      { name: "Aerial & Drone Unit", th: "งานถ่ายทำทางอากาศสำหรับภูมิประเทศที่ซับซ้อน พร้อมการขออนุญาตบินตามกฎหมาย" },
-      { name: "Rugged Crew & Gear Deployment", th: "จัดทัพทีมงานและอุปกรณ์ภาคสนามที่ทนทานต่อทุกสภาพอากาศ เพื่อเก็บภาพจริงในหน้างาน" },
+      { name: "Locations & Permits", th: "หาโลเคชัน ประสานงาน และขออนุญาตให้เรียบร้อยก่อนวันถ่าย" },
+      { name: "Crew & Logistics", th: "จัดทีม อุปกรณ์ และการเดินทางให้พอดีกับงาน" },
+      { name: "Outdoor, Sea & Aerial", th: "ออกนอกสตูดิโอได้สบาย ทั้งภูเขา ทะเล และภาพจากโดรน" },
     ],
   },
 ];
@@ -89,33 +92,23 @@ export const services: Service[] = [
 /** What a client can ask for by name. Kept to one line each: the services
  *  above already explain how the work is done. */
 export const capabilities: { name: string; th: string }[] = [
-  { name: "Documentary & Outdoor Film", th: "สารคดีเชิงลึกและภาพยนตร์สาย Outdoor / Adventure" },
-  { name: "Aerial & Drone Unit", th: "ถ่ายทำทางอากาศในภูมิประเทศที่ซับซ้อนและสภาพอากาศจริง" },
-  { name: "Marine & Coastal", th: "บนเรือ กลางทะเลเปิด แนวชายฝั่ง และใต้น้ำ" },
-  { name: "Remote & Challenging Terrain", th: "ภูเขา ป่าลึก และจุดอับสัญญาณ" },
-  { name: "Border & Restricted Access", th: "พื้นที่ความมั่นคง แนวชายแดน และพื้นที่ข้อจำกัดสูง" },
-  { name: "Location Scouting & Permits", th: "สำรวจโลเคชันจริง ประสานงานรัฐและท้องถิ่น และเคลียร์ใบอนุญาต" },
-];
-
-export type Terrain = "aerial" | "underwater" | "sea" | "mountain" | "border" | "road" | "industrial";
-
-export const terrains: { name: string; th: string; terrain: Terrain }[] = [
-  { name: "Border & Restricted Zones", th: "แนวชายแดน พื้นที่ความมั่นคง จุดผ่านแดนเฉพาะ", terrain: "border" },
-  { name: "Maritime & Sub-Surface", th: "น่านน้ำเปิด หมู่เกาะห่างไกล จุดดำน้ำลึกและซากเรือ", terrain: "underwater" },
-  { name: "Highlands & Dense Jungle", th: "เทือกเขา ป่าดิบชื้น จุดอับสัญญาณที่เข้าถึงด้วย 4x4 หรือเดินเท้า", terrain: "mountain" },
-  { name: "Industrial & Remote Infrastructure", th: "เขตอุตสาหกรรมหนัก ถนนสายเปลี่ยว พื้นที่ปิด", terrain: "industrial" },
+  { name: "Documentary", th: "สารคดีเกี่ยวกับคน แบรนด์ และสถานที่" },
+  { name: "Brand & Campaign Film", th: "ภาพยนตร์แบรนด์และแคมเปญที่มีเรื่องให้เล่า" },
+  { name: "Creative & Art Direction", th: "คอนเซปต์ คีย์วิชวล และทิศทางภาพ" },
+  { name: "Photography", th: "ภาพนิ่งสำหรับแคมเปญ พอร์ตเทรต และงานสารคดี" },
+  { name: "Live Events", th: "บันทึกคอนเสิร์ตและงานสด" },
+  { name: "Aerial & Outdoor", th: "ภาพจากโดรนและงานถ่ายนอกสถานที่" },
 ];
 
 /** STAGING — held back from the blueprint until each is confirmed: evacuation
  *  plans and backup comms, production insurance, and the "CAAT Drone
  *  Compliance", "Remote Comms" and "Marine & Underwater Safety" micro-specs. */
 export const standards = {
-  headline: "Access is cleared. Risk is managed.",
-  en: "Every field deployment operates under strict local compliance, clear command chains, and contingency planning before a single camera rolls.",
+  headline: "Prepared, so the day feels easy.",
+  en: "Permits, schedule and a plan B are settled before the camera comes out.",
   items: [
-    { name: "Legal & Permits", meta: "2–4 weeks lead time recommended", th: "ประสานงานภาครัฐ อุทยาน ทหาร และชุมชน พร้อมขออนุญาตบินโดรนตามกฎหมาย" },
-    { name: "Field Safety & Contingency", meta: "Risk assessment", th: "ประเมินความเสี่ยงตามภูมิประเทศและฤดูกาล พร้อมแผนสำรองหน้างาน" },
-    { name: "Confidentiality & Commercial Readiness", meta: "NDA & closed-set protocols", th: "รองรับ NDA กองถ่ายแบบปิด และโครงสร้างสัญญาผ่าน ORIONS Creative Co., Ltd." },
+    { name: "Locations & Permits", meta: "Allow 2–4 weeks", th: "ติดต่อเจ้าของพื้นที่และหน่วยงานที่เกี่ยวข้อง รวมถึงขออนุญาตบินโดรน" },
+    { name: "Planning", meta: "Schedule, weather, plan B", th: "วางตารางตามฤดูกาลและสภาพอากาศ พร้อมแผนสำรองเสมอ" },
+    { name: "Confidentiality", meta: "NDA & closed set", th: "รองรับ NDA และกองถ่ายแบบปิด ทำสัญญาในนาม ORIONS Creative Co., Ltd." },
   ],
-  specs: ["Government & Park Liaison", "Drone Flight Permits", "Restricted Area Clearance", "NDA Ready"],
 };

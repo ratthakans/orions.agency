@@ -36,7 +36,7 @@ const Footer = () => {
           <span className="inline-block w-1.5 h-1.5 bg-signal" aria-hidden />
           Bangkok · {bkkTime} ICT
         </span>
-        <span className="hidden md:inline tracking-[0.12em]">{brand.telemetry}</span>
+        <span className="hidden md:inline tracking-[0.12em]">{brand.place}</span>
       </div>
       <div className="px-6 md:px-10 pt-12 md:pt-14 pb-20 md:pb-6 max-w-[1280px] mx-auto">
         {/* No headline row: every page that needs one already ends on a call to

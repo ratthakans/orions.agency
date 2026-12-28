@@ -4,7 +4,7 @@ The site expresses **Stories, Refined.** through typography, sequence and precis
 
 ## Palette
 
-The interface is a warm monochrome: obsidian `#0B0B0A` for the canvas, warm snow `#F4F3EE` for type, lines and focus, `#121211` and `#181817` for quiet surfaces. One archival paper invert, `#EAE8E1` (`.section-paper`), appears once per page: core capabilities on home, operational standards on `/services`. Photographic work retains its own colors; UI chrome has no chromatic accent.
+The interface is a warm monochrome: obsidian `#0B0B0A` for the canvas, warm snow `#F4F3EE` for type, lines and focus, `#121211` and `#181817` for quiet surfaces. One archival paper invert, `#EAE8E1` (`.section-paper`), appears once per page: core capabilities on home, how we prepare on `/services`. Photographic work retains its own colors; UI chrome has no chromatic accent.
 
 Use CSS variables for every surface and line. `--accent`, `--ring`, and the Tailwind `signal` utility now all refer to a monochrome value. Red is reserved for error feedback. Avoid colored punctuation, gradients, accent pills and decorative glows.
 
@@ -39,9 +39,9 @@ Interactions use underlines, opacity and small movements, with reduced-motion al
 
 ## Structure
 
-The site follows the ORIONS 2027 blueprint: six capabilities, three services (Concept → Access → Capture), one promise. Pages are work, services and about, plus the Archive, contact and privacy; nav is Work · Services · About · Archive.
+The site presents a creative agency that is strongest in documentary: six capabilities, three services (the idea, the film, the way there), one promise. The tone is calm and sure — capable outdoors, never selling hardship or danger. Pages are work, services and about, plus the Archive, contact and privacy; nav is Work · Services · About · Archive.
 
-Home: hero, names, selected work, selected frames, capabilities, services, people beside operational standards, and the promise with the contact line. `/services`: capabilities, the three services, terrains, standards. `/about`: the position, founder, director, specialist network.
+Home: hero, names, selected work, selected frames, capabilities, services, people beside how we prepare, and the promise with the contact line. `/services`: capabilities, the three services, how we prepare. `/about`: the position, founder, director, specialist network.
 
 The Archive is a grid of twelve numbered pieces, each with a 4:3 thumbnail; an article opens on the same image at 3:2 with a credit beneath. Archive images are Pexels photographs chosen for what each piece says — the one place on the site that uses stock, by the founder's decision. They are saved in `src/assets/archive/` rather than hotlinked, and every one is credited "Photo by … on Pexels" with a link to its Pexels page (a test enforces both). Everywhere else, imagery is the studio's own work. No dates, no categories; each piece keeps its blueprint layer in data for structured data only.
 

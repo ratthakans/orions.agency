@@ -6,7 +6,7 @@ const CaseRows = ({ item, large = false }: { item: CaseStudy; large?: boolean })
   <dl className="border-t border-foreground/15">
     {[
       { k: "Challenge / Angle", v: item.challenge },
-      { k: "Access & Execution", v: item.access },
+      { k: "Approach", v: item.access },
       { k: "Narrative / Impact", v: item.narrative },
     ].filter((row) => row.v).map((row) => (
       <div

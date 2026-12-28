@@ -136,8 +136,8 @@ const Contact = () => {
   return (
     <div>
       <SEO
-        title="Contact — Creative, Field Production, Aerial & Fixer Inquiries · ORIONS"
-        description="เล่าโจทย์ พื้นที่ หรือภารกิจให้ ORIONS ฟัง สำหรับงานถ่ายทำภาคสนาม งานประสานพื้นที่ และ fixer ในประเทศไทย hello@orions.agency"
+        title="Contact — Start a project · ORIONS"
+        description="คุยกับ ORIONS เรื่องงานสารคดี ภาพยนตร์แบรนด์ แคมเปญ และงานครีเอทีฟ ยังไม่ต้องมีบรีฟก็เริ่มคุยได้ hello@orions.agency"
         path="/contact"
       />
 
@@ -182,7 +182,7 @@ const Contact = () => {
           <SectionHeading
             lang="th"
             eyebrow="02 — Send a brief"
-            title={<>เล่า<em className="text-foreground">พื้นที่</em>ให้เราฟัง.</>}
+            title={<>เล่า<em className="text-foreground">เรื่อง</em>ให้เราฟัง.</>}
           />
 
           <div className="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
@@ -249,7 +249,7 @@ const Contact = () => {
                     maxLength={2000}
                     value={form.brief}
                     onChange={(e) => updateField("brief", e.target.value)}
-                    placeholder="ถ่ายที่ไหน ช่วงเวลาไหน และอยากได้อะไรกลับมา"
+                    placeholder="อยากเล่าเรื่องอะไร ให้ใครดู และอยากให้เสร็จช่วงไหน"
                     aria-invalid={!!errors.brief}
                     aria-describedby={errors.brief ? "field-brief-error" : undefined}
                     className={`${inputCls} resize-none`}
@@ -302,7 +302,7 @@ const Contact = () => {
               <div className="card-accent p-7 md:p-8">
                 <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-foreground">— Start a conversation</div>
                 <p lang="th" className="mt-4 font-thai thai-wrap text-[14px] leading-[1.8] text-foreground/80">
-                  ยังไม่แน่ใจว่าต้องเริ่มจากงานแบบไหน? ส่งพื้นที่หรือเรื่องที่สนใจมาได้ เราจะทำความเข้าใจโจทย์ก่อน แล้วเสนอแนวทางและขอบเขตที่เหมาะสม
+                  ยังไม่แน่ใจว่าต้องเริ่มจากงานแบบไหน? ส่งเรื่องที่สนใจมาได้ เราจะทำความเข้าใจโจทย์ก่อน แล้วเสนอแนวทางและขอบเขตที่เหมาะสม
                 </p>
                 <a href="mailto:hello@orions.agency?subject=Start a conversation — ORIONS"
                   className="cta-link mt-6">

@@ -263,7 +263,7 @@ const digitalSites: SiteItem[] = [
 
 // Seven boards. A long craft taxonomy reads like a production house menu, so
 // formats stay merged unless a client would look for them on their own:
-// film leads, because that is what a field production client comes to see.
+// film leads, because that is what most clients come to see.
 //
 // Film & Motion is brand film and long-form in one justified wall, with the
 // ZOLZA films spread through the brand films rather than stacked together; a

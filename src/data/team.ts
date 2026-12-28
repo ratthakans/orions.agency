@@ -35,7 +35,7 @@ export const founder: Person = {
   nameTh: "รัฐกันต์ สุวรรณภักดี",
   role: "Founder & Creative Director",
   portrait: founderPortrait,
-  bio: "กำกับทิศทาง วางโครงเรื่อง และลงมือเก็บภาพภาคสนามด้วยตัวเอง ผ่านงานให้แบรนด์อย่าง Audi Thailand และ ZOLZA",
+  bio: "กำกับทิศทาง วางโครงเรื่อง และออกไปถ่ายด้วยตัวเอง ผ่านงานให้แบรนด์อย่าง Audi Thailand และ ZOLZA",
   credits: [
     {
       title: "Audi Q8 TFSI e edition one",

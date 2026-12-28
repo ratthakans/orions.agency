@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { caseStudies } from "@/data/caseStudies";
 import { portfolio } from "@/data/portfolio";
-import { brand, capabilities, services, specialists, standards, terrains } from "@/data/practice";
+import { brand, capabilities, services, specialists, standards } from "@/data/practice";
 import { archive, archiveThemes } from "@/data/archive";
 import { siteSchema } from "@/lib/site-schema";
 
@@ -57,19 +57,18 @@ describe("site shape", () => {
 });
 
 describe("blueprint", () => {
-  it("sells six capabilities, three services of three parts, and four terrains", () => {
-    expect(services.map((s) => s.name)).toEqual(["Creative & Narrative Direction", "Access, Permits & Fixer Ops", "Field, Aerial & Specialist Production"]);
+  it("sells six capabilities, and three services of three parts", () => {
+    expect(services.map((s) => s.name)).toEqual(["Creative Direction", "Documentary & Film", "Production & Locations"]);
     services.forEach((s) => expect(s.items).toHaveLength(3));
     expect(capabilities).toHaveLength(6);
-    expect(capabilities.map((c) => c.name)).toContain("Aerial & Drone Unit");
-    expect(terrains).toHaveLength(4);
+    expect(capabilities[0].name).toBe("Documentary");
     expect(standards.items).toHaveLength(3);
   });
 
   /** Licence, medical and insurance claims need a document behind them first.
    *  Delete the matching word here when that document exists. */
   it("does not claim credentials that are not confirmed", () => {
-    const claims = JSON.stringify([capabilities, services, terrains, specialists, standards]) + fromRoot("public/llms.txt");
+    const claims = JSON.stringify([capabilities, services, specialists, standards]) + fromRoot("public/llms.txt");
     expect(claims).not.toMatch(/CAAT|Licensed|Medic|Safety Diver|Insurance|อพยพ/i);
   });
 
@@ -94,7 +93,7 @@ describe("blueprint", () => {
       .map((name) => fromRoot(`src/pages/${name}.tsx`))
       .concat([fromRoot("src/data/practice.ts"), documentSource(), fromRoot("public/llms.txt")])
       .join("\n");
-    expect(surfaces).not.toMatch(/Three movements|getMovement|Story · Direction · Expression|The ORIONS method|Boutique by design|Where aesthetic meets algorithm|Creative Unlock|Stories Embed|Stories, Unfiltered|Stories, Grounded|[Bb]outique/);
+    expect(surfaces).not.toMatch(/Three movements|getMovement|Story · Direction · Expression|The ORIONS method|Boutique by design|Where aesthetic meets algorithm|Creative Unlock|Stories Embed|Stories, Unfiltered|Stories, Grounded|[Bb]outique|[Ff]ield [Pp]roduction|Fixer|Rugged|Restricted|standard crews|ภารกิจ|กำลังรบ|ชายแดน/);
     expect(surfaces).not.toMatch(/Discover.{0,40}Connect.{0,40}Shape/s);
   });
 
@@ -140,7 +139,7 @@ describe("blueprint", () => {
     const offers = (service.hasOfferCatalog as { itemListElement: { itemOffered: { name: string } }[] }).itemListElement;
     expect(offers.map((o) => o.itemOffered.name)).toEqual(services.map((x) => x.name));
     expect(fromRoot("public/llms.txt")).toContain("Stories, Refined.");
-    expect(brand.descriptor).toBe("Creative Agency & Field Production");
+    expect(brand.descriptor).toBe("Creative Agency & Documentary Studio");
   });
 
   /** The master line is Newsreader, and heading spans never fall to the Thai

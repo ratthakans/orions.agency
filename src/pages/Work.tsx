@@ -82,7 +82,7 @@ const Work = () => {
   return (
     <div>
       <SEO
-        title="Work — Film, Brand & Field Production · ORIONS"
+        title="Work — Documentary, Film & Brand · ORIONS"
         description="ผลงานของ ORIONS เล่าด้วยมุมที่เลือก วิธีลงมือ และสิ่งที่เหลืออยู่หลังจบงาน พร้อมภาพยนตร์ อีเวนต์ เว็บไซต์ และงานภาพ"
         path="/work"
         schema={{

@@ -11,8 +11,8 @@ import { about, specialists } from "@/data/practice";
 const About = () => (
   <div>
     <SEO
-      title="About ORIONS — Agency mind. Field backbone."
-      description="ORIONS คือ creative agency ที่มีทีมภาคสนามของตัวเอง นำโดยรัฐกันต์ สุวรรณภักดี ดูแลตั้งแต่โครงเรื่อง การขออนุญาตพื้นที่ จนถึงวันสุดท้ายหน้างาน"
+      title="About ORIONS — Agency mind. Documentary eye."
+      description="ORIONS ครีเอทีฟเอเจนซี่ที่ถนัดงานสารคดี นำโดยรัฐกันต์ สุวรรณภักดี ดูแลทุกโปรเจกต์ตั้งแต่ไอเดียแรกจนถึงวันถ่ายวันสุดท้าย"
       path="/about"
     />
 
@@ -65,7 +65,7 @@ const About = () => (
       <div className="max-w-[1280px] mx-auto py-16 md:py-24 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-24">
         <div>
           <SectionLabel label="Specialist network" />
-          <p lang="th" className="mt-7 max-w-[34ch] font-thai thai-wrap text-[16px] md:text-[17px] leading-[1.8] text-foreground/80">ประกอบทีมตามสเกลของแต่ละภารกิจ</p>
+          <p lang="th" className="mt-7 max-w-[34ch] font-thai thai-wrap text-[16px] md:text-[17px] leading-[1.8] text-foreground/80">ประกอบทีมให้พอดีกับแต่ละงาน</p>
         </div>
         <div>
           <ul className="border-t border-foreground/15">

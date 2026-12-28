@@ -12,7 +12,7 @@ import HeroReel from "@/components/HeroReel";
 import CaseCards from "@/components/CaseCards";
 import Lightbox from "@/components/Lightbox";
 import heroPoster from "@/assets/hero-reel-poster.jpg?as=picture";
-import { about, brand, capabilities, services, specialists, standards, terrains } from "@/data/practice";
+import { about, brand, capabilities, services, specialists, standards } from "@/data/practice";
 import { frameRows, type Frame } from "@/data/field";
 import { SHOWREEL_ID } from "@/data/portfolio";
 import { director, founder } from "@/data/team";
@@ -29,10 +29,10 @@ const Index = () => {
   return (
     <div>
       <SEO
-        title="ORIONS — Stories, Refined. · Creative Agency & Field Production"
-        description="ORIONS — Creative Agency & Field Production คิดเรื่องจากโลกความจริง เปิดทางเข้าพื้นที่ยาก และถ่ายทำทั้งทางอากาศ ทะเล ภูเขา และชายแดน ทั่วไทยและเอเชียตะวันออกเฉียงใต้"
+        title="ORIONS — Stories, Refined. · Creative Agency & Documentary Studio"
+        description="ORIONS ครีเอทีฟเอเจนซี่ในกรุงเทพฯ ที่ถนัดงานสารคดี ดูแลตั้งแต่คอนเซปต์ บท จนถึงถ่ายทำ ทั้งในสตูดิโอและนอกสถานที่"
         path="/"
-        schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: brand.master, description: `ORIONS is a creative agency and field production company. ${brand.belief.en}` }}
+        schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: brand.master, description: `ORIONS is a creative agency and documentary studio. ${brand.belief.en}` }}
       />
 
       <section className="section-ink min-h-[90svh] px-6 md:px-10 flex items-center relative isolate overflow-hidden">
@@ -40,7 +40,7 @@ const Index = () => {
         <div className="max-w-[1400px] mx-auto w-full pt-36 pb-16 md:pb-20 relative z-10">
           <div className="flex items-start justify-between gap-8">
             <Reveal><SectionLabel label={`ORIONS · ${brand.descriptor}`} /></Reveal>
-            <span className="hidden md:block font-mono text-[11px] tracking-[0.12em] uppercase text-foreground/75">{brand.telemetry}</span>
+            <span className="hidden md:block font-mono text-[11px] tracking-[0.12em] uppercase text-foreground/75">{brand.place}</span>
           </div>
           <Reveal delay={0.08} emphasis="lead">
             <h1 className="mt-12 md:mt-16 hero-title">
@@ -135,12 +135,12 @@ const Index = () => {
         </div>
       </section>
 
-      {/* The one paper band on the page: six things to ask for, four places. */}
+      {/* The one paper band on the page: six things to ask for. */}
       <section className="section-paper px-6 md:px-10">
         <div className="max-w-[1400px] mx-auto py-16 md:py-24">
           <SectionLabel label="Core capabilities" />
           <Reveal emphasis="lead">
-            <h2 className="mt-8 h-display-lg max-w-[9ch]">{brand.fieldLine}</h2>
+            <h2 className="mt-8 h-display-lg max-w-[13ch]">{brand.capabilityLine}</h2>
           </Reveal>
           <ol className="mt-12 md:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-foreground/20">
             {capabilities.map((c, i) => (
@@ -151,23 +151,14 @@ const Index = () => {
               </li>
             ))}
           </ol>
-          <div className="mt-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
-            <ul className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] tracking-[0.12em] uppercase">
-              {terrains.map((t) => <li key={t.name}>{t.name}</li>)}
-            </ul>
-            <Link to="/contact" search={{ pkg: "Private Location Deck" }} className="cta-link shrink-0">
-              <span>Request the Location Deck</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* Services in the order the work happens. */}
+      {/* Services: the idea, the film, the way there. */}
       <section className="px-6 md:px-10">
         <div className="max-w-[1400px] mx-auto py-16 md:py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionLabel label={services.map((s) => s.stage).join(" → ")} />
+            <SectionLabel label={services.map((s) => s.stage).join(" · ")} />
             <Link to="/services" className="cta-link">
               <span>All services</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -197,7 +188,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Who does it, beside the standards they work to. */}
+      {/* Who does it, beside how they prepare. */}
       <section className="bg-surface px-6 md:px-10 border-t border-foreground/15">
         <div className="max-w-[1400px] mx-auto py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
           <div>
@@ -226,7 +217,7 @@ const Index = () => {
           </div>
 
           <div>
-            <SectionLabel label="Operational standards" />
+            <SectionLabel label="How we prepare" />
             <h2 className="mt-8 h-display-md"><Sentences text={standards.headline} /></h2>
             <ol className="mt-9 border-t border-foreground/15">
               {standards.items.map((item) => (
@@ -238,7 +229,7 @@ const Index = () => {
               ))}
             </ol>
             <Link to="/services" hash="standards" className="cta-link mt-8">
-              <span>How we work on location</span>
+              <span>How we work</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>

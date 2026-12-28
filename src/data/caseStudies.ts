@@ -26,7 +26,7 @@ export type CaseStudy = {
   /** Challenge / Angle. This and the next two are absent until the team
    *  supplies them: the page then leaves the row out, not a guess. */
   challenge?: string;
-  /** Access & Execution */
+  /** Approach */
   access?: string;
   /** Narrative / Impact */
   narrative?: string;

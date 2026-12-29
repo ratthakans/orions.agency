@@ -38,7 +38,7 @@ const JustifiedTile = ({ data, alt, rowH, onClick }: { data: PictureData; alt: s
 };
 
 const Work = () => {
-  // Film is the default board; "ทั้งหมด" still lets visitors browse every
+  // Film is the default board; "All" still lets visitors browse every
   // one. Order is deterministic (SSG-safe).
   const [active, setActive] = useState<string>("film");
   const [hoverVid, setHoverVid] = useState<string | null>(null);
@@ -87,7 +87,7 @@ const Work = () => {
     <div>
       <SEO
         title="Work — Film, Music Video & Production · ORIONS"
-        description="ผลงานของ ORIONS — ภาพยนตร์แบรนด์ หนังสั้น มิวสิกวิดีโอ งานอีเวนต์ และภาพนิ่ง"
+        description="Work by ORIONS: brand films, short films, music videos, events and stills."
         path="/work"
         schema={{
           "@context": "https://schema.org",
@@ -107,12 +107,12 @@ const Work = () => {
             <h1 className="mt-8 h-display-lg">Selected work.</h1>
           </Reveal>
           <Reveal delay={0.1}>
-            <p lang="th" className="mt-8 font-thai thai-wrap text-[15px] md:text-[17px] text-muted-foreground max-w-[640px] leading-[1.8]">
-              ภาพยนตร์แบรนด์ หนังสั้น และมิวสิกวิดีโอมาก่อน งานรูปแบบอื่นอยู่ถัดไป
+            <p className="mt-8 font-body text-[15px] md:text-[17px] text-muted-foreground max-w-[640px] leading-[1.6]">
+              Brand films, short films and music videos first. Everything else follows.
             </p>
           </Reveal>
-          <div className="mt-9 flex flex-wrap gap-2" aria-label="เลือกประเภทผลงาน">
-            {[...portfolio, { key: "all", chip: "ทั้งหมด" }].map((c) => (
+          <div className="mt-9 flex flex-wrap gap-2" aria-label="Choose a type of work">
+            {[...portfolio, { key: "all", chip: "All" }].map((c) => (
               <button
                 key={c.key}
                 type="button"
@@ -216,7 +216,7 @@ const Work = () => {
                   return (
                     <div key={ai}>
                       <div className="mb-3 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">
-                        <Layers className="w-3.5 h-3.5 text-foreground" /> {imgs.length} รูป
+                        <Layers className="w-3.5 h-3.5 text-foreground" /> {imgs.length} images
                       </div>
                       <div className="flex flex-wrap gap-2.5">
                         {imgs.map((s, i) => (
@@ -236,7 +236,7 @@ const Work = () => {
                 {cat.gallery && (
                   <div>
                     <div className="mb-3 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">
-                      <Layers className="w-3.5 h-3.5 text-foreground" /> โพสต์เดี่ยว
+                      <Layers className="w-3.5 h-3.5 text-foreground" /> Single posts
                     </div>
                     <div className="columns-2 md:columns-4 gap-2.5 md:gap-3">
                       {cat.gallery.map((g: GalleryImage, i) => (
@@ -248,7 +248,7 @@ const Work = () => {
                         >
                           <Picture
                             data={g.src}
-                            alt={`${cat.title} — โพสต์ ${i + 1}`}
+                            alt={`${cat.title} — post ${i + 1}`}
                             loading="lazy"
                             className="block w-full h-auto group-hover:opacity-90 transition-opacity"
                           />
@@ -300,7 +300,7 @@ const Work = () => {
                         <p className="mt-1 font-body text-[17px] md:text-[18px] leading-snug">{ev.title}</p>
                       </div>
                       {ev.url ? (
-                        <a href={ev.url} target="_blank" rel="noreferrer" aria-label={`${ev.title} — เปิดเว็บไซต์`} className="mt-1 shrink-0 text-foreground/45 hover:text-foreground transition-colors">
+                        <a href={ev.url} target="_blank" rel="noreferrer" aria-label={`${ev.title} — open website`} className="mt-1 shrink-0 text-foreground/45 hover:text-foreground transition-colors">
                           <ArrowUpRight className="w-5 h-5" />
                         </a>
                       ) : null}
@@ -310,8 +310,8 @@ const Work = () => {
               </div>
             ) : cat.sites ? (
               <div className="mt-8">
-                <p lang="th" className="font-thai thai-wrap text-[14px] md:text-[15px] leading-[1.8] text-muted-foreground max-w-[560px]">
-                  เว็บไซต์และแอปพลิเคชันที่เราออกแบบและส่งมอบจริง — กดเพื่อเปิดของจริง.
+                <p className="font-body text-[14px] md:text-[15px] leading-[1.6] text-muted-foreground max-w-[560px]">
+                  Websites and applications we designed and delivered. Each one opens the live product.
                 </p>
                 <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                   {cat.sites.map((s, i) => (
@@ -348,7 +348,7 @@ const Work = () => {
                           </h3>
                           <ArrowUpRight className="w-6 h-6 md:w-7 md:h-7 shrink-0 text-foreground/45 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-foreground" />
                         </div>
-                        <p lang="th" className="mt-3 font-thai thai-wrap text-[14px] md:text-[15px] leading-[1.75] text-muted-foreground max-w-[52ch]">
+                        <p className="mt-3 font-body text-[14px] md:text-[15px] leading-[1.6] text-muted-foreground max-w-[52ch]">
                           {s.note}
                         </p>
                         <div className="mt-5 font-mono text-[11px] tracking-[0.14em] uppercase text-foreground/60">
@@ -380,7 +380,7 @@ const Work = () => {
                     <div className="absolute left-0 right-0 bottom-0 z-[3] p-4 flex flex-col gap-1">
                       <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-foreground">{cs.niche} · {cs.year}</span>
                       <span className="font-display text-[17px] md:text-[19px] font-medium tracking-[-0.01em] leading-tight">{cs.title}</span>
-                      <span lang="th" className="font-thai text-[12px] leading-[1.55] text-foreground/80">{cs.verdictShort}</span>
+                      <span className="font-body text-[12px] leading-[1.55] text-foreground/80">{cs.verdictShort}</span>
                     </div>
                   </Link>
                 ))}
@@ -399,7 +399,7 @@ const Work = () => {
                             className="group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_1.4fr_auto] items-baseline gap-x-8 gap-y-1 py-4 border-b border-foreground/15"
                           >
                             <span className="font-display text-[16px] md:text-[18px] leading-tight text-foreground/85 group-hover:text-foreground transition-colors">{cs.title}</span>
-                            <span lang="th" className="hidden md:block font-thai text-[13px] leading-[1.6] text-muted-foreground">{cs.verdictShort}</span>
+                            <span className="hidden md:block font-body text-[13px] leading-[1.6] text-muted-foreground">{cs.verdictShort}</span>
                             <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-foreground">{cs.niche} · {cs.year}</span>
                           </Link>
                         </li>
@@ -431,7 +431,7 @@ const Work = () => {
         <Reveal delay={0.05}>
           <button
             type="button"
-            aria-label="เล่นโชว์รีล ORIONS 2026"
+            aria-label="Play the ORIONS 2026 showreel"
             onClick={() => setLightbox({ kind: "video", val: SHOWREEL_ID, ar: 16 / 9 })}
             onMouseEnter={() => setHoverVid(SHOWREEL_ID)}
             onMouseLeave={() => setHoverVid((h) => (h === SHOWREEL_ID ? null : h))}
@@ -476,12 +476,12 @@ const Work = () => {
           onClick={() => setLightbox(null)}
           role="dialog"
           aria-modal="true"
-          aria-label="ตัวแสดงผลงาน"
+          aria-label="Work viewer"
         >
           <button
             ref={closeButtonRef}
             type="button"
-            aria-label="ปิด"
+            aria-label="Close"
             onClick={() => setLightbox(null)}
             className="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 grid place-items-center rounded-none border border-foreground/30 text-foreground/80 hover:border-foreground/60 hover:text-foreground transition-colors"
           >
@@ -491,7 +491,7 @@ const Work = () => {
             <>
               <button
                 type="button"
-                aria-label="ก่อนหน้า"
+                aria-label="Previous"
                 onClick={(e) => { e.stopPropagation(); albumStep(-1); }}
                 className="absolute left-3 md:left-6 w-11 h-11 grid place-items-center rounded-none border border-foreground/30 text-foreground/80 hover:border-foreground/60 hover:text-foreground transition-colors bg-background/40"
               >
@@ -505,7 +505,7 @@ const Work = () => {
               />
               <button
                 type="button"
-                aria-label="ถัดไป"
+                aria-label="Next"
                 onClick={(e) => { e.stopPropagation(); albumStep(1); }}
                 className="absolute right-3 md:right-6 w-11 h-11 grid place-items-center rounded-none border border-foreground/30 text-foreground/80 hover:border-foreground/60 hover:text-foreground transition-colors bg-background/40"
               >

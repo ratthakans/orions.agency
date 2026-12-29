@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { fetchRemoteArchive, rewriteSitemap } from "@/lib/archive-remote";
+import { publishable } from "@/lib/archive-language";
+import type { RemotePost } from "@/lib/archive-remote";
 import { archive } from "@/data/archive";
 
 const URL_ = "https://office.example/admin/api/public/posts";
@@ -90,5 +92,18 @@ describe("archive from the back office", () => {
       Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]).filter((l) => !l.includes("/archive/")),
     );
     expect(next.trim().endsWith("</urlset>")).toBe(true);
+  });
+});
+
+describe("English-only archive", () => {
+  const thai = { ...post({ slug: "behavior-is-the-brand" }), title: "หัวข้อ" } as RemotePost;
+  it("keeps English posts, and Thai ones that have an English piece", () => {
+    const english = { ...post({ slug: "new-note" }), dek: "A dek", body: ["A paragraph."] } as RemotePost;
+    const untranslated = { ...post({ slug: "thai-only" }), title: "หัวข้อ" } as RemotePost;
+    expect(publishable([english, thai, untranslated], ["behavior-is-the-brand"])?.map((p) => p.slug)).toEqual(["new-note", "behavior-is-the-brand"]);
+  });
+  it("falls back to the static archive when nothing is left", () => {
+    expect(publishable([thai], [])).toBeNull();
+    expect(publishable(null, ["behavior-is-the-brand"])).toBeNull();
   });
 });

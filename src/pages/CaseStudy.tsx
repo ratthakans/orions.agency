@@ -75,7 +75,7 @@ const CaseStudy = () => {
           </Reveal>
 
           <Reveal delay={0.16}>
-            <p lang="th" className="mt-6 font-body text-[18px] md:text-[24px] text-muted-foreground max-w-[640px] leading-[1.45]">
+            <p className="mt-6 font-body text-[18px] md:text-[24px] text-muted-foreground max-w-[640px] leading-[1.45]">
               {cs.verdictShort}
             </p>
           </Reveal>
@@ -148,11 +148,10 @@ const CaseStudy = () => {
               </div>
               <div className="md:col-span-8">
                 <p
-                  lang="th"
                   className={
                     row.quote
                       ? "editorial-quote max-w-[680px] text-[20px] md:text-[28px]"
-                      : "font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.85] text-foreground/85 max-w-[640px]"
+                      : "font-body text-[16px] md:text-[18px] leading-[1.6] text-foreground/85 max-w-[640px]"
                   }
                 >
                   {row.text}

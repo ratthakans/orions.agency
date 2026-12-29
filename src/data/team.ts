@@ -21,7 +21,6 @@ export type Credit = {
 
 export type Person = {
   name: string;
-  nameTh?: string;
   role: string;
   portrait: PictureData;
   /** A short bio in Thai — what they bring, not a list of adjectives. */
@@ -33,10 +32,9 @@ export type Person = {
 
 export const founder: Person = {
   name: "Ratthakans",
-  nameTh: "รัฐกันต์ สุวรรณภักดี",
   role: "Founder & Creative Director",
   portrait: founderPortrait,
-  bio: "ดูแลทุกเรื่องของ ORIONS ตั้งแต่โจทย์ เรื่อง บท ไปจนถึงทิศทางภาพ ผ่านงานให้แบรนด์อย่าง Audi Thailand และ ZOLZA",
+  bio: "Leads every ORIONS project, from the brief, the story and the script to the direction of the image. Has worked for brands including Audi Thailand and ZOLZA.",
   credits: [
     {
       title: "Audi Q8 TFSI e edition one",
@@ -46,7 +44,7 @@ export const founder: Person = {
       url: "https://www.youtube.com/watch?v=_aEZ3MWhjV4",
     },
     {
-      title: "ZOLZA — SET ชีวิตให้ FRESH",
+      title: "ZOLZA — Reset Fresh Life",
       client: "ZOLZA",
       line: "Short films & website for a sparkling cider vinegar",
       image: zolza,
@@ -58,22 +56,21 @@ export const founder: Person = {
 
 export const director: Person = {
   name: "Niti Paladkong",
-  nameTh: "นิติ ปลัดกอง",
   role: "Director",
   portrait: directorPortrait,
-  bio: "ผู้กำกับซีรีส์ “เกิด/แก่/เจ็บ/โต” และ “ท่วงทำนองที่เลือนหาย” ทาง Thai PBS และผู้ก่อตั้ง Fin-land Studio — เล่าเรื่องชีวิต ความสัมพันธ์ และครอบครัว ผ่านตัวละครที่มีมิติและอารมณ์ที่คนดูเข้าถึงได้จริง",
+  bio: "Director of the Thai PBS series “The Summer We Met” and “Finding the Last Note”, and founder of Fin-land Studio. Tells stories of life, relationships and family through layered characters and emotion an audience can recognise.",
   credits: [
     {
-      title: "เกิด/แก่/เจ็บ/โต",
+      title: "The Summer We Met",
       client: "Thai PBS · 2025",
-      line: "มิตรภาพและการเปิดใจระหว่างคนต่างวัย",
+      line: "Friendship and openness between two generations",
       image: koetKaeChepTo,
       url: "https://www.thaipbs.or.th/program/TheSummerWeMet",
     },
     {
-      title: "ท่วงทำนองที่เลือนหาย",
+      title: "Finding the Last Note",
       client: "Thai PBS · 2026",
-      line: "ครอบครัวที่ดนตรีเคยผูกไว้ และเคยพรากออกจากกัน",
+      line: "A family that music once held together, and once pulled apart",
       image: theLastNote,
       url: "https://www.thaipbs.or.th/program/TheLastNote",
     },
@@ -85,5 +82,5 @@ export const creative: Person = {
   name: "Rommy",
   role: "Creative · Content Strategy",
   portrait: creativePortrait,
-  bio: "แตกโจทย์ของแบรนด์ออกเป็นกลยุทธ์คอนเทนต์ที่ทำ performance ได้จริง — ใช้ data อ่านพฤติกรรมกลุ่มเป้าหมาย แล้ววางว่าจะพูดกับใคร พูดอะไร และผลิตออกมาในรูปแบบไหน ให้ทุกชิ้นแม่นตั้งแต่ก่อนเริ่มถ่าย ไม่ใช่มาแก้หลังปล่อย",
+  bio: "Turns a brief into a content strategy that performs. Uses data to read how an audience behaves, then plans who to speak to, what to say and in which format, so every piece is right before the shoot rather than fixed after release.",
 };

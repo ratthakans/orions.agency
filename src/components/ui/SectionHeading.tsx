@@ -7,8 +7,6 @@ interface Props {
   title: ReactNode;
   intro?: ReactNode;
   center?: boolean;
-  /** Title language — "th" applies Thai wrapping/font. */
-  lang?: string;
   className?: string;
 }
 
@@ -16,7 +14,7 @@ interface Props {
  * Section heading — one eyebrow language site-wide (matches SectionLabel):
  *   [— hairline] MONO LABEL → uppercase display title → muted intro.
  */
-const SectionHeading = ({ eyebrow, title, intro, center = false, lang, className = "" }: Props) => (
+const SectionHeading = ({ eyebrow, title, intro, center = false, className = "" }: Props) => (
   <Reveal className={`${center ? "mx-auto text-center" : ""} max-w-2xl ${className}`}>
     {eyebrow && (
       <div className={`inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase leading-none ${center ? "justify-center" : ""}`}>
@@ -24,16 +22,11 @@ const SectionHeading = ({ eyebrow, title, intro, center = false, lang, className
         <span className="text-muted-foreground">{eyebrow}</span>
       </div>
     )}
-    <h2 lang={lang} className={`mt-5 h-display-md ${lang === "th" ? "thai-wrap" : ""}`}>
+    <h2 className="mt-5 h-display-md">
       {title}
     </h2>
     {intro && (
-      <p
-        lang={lang}
-        className={`mt-5 text-[15px] md:text-[17px] leading-[1.7] text-muted-foreground ${lang === "th" ? "font-thai thai-wrap" : ""}`}
-      >
-        {intro}
-      </p>
+      <p className="mt-5 text-[15px] md:text-[17px] leading-[1.7] text-muted-foreground">{intro}</p>
     )}
   </Reveal>
 );

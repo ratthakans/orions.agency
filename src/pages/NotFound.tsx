@@ -22,7 +22,7 @@ const NotFound = () => {
       <div className="text-center">
         <p className="index-badge text-muted-foreground">ERROR · 404</p>
         <h1 className="mt-6 font-display text-[64px] md:text-[140px] leading-[0.85] tracking-[-0.04em]">NOT FOUND</h1>
-        <p className="mt-6 text-muted-foreground font-thai">The page you're looking for doesn't exist.</p>
+        <p className="mt-6 text-muted-foreground font-body">The page you're looking for doesn't exist.</p>
         <Link
           to="/"
           className="mt-10 inline-block index-badge bg-foreground text-background px-6 py-3 transition-opacity"

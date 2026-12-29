@@ -36,7 +36,7 @@ const SEO = ({ title, description, path, image = DEFAULT_OG_IMAGE, noindex = fal
       <link rel="canonical" href={canonical} />
 
       <meta property="og:type" content={ogType} />
-      <meta property="og:locale" content="th_TH" />
+      <meta property="og:locale" content="en_US" />
       <meta property="og:locale:alternate" content="en_US" />
       <meta property="og:site_name" content="ORIONS" />
       <meta property="og:title" content={title} />

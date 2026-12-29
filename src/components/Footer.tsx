@@ -42,16 +42,16 @@ const Footer = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10">
           <div>
             <div className="font-mono text-[11px] tracking-[0.22em] uppercase text-foreground mb-5">— Contact</div>
-            <ul className="lg:space-y-2 font-thai text-[13px] leading-[1.8] text-foreground/85">
+            <ul className="lg:space-y-2 font-body text-[13px] leading-[1.6] text-foreground/85">
               <li><a href="mailto:hello@orions.agency" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">hello@orions.agency</a></li>
-              <li><a href="tel:+66893542628" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">+66 89 354 2628 · คุณพลอย</a></li>
+              <li><a href="tel:+66893542628" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">+66 89 354 2628 · Ploy</a></li>
               <li><a href="https://line.me/ti/p/~orions" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center lg:min-h-0 hover:text-foreground transition-colors">LINE @orions</a></li>
             </ul>
           </div>
 
           <div>
             <div className="font-mono text-[11px] tracking-[0.22em] uppercase text-foreground mb-5">— Studio</div>
-            <p className="font-thai text-[13px] leading-[1.8] text-foreground/85">
+            <p className="font-body text-[13px] leading-[1.6] text-foreground/85">
               ORIONS Creative Co., Ltd.<br />
               246/8 Soi Yothin Phatthana<br />
               Khlong Chan, Bang Kapi<br />

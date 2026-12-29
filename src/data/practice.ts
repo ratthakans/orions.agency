@@ -9,16 +9,13 @@
 export const brand = {
   descriptor: "Documentary & Film Production Studio",
   master: "Stories, Refined.",
-  belief: {
-    th: "โปรดักชันสตูดิโอที่ทำสารคดีและภาพยนตร์แบรนด์ ดูแลตั้งแต่บทจนถึงไฟนอลคัต",
-    en: "We make documentaries and brand films, from script to final cut.",
-  },
+  belief: "We make documentaries and brand films, from script to final cut.",
   promise: { first: "First, we find the story.", then: "Then, we film it." },
   /** Range, said once and calmly. Never sold as hardship. */
-  range: "ในสตูดิโอหรือนอกสถานที่ เราไปได้หมด",
+  range: "In the studio or on location, we go where the story is.",
 };
 
-type Service = { slug: string; n: string; name: string; line: string; th: string; items: string[] };
+type Service = { slug: string; n: string; name: string; line: string; text: string; items: string[] };
 
 export const services: Service[] = [
   {
@@ -26,7 +23,7 @@ export const services: Service[] = [
     n: "01",
     name: "Documentary",
     line: "Real people, real places.",
-    th: "สารคดีเรื่องคน แบรนด์ องค์กร และสถานที่",
+    text: "Films about people, brands, organisations and places.",
     items: ["Research & Interviews", "Story & Script", "Directing", "Filming", "Edit & Final Cut"],
   },
   {
@@ -34,7 +31,7 @@ export const services: Service[] = [
     n: "02",
     name: "Brand Film",
     line: "One film, one story.",
-    th: "ภาพยนตร์แบรนด์และหนังสั้น จบเป็นเรื่องๆ",
+    text: "Brand films and short films, each complete in itself.",
     items: ["Concept & Script", "Art Direction", "Directing", "Cinematography", "Edit & Final Cut"],
   },
   {
@@ -42,14 +39,14 @@ export const services: Service[] = [
     n: "03",
     name: "Production",
     line: "You have the script. We shoot it.",
-    th: "รับถ่ายให้เอเจนซี่และทีมที่มีบทอยู่แล้ว",
+    text: "For agencies and teams that already know what they want to make.",
     items: ["Crew & Equipment", "Locations", "Music Video", "Live Events", "Post-production"],
   },
 ];
 
 /** The working order of any film, in plain words. */
 export const stages = [
-  { name: "Script", th: "คุยกับคน หาเรื่อง แล้วเขียนบทให้ชัดก่อนออกกอง" },
-  { name: "Shoot", th: "กำกับและถ่ายทำ โดยมีครีเอทีฟไดเรกเตอร์คนเดิมดูทุกเฟรม" },
-  { name: "Cut", th: "ตัดต่อ ใส่เสียง ปรับสี จนเป็นไฟนอลคัต" },
+  { name: "Script", text: "Talk to people, find the story, and write it down before anyone picks up a camera." },
+  { name: "Shoot", text: "Direct and film, with the same creative director on every frame." },
+  { name: "Cut", text: "Edit, sound and colour, through to the final cut." },
 ];

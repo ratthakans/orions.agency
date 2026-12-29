@@ -70,6 +70,10 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  /* <picture> is display: contents, so its <source> tags would each take a
+     slot (and a gap) in a flex or grid parent. */
+  picture > source { display: none; }
+
   /* Thai text uses IBM Plex Sans Thai for both Thai AND inline Latin (cohesive — no serif/sans clash) */
   :lang(th), [lang="th"] {
     font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;

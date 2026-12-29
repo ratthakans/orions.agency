@@ -6,6 +6,7 @@ import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { imagetools } from "vite-imagetools";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { publishable } from "./src/lib/archive-language";
 import { fetchRemoteArchive, rewriteSitemap, type RemotePost } from "./src/lib/archive-remote";
 
 /** Slugs read from the data files as text: importing them here would pull in
@@ -16,8 +17,9 @@ const slugsIn = (file: string) =>
 const SITE_URL = "https://www.orions.agency";
 
 /** Archive posts from the back office, read once per build. Unset or failing
- *  BLOG_API_URL → null, and the static pieces in src/data/archive.ts are built. */
-const remotePosts = await fetchRemoteArchive(process.env.BLOG_API_URL);
+ *  BLOG_API_URL → null, and the static pieces in src/data/archive.ts are built.
+ *  Posts still in Thai are shown through their English piece, or left out. */
+const remotePosts = publishable(await fetchRemoteArchive(process.env.BLOG_API_URL), slugsIn("./src/data/archive.ts"));
 
 /** Serves the fetched posts to the app as `virtual:archive-remote`, and swaps
  *  the static pieces in the emitted sitemap.xml for them. */

@@ -11,7 +11,7 @@ const Services = () => (
   <div>
     <SEO
       title="Services — Documentary, Brand Film, Production · ORIONS"
-      description="ORIONS รับทำสารคดี ภาพยนตร์แบรนด์ และงานโปรดักชันสำหรับทีมที่มีบทอยู่แล้ว ดูแลตั้งแต่บท การถ่ายทำ จนถึงไฟนอลคัต"
+      description="Documentary, brand film, and production for teams that already have a script. ORIONS handles it from script to final cut."
       path="/services"
     />
 
@@ -31,7 +31,7 @@ const Services = () => (
             <span className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground">{s.n}</span>
             <h2 className="mt-5 font-display text-[26px] md:text-[22px] lg:text-[30px] leading-[1.1]">{s.name}</h2>
             <p className="mt-3 font-body text-[18px] md:text-[20px]">{s.line}</p>
-            <p lang="th" className="mt-3 font-thai thai-wrap text-[15px] md:text-[16px] leading-[1.75] text-foreground/75">{s.th}</p>
+            <p className="mt-3 font-body text-[15px] md:text-[16px] leading-[1.6] text-foreground/75">{s.text}</p>
             <ul className="mt-8 flex flex-col gap-2.5">
               {s.items.map((item) => (
                 <li key={item} className="font-mono text-[12px] tracking-[0.12em] uppercase text-foreground/70">{item}</li>
@@ -54,18 +54,18 @@ const Services = () => (
             <div key={stage.name} className="py-8 pr-6 border-b md:border-b-0 md:border-r border-foreground/15 last:border-r-0 md:pl-6 first:md:pl-0">
               <span className="font-mono text-[11px] text-muted-foreground">0{i + 1}</span>
               <h3 className="mt-4 font-display text-[24px] md:text-[28px]">{stage.name}</h3>
-              <p lang="th" className="mt-3 max-w-[36ch] font-thai thai-wrap text-[15px] md:text-[16px] leading-[1.75] text-muted-foreground">{stage.th}</p>
+              <p className="mt-3 max-w-[36ch] font-body text-[15px] md:text-[16px] leading-[1.6] text-muted-foreground">{stage.text}</p>
             </div>
           ))}
         </div>
-        <p lang="th" className="mt-12 font-thai thai-wrap text-[19px] md:text-[24px] leading-[1.6]">{brand.range}</p>
+        <p className="mt-12 font-body text-[19px] md:text-[24px] leading-[1.6]">{brand.range}</p>
       </div>
     </section>
 
     <CTABand
       eyebrow="Start a conversation"
       title={<>Tell us what you want to film.</>}
-      subtitle="มีบทแล้วหรือยังเป็นแค่เรื่องที่อยากเล่า ส่งมาคุยกันได้"
+      subtitle="A finished script or just a story you want told. Either is a good place to start."
       primary={{ label: "Talk to ORIONS", to: "/contact" }}
       secondary={{ label: "See the work", to: "/work" }}
       tone="ink"

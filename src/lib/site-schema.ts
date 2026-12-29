@@ -78,7 +78,7 @@ const [organization, professionalService, website] = [
     "@type": "WebSite",
     "name": "ORIONS",
     "url": SITE_URL,
-    "inLanguage": "th-TH",
+    "inLanguage": "en",
     "publisher": {
       "@type": "Organization",
       "name": "ORIONS",
@@ -87,7 +87,7 @@ const [organization, professionalService, website] = [
   }
 ] as Record<string, unknown>[];
 
-const description = `ORIONS is a ${brand.descriptor.toLowerCase()}. ${brand.belief.en}`;
+const description = `ORIONS is a ${brand.descriptor.toLowerCase()}. ${brand.belief}`;
 
 export const siteSchema: Record<string, unknown>[] = [
   {

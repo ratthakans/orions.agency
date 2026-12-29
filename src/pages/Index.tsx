@@ -28,7 +28,7 @@ const films: Film[] = [
     title: "Audi Q8 TFSI e",
     chip: "Brand film",
     meta: "Audi Thailand",
-    line: "ภาพยนตร์แบรนด์ของ Audi Q8 TFSI e edition one",
+    line: "The brand film for the Audi Q8 TFSI e edition one.",
     image: audiQ8,
     url: "https://www.youtube.com/watch?v=_aEZ3MWhjV4",
   },
@@ -36,15 +36,15 @@ const films: Film[] = [
     title: "ZOLZA",
     chip: "Short films",
     meta: "Five films",
-    line: "หนังสั้นห้าเรื่อง ตั้งแต่ริมทะเลไปจนถึงคืนดูบอล",
+    line: "Five short films, from the beach to football night.",
     image: filmFootball,
     crop: "object-[22%_50%]",
   },
   {
-    title: "ท่วงทำนองที่เลือนหาย",
+    title: "Finding the Last Note",
     chip: "Director's credit",
     meta: "Series · Thai PBS · 2026",
-    line: "ซีรีส์ทาง Thai PBS กำกับโดย นิติ ปลัดกอง ผู้กำกับของเรา",
+    line: "A Thai PBS series directed by Niti Paladkong, our director.",
     image: theLastNote,
     url: "https://www.thaipbs.or.th/program/TheLastNote",
   },
@@ -70,9 +70,9 @@ const Index = () => (
   <div>
     <SEO
       title="ORIONS — Stories, Refined. · Documentary & Film Production Studio"
-      description="ORIONS คือโปรดักชันสตูดิโอในกรุงเทพฯ ที่ทำสารคดีและภาพยนตร์แบรนด์ ดูแลตั้งแต่บทจนถึงไฟนอลคัต"
+      description="ORIONS is a production studio in Bangkok. We make documentaries and brand films, from script to final cut."
       path="/"
-      schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: "Stories, Refined.", description: `ORIONS is a ${brand.descriptor.toLowerCase()} in Bangkok. ${brand.belief.en}` }}
+      schema={{ "@context": "https://schema.org", "@type": "Organization", name: "ORIONS", url: SITE_URL, slogan: "Stories, Refined.", description: `ORIONS is a ${brand.descriptor.toLowerCase()} in Bangkok. ${brand.belief}` }}
     />
 
     {/* Concept, part one: the master idea and the belief under it. */}
@@ -91,11 +91,7 @@ const Index = () => (
         </Reveal>
         <div className="mt-12 md:mt-16 pt-7 border-t border-foreground/30 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-20">
           <Reveal delay={0.18}>
-            <p className="max-w-[560px] font-body text-[19px] md:text-[23px] leading-[1.45] text-foreground/90">{brand.belief.en}</p>
-            {/* The Thai reader's first sentence is in Thai, not a section later. */}
-            <p lang="th" className="mt-4 max-w-[560px] font-thai thai-wrap text-[15px] md:text-[17px] leading-[1.75] text-foreground/75">
-              {brand.belief.th}
-            </p>
+            <p className="max-w-[560px] font-body text-[19px] md:text-[23px] leading-[1.45] text-foreground/90">{brand.belief}</p>
           </Reveal>
           <Reveal delay={0.25}>
             <div className="flex flex-wrap lg:justify-end items-start gap-x-10 gap-y-6">
@@ -182,10 +178,10 @@ const Index = () => (
             className="w-36 h-44 md:w-44 md:h-56 object-cover object-top grayscale-[0.3] saturate-[0.85]"
           />
           <div>
-            <p lang="th" className="max-w-[520px] font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.8] text-foreground/80">
-              งานสร้างสรรค์ที่ดีไม่ได้เกิดจากจำนวนคน แต่เกิดจากคนที่เห็นภาพทั้งหมดพร้อมกัน
+            <p className="max-w-[520px] font-body text-[16px] md:text-[18px] leading-[1.6] text-foreground/80">
+              Good work does not come from the number of people on it. It comes from someone who can see the whole picture at once.
             </p>
-            <p lang="th" className="mt-6 font-thai text-[15px]">รัฐกันต์ สุวรรณภักดี</p>
+            <p className="mt-6 font-body text-[15px]">Ratthakans Suwanphakdee</p>
             <p className="mt-1 font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">Founder &amp; Creative Director</p>
             <Link to="/about" className="cta-link mt-8">
               <span>About ORIONS</span>
@@ -227,7 +223,7 @@ const Index = () => (
                 </div>
                 <div className="mt-5 font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground">{film.meta}</div>
                 <h3 className="mt-2 font-display text-[23px] md:text-[27px]">{film.title}</h3>
-                <p lang="th" className="mt-3 font-thai thai-wrap text-[14px] leading-[1.75] text-foreground/80">{film.line}</p>
+                <p className="mt-3 font-body text-[14px] leading-[1.6] text-foreground/80">{film.line}</p>
               </>
             );
             return (
@@ -272,14 +268,14 @@ const Index = () => (
             </Link>
           ))}
         </div>
-        <p lang="th" className="mt-8 font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.8] text-foreground/75">{brand.range}</p>
+        <p className="mt-8 font-body text-[16px] md:text-[18px] leading-[1.6] text-foreground/75">{brand.range}</p>
       </div>
     </section>
 
     <CTABand
       eyebrow="The promise"
       title={<>{brand.promise.first} {brand.promise.then}</>}
-      subtitle="มีเรื่องที่อยากเล่า ส่งมาคุยกันได้ ยังไม่ต้องมีบทก็ได้"
+      subtitle="Bring us a story. It does not need a script yet."
       primary={{ label: "Talk to ORIONS", to: "/contact" }}
       secondary={{ label: "Explore our work", to: "/work" }}
       tone="ink"

@@ -16,13 +16,12 @@ const PersonProfile = ({ person, lead }: { person: Person; lead?: string }) => (
     <div className="min-w-0">
       {lead ? (
         <Reveal emphasis="lead">
-          <p lang="th" className="mb-8 font-body text-[25px] md:text-[34px] leading-[1.4] max-w-[40ch]">{lead}</p>
+          <p className="mb-8 font-body text-[25px] md:text-[34px] leading-[1.4] max-w-[40ch]">{lead}</p>
         </Reveal>
       ) : null}
       <p className="font-body text-[24px] md:text-[30px] leading-tight">{person.name}</p>
-      {person.nameTh ? <p lang="th" className="mt-1 font-thai text-[15px] text-foreground/75">{person.nameTh}</p> : null}
       <p className="mt-2 font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">{person.role}</p>
-      {person.bio ? <p lang="th" className="mt-6 max-w-[62ch] font-thai thai-wrap text-[16px] md:text-[17px] leading-[1.8] text-foreground/85">{person.bio}</p> : null}
+      {person.bio ? <p className="mt-6 max-w-[62ch] font-body text-[16px] md:text-[17px] leading-[1.6] text-foreground/85">{person.bio}</p> : null}
 
       {person.credits?.length ? (
       <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -34,10 +33,10 @@ const PersonProfile = ({ person, lead }: { person: Person; lead?: string }) => (
               </div>
               <p className="mt-3 font-mono text-[10px] tracking-[0.16em] uppercase text-muted-foreground">{credit.client}</p>
               <p className="mt-1 flex items-center gap-1.5 font-body text-[17px]">
-                <span lang="th">{credit.title}</span>
+                <span>{credit.title}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" />
               </p>
-              <p lang="th" className="mt-1 font-thai text-[14px] text-foreground/70">{credit.line}</p>
+              <p className="mt-1 font-body text-[14px] text-foreground/70">{credit.line}</p>
             </a>
           </li>
         ))}

@@ -48,7 +48,7 @@ function RootComponent() {
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="th">
+    <html lang="en">
       <head>
         <HeadContent />
         {/* Plausible analytics (privacy-friendly, no cookie banner needed) */}

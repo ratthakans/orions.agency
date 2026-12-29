@@ -12,9 +12,9 @@ Use CSS variables for every surface and line. `--accent`, `--ring`, and the Tail
 
 | Role | Face | Rule |
 |---|---|---|
-| English headings | Unbounded 500/600 | Uppercase, tight tracking, fluid `.h-display-*` scale. A `<span>` inside a heading inherits the heading's face (the document is `lang=th`, which would otherwise hand it IBM Plex Sans Thai) |
+| English headings | Unbounded 500/600 | Uppercase, tight tracking, fluid `.h-display-*` scale. A `<span>` inside a heading inherits the heading's face |
 | Master line and editorial statements | Newsreader 400/500 | "Stories, Refined." in the hero and on the share image, set as written (not uppercase); also case-page verdicts and Archive pull lines |
-| Body and Thai | IBM Plex Sans Thai | Comfortable measure and generous leading; Thai is never forced uppercase |
+| Body | IBM Plex Sans Thai (its Latin) | Comfortable measure and generous leading. The site is published in English only; a test fails on Thai text |
 | Labels and metadata | IBM Plex Mono | Small uppercase labels, indexes and navigation details |
 
 Unbounded is intentionally wider than the previous serif display. Headlines must wrap inside their container; use the shared scale, balanced wrapping and `overflow-wrap: anywhere`. Avoid Newsreader in cards, lists, navigation and routine section headings.
@@ -35,7 +35,7 @@ Client names in selected work and digital product cards use their English public
 
 ## Behavior and accessibility
 
-Interactions use underlines, opacity and small movements, with reduced-motion alternatives. Focus has a visible high-contrast monochrome ring. At 320px and larger, headings may wrap but must never force horizontal scrolling; clickable CTA labels stay on one line where possible. Thai copy keeps natural word boundaries and the language attribute.
+Interactions use underlines, opacity and small movements, with reduced-motion alternatives. Focus has a visible high-contrast monochrome ring. At 320px and larger, headings may wrap but must never force horizontal scrolling; clickable CTA labels stay on one line where possible.
 
 ## Structure
 

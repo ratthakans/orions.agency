@@ -29,19 +29,19 @@ class ErrorBoundary extends Component<Props, State> {
     if (!this.state.hasError) return this.props.children;
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center gap-6 px-6 text-center">
-        <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-foreground">— มีบางอย่างผิดพลาด</p>
-        <h1 lang="th" className="font-display text-[26px] md:text-[34px] tracking-[-0.01em] max-w-[20ch]">
-          ขออภัย หน้านี้โหลดไม่สำเร็จ
+        <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-foreground">— Something went wrong</p>
+        <h1 className="font-display text-[26px] md:text-[34px] tracking-[-0.01em] max-w-[20ch]">
+          Sorry, this page did not load.
         </h1>
-        <p lang="th" className="font-thai text-[14px] leading-[1.8] text-muted-foreground max-w-[42ch]">
-          ลองโหลดใหม่อีกครั้ง — ถ้ายังไม่ได้ อีเมลหาเราที่ hello@orions.agency
+        <p className="font-body text-[14px] leading-[1.6] text-muted-foreground max-w-[42ch]">
+          Try loading it again. If that does not work, email us at hello@orions.agency.
         </p>
         <button
           type="button"
           onClick={() => window.location.reload()}
           className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] uppercase text-background bg-foreground px-5 py-3 rounded-none hover:opacity-90 transition-opacity"
         >
-          โหลดหน้านี้ใหม่
+          Reload this page
         </button>
       </div>
     );

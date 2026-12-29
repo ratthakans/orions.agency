@@ -63,6 +63,18 @@ describe("blueprint", () => {
     expect(stages.map((s) => s.name)).toEqual(["Script", "Shoot", "Cut"]);
   });
 
+  /** English only, by the founder's decision: pages, forms, errors, cases and
+   *  the Archive. */
+  it("ships no Thai text", () => {
+    const files = ["src/pages", "src/components", "src/data", "src/lib", "src/routes"].flatMap((dir) =>
+      readdirSync(resolve(process.cwd(), dir), { recursive: true })
+        .map((f) => `${dir}/${f}`)
+        .filter((f) => /\.tsx?$/.test(f)),
+    );
+    files.concat("public/llms.txt").forEach((f) => expect(fromRoot(f), f).not.toMatch(/[\u0E00-\u0E7F]|lang="th"/));
+    expect(fromRoot("src/routes/__root.tsx")).toContain('<html lang="en">');
+  });
+
   /** The founder's call: no campaign work, more production. */
   it("does not offer campaigns", () => {
     expect(JSON.stringify([brand, services, stages])).not.toMatch(/campaign|แคมเปญ/i);
@@ -70,7 +82,7 @@ describe("blueprint", () => {
 
   /** A series the director made elsewhere is a credit, not studio work. */
   it("labels the director's own series as a credit", () => {
-    expect(fromRoot("src/pages/Index.tsx")).toMatch(/ท่วงทำนองที่เลือนหาย",\s*chip: "Director's credit"/);
+    expect(fromRoot("src/pages/Index.tsx")).toMatch(/Finding the Last Note",\s*chip: "Director's credit"/);
   });
 
   /** The site has changed models three times; none of the old ones may leak back. */

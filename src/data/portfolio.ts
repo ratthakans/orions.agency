@@ -83,21 +83,21 @@ const zolzaFilms: VideoItem[] = [
 }));
 
 const musicVids: VideoItem[] = [
-  { title: "สาวน้อยกลับบ้าน — กวาง จิรพรรณ (Cover)", id: "sCjPTr0CfXc" },
-  { title: "พังในพริบตา — PANCAKE", id: "YQb_ueBfplM" },
-  { title: "กลับไปก่อนได้ไหม — NUM KALA Feat. URBOYTJ", id: "p4JICbYbDow" },
-  { title: "ทางที่ดีคือทางแบบไหน — PANCAKE", id: "ysrayxcXoF8" },
-  { title: "วันครบรอบนับยังไง — PANCAKE", id: "GH-hH8PXQ5E" },
-  { title: "เดือนดาว — นุ่นนิ่น ชาลิสสา", id: "2VNNdj4UjXY" },
-  { title: "อกหักได้ไง — PANCAKE ft. เบลล์ นิภาดา", id: "ey-M7sCsz-o" },
-  { title: "จม — NUM KALA", id: "EmitC7dokS0" },
-  { title: "พลังวิเศษ — นุ๊ก ธนดล Ft. ป๊ายปาย โอริโอ้", id: "XMUshHa10xI" },
-  { title: "เปิดใจปุ๊บ อกหักปั๊บ — กวาง จิรพรรณ", id: "WyDvMegEqBQ" },
-  { title: "กอดสุดท้าย — Innertears", id: "LKFAtp_oxf0" },
-  { title: "บุษบา — ปิ๋ม ชุติมา (Cover)", id: "YBXpSXAkej4" },
-  { title: "ลมฮัก — วี พนมภูไท", id: "n2_rKXXzg8w" },
-  { title: "ลืมได้จริงใช่ไหม — NUM KALA Feat. ZOM MARIE", id: "IOJV7hOB-9c" },
-  { title: "แม่น้องออนิว — ปิ๋ม ชุติมา (Cover Live)", id: "WFEAPxB47qc" },
+  { title: "Sao Noi Klap Ban — Kwang Jirapan (Cover)", id: "sCjPTr0CfXc" },
+  { title: "Phang Nai Phrip Ta — PANCAKE", id: "YQb_ueBfplM" },
+  { title: "Klap Pai Kon Dai Mai — NUM KALA Feat. URBOYTJ", id: "p4JICbYbDow" },
+  { title: "Thang Thi Di Khue Thang Baep Nai — PANCAKE", id: "ysrayxcXoF8" },
+  { title: "Wan Khrop Rop Nap Yang Ngai — PANCAKE", id: "GH-hH8PXQ5E" },
+  { title: "Duean Dao — Nunnin Chalissa", id: "2VNNdj4UjXY" },
+  { title: "Ok Hak Dai Ngai — PANCAKE ft. Belle Nipada", id: "ey-M7sCsz-o" },
+  { title: "Chom — NUM KALA", id: "EmitC7dokS0" },
+  { title: "Phalang Wiset — Nuk Thanadon ft. Paipai Oreo", id: "XMUshHa10xI" },
+  { title: "Poet Chai Pup Ok Hak Pap — Kwang Jirapan", id: "WyDvMegEqBQ" },
+  { title: "Kot Sut Thai — Innertears", id: "LKFAtp_oxf0" },
+  { title: "Butsaba — Pim Chutima (Cover)", id: "YBXpSXAkej4" },
+  { title: "Lom Hak — Wee Phanomphuthai", id: "n2_rKXXzg8w" },
+  { title: "Luem Dai Ching Chai Mai — NUM KALA Feat. ZOM MARIE", id: "IOJV7hOB-9c" },
+  { title: "Mae Nong Onew — Pim Chutima (Cover Live)", id: "WFEAPxB47qc" },
 ];
 
 const longformVids: VideoItem[] = [
@@ -214,7 +214,7 @@ const digitalSites: SiteItem[] = [
     url: "https://routte.to",
     kind: "Application",
     niche: "Product",
-    note: "AI trip planner — เปลี่ยนอารมณ์และเวลาที่มี ให้เป็นวันหนึ่งที่เล่าเป็นเรื่อง.",
+    note: "An AI trip planner that turns a mood and the time you have into a day worth telling.",
   },
   {
     name: "HONG MOVE",
@@ -223,7 +223,7 @@ const digitalSites: SiteItem[] = [
     url: "https://hongmove.com",
     kind: "Website · App",
     niche: "Airport Mobility",
-    note: "แท็กซี่ VIP EV จากสนามบินสู่ปลายทาง — จาก mobility สู่ mixed-use.",
+    note: "A VIP EV taxi from the airport to the destination. From mobility to mixed-use.",
   },
   {
     name: "SETA Asia",
@@ -232,7 +232,7 @@ const digitalSites: SiteItem[] = [
     url: "https://setaasia.com",
     kind: "Website",
     niche: "Energy Summit",
-    note: "เวทีพลังงานยั่งยืนของไทยและเอเชีย — ผู้กำหนดนโยบาย อุตสาหกรรม และนวัตกรรมในที่เดียว.",
+    note: "A sustainable energy summit for Thailand and Asia, with policymakers, industry and innovation in one place.",
   },
   {
     name: "ACE!",
@@ -241,7 +241,7 @@ const digitalSites: SiteItem[] = [
     url: "https://www.acenetwork.now",
     kind: "Website",
     niche: "Film Community",
-    note: "คนหลังกล้องมีเรื่องให้เล่า — ข่าววงการ คอร์ส ACE! Trains และ meetup ของคนทำหนัง.",
+    note: "People behind the camera have stories too. Industry news, ACE! Trains courses and meetups for filmmakers.",
   },
   {
     name: "ZOLZA",
@@ -250,7 +250,7 @@ const digitalSites: SiteItem[] = [
     url: "https://www.zolzadrink.com",
     kind: "Website",
     niche: "Beverage",
-    note: "Sparkling cider vinegar — เปรี้ยว ซ่า ดื่มง่าย ในแบบที่ SET ชีวิตให้ FRESH.",
+    note: "Sparkling cider vinegar. Sharp, fizzy and easy to drink.",
   },
   {
     name: "B-Healthy",
@@ -259,7 +259,7 @@ const digitalSites: SiteItem[] = [
     url: "https://b-healthy-ten.vercel.app",
     kind: "Website",
     niche: "Corporate Wellness",
-    note: "โปรแกรมสุขภาพองค์กร — ดูแลพนักงานอย่างเป็นการลงทุนระยะยาว.",
+    note: "A corporate wellness programme that treats caring for employees as a long-term investment.",
   },
   {
     name: "Khao Yai Country Club",
@@ -268,7 +268,7 @@ const digitalSites: SiteItem[] = [
     url: "https://brc-kycgolf.com",
     kind: "Website",
     niche: "Leisure Golf",
-    note: "สนามกอล์ฟไลฟ์สไตล์ — ปรับภาพจำสู่ leisure golf โดยไม่ทิ้งของเดิม.",
+    note: "A lifestyle golf course, moving toward leisure golf without leaving its past behind.",
   },
   {
     name: "EFFICIENCY",
@@ -277,7 +277,7 @@ const digitalSites: SiteItem[] = [
     url: "https://www.efficiency.co.th",
     kind: "Website",
     niche: "Engineering",
-    note: "สตูดิโอวิศวกรรมโมบายล์ — แอป · ระบบ POS · ซอฟต์แวร์ฝังตัว.",
+    note: "A mobile engineering studio: apps, POS systems and embedded software.",
   },
 ];
 

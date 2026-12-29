@@ -30,7 +30,7 @@ const ArchivePost = () => {
       description: piece.dek,
       image: remote ? imageSrc : `${SITE_URL}${imageSrc}`,
       articleSection: piece.theme,
-      inLanguage: "th",
+      inLanguage: "en",
       author: { "@type": "Organization", name: "ORIONS", url: SITE_URL },
       publisher: { "@type": "Organization", name: "ORIONS", url: SITE_URL },
       mainEntityOfPage: url,
@@ -60,7 +60,7 @@ const ArchivePost = () => {
           <Reveal emphasis="lead">
             <h1 className="mt-8 h-display-md">{piece.title}</h1>
           </Reveal>
-          <p lang="th" className="mt-6 font-thai thai-wrap text-[18px] md:text-[21px] leading-[1.7] text-foreground/75">{piece.dek}</p>
+          <p className="mt-6 font-body text-[18px] md:text-[21px] leading-[1.6] text-foreground/75">{piece.dek}</p>
 
           <figure className="mt-12">
             <div className="film-frame aspect-[3/2] bg-surface-2">
@@ -92,7 +92,7 @@ const ArchivePost = () => {
               para.startsWith("> ") ? (
                 <p key={i} className="my-4 font-serif text-[24px] md:text-[30px] leading-[1.25]">{para.slice(2)}</p>
               ) : (
-                <p key={i} lang="th" className="font-thai thai-wrap text-[16px] md:text-[18px] leading-[1.95] text-foreground/85">{para}</p>
+                <p key={i} className="font-body text-[16px] md:text-[18px] leading-[1.6] text-foreground/85">{para}</p>
               ),
             )}
           </div>

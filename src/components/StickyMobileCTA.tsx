@@ -12,7 +12,7 @@ const StickyMobileCTA = () => {
         to="/contact"
         className="flex min-h-11 items-center justify-center gap-2 py-3.5 btn-label hover:bg-orion transition-colors"
       >
-        <span>เริ่มต้นบทสนทนา</span>
+        <span>Talk to us</span>
         <ArrowUpRight className="w-3.5 h-3.5" />
       </Link>
       <a
